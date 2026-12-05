@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="沖繩自駕">
+<meta name="theme-color" content="#0a0c11">
+<title>沖繩自駕 2027.1.11–14</title>
+<style>
+:root{
+  --bg:#0a0c11; --bg2:#11141b; --card:#151923; --card2:#1b2030; --line:#262c3d;
+  --text:#eef1f7; --sub:#9aa3b8; --dim:#6b7489;
+  --mblue:#1c69d4; --lblue:#4fa3ff; --violet:#7b4fe0; --red:#e2231a; --green:#3ecf8e; --amber:#ffb547;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6;font-size:16px;padding-bottom:env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased}
+a{color:var(--lblue);text-decoration:none}
+.mstripe{height:4px;background:linear-gradient(90deg,var(--lblue) 0 33.3%,var(--violet) 33.3% 66.6%,var(--red) 66.6% 100%)}
+header.hero{position:relative;padding:calc(28px + env(safe-area-inset-top)) 20px 26px;background:radial-gradient(120% 80% at 100% 0%,rgba(123,79,224,.28),transparent 60%),radial-gradient(90% 70% at 0% 100%,rgba(28,105,212,.30),transparent 60%),var(--bg)}
+.hero .tag{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.hero h1{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--lblue),var(--violet),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .meta{margin-top:10px;color:var(--sub);font-size:14px}
+.count{display:flex;gap:10px;margin-top:18px}
+.count div{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.count b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.count span{font-size:11px;color:var(--sub)}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(10,12,17,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav.top::-webkit-scrollbar{display:none}
+nav.top a{display:inline-block;padding:14px 14px;min-height:44px;color:var(--sub);font-size:14px;font-weight:600}
+nav.top a:active{color:var(--text)}
+main{max-width:720px;margin:0 auto;padding:8px 16px 40px}
+section{padding-top:26px}
+h2{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+h2::before{content:"";width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--lblue),var(--violet),var(--red))}
+h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.card.hl{border-color:rgba(79,163,255,.45);box-shadow:0 0 0 1px rgba(79,163,255,.12) inset}
+.row{display:flex;justify-content:space-between;gap:12px}
+.muted{color:var(--sub);font-size:14px}
+.small{font-size:13px;color:var(--dim)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:middle}
+.p-blue{background:rgba(79,163,255,.15);color:var(--lblue)}
+.p-violet{background:rgba(123,79,224,.18);color:#b79bff}
+.p-red{background:rgba(226,35,26,.16);color:#ff6b63}
+.p-green{background:rgba(62,207,142,.15);color:var(--green)}
+.p-amber{background:rgba(255,181,71,.15);color:var(--amber)}
+/* flight */
+.fl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:12px 0 6px}
+.fl .t{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.fl .c{font-size:13px;color:var(--sub)}
+.fl .mid{text-align:center;color:var(--dim);font-size:12px;min-width:80px}
+.fl .mid i{display:block;height:2px;background:linear-gradient(90deg,var(--lblue),var(--violet));margin:4px 0;border-radius:2px}
+.fl .r{text-align:right}
+/* kv */
+dl.kv{display:grid;grid-template-columns:88px 1fr;gap:6px 10px;font-size:14px;margin-top:10px}
+dl.kv dt{color:var(--sub)}
+dl.kv dd{word-break:break-word}
+.warn{background:rgba(226,35,26,.08);border:1px solid rgba(226,35,26,.35);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.note{background:rgba(255,181,71,.07);border:1px solid rgba(255,181,71,.3);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);color:var(--text);font-size:14px;font-weight:600}
+.btn.pri{background:var(--mblue);border-color:var(--mblue)}
+/* day */
+.day{border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.day .dh{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.day .dn{font-size:13px;font-weight:800;color:var(--lblue);letter-spacing:.08em}
+.day .dd{font-size:18px;font-weight:800}
+.day ul{list-style:none;font-size:14px}
+.day li{padding:4px 0;color:var(--text)}
+.day li.tbd{color:var(--dim);font-style:italic}
+/* timeline */
+.tl{position:relative;margin-top:6px}
+.tl::before{content:"";position:absolute;left:52px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--lblue),var(--violet),var(--red));opacity:.6}
+.tl .s{display:grid;grid-template-columns:44px 1fr;gap:20px;padding:8px 0;position:relative}
+.tl .s::after{content:"";position:absolute;left:47px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--lblue)}
+.tl .s.key::after{border-color:var(--red);background:var(--red)}
+.tl .tm{font-weight:800;font-variant-numeric:tabular-nums;font-size:14px;padding-top:2px}
+.tl .ds b{display:block;font-size:15px}
+.tl .ds span{font-size:13px;color:var(--sub)}
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+.tbl th{color:var(--sub);font-weight:600;font-size:12px}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr.sum td{font-weight:800;border-bottom:none}
+/* checklist */
+.chk{list-style:none}
+.chk li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk li:last-child{border-bottom:none}
+.chk input{appearance:none;-webkit-appearance:none;flex:0 0 24px;width:24px;height:24px;border-radius:7px;border:2px solid var(--dim);margin-top:1px;cursor:pointer;display:grid;place-items:center}
+.chk input:checked{background:var(--mblue);border-color:var(--mblue)}
+.chk input:checked::after{content:"✓";color:#fff;font-size:15px;font-weight:800}
+.chk input:focus-visible{outline:2px solid var(--lblue);outline-offset:2px}
+.chk label{flex:1;font-size:15px;cursor:pointer}
+.chk li.done label{color:var(--dim);text-decoration:line-through}
+.chk .due{display:block;font-size:12px;color:var(--amber);text-decoration:none}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opt .card{margin:0;padding:12px}
+.opt h4{font-size:15px;margin-bottom:4px}
+.opt p{font-size:13px;color:var(--sub)}
+footer{max-width:720px;margin:0 auto;padding:10px 16px 40px;font-size:12px;color:var(--dim)}
+footer a{color:var(--sub)}
+footer li{margin:4px 0 4px 18px}
+@media (max-width:380px){.opt{grid-template-columns:1fr}.fl .t{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="mstripe"></div>
+<header class="hero">
+  <span class="tag">OKINAWA ROAD TRIP</span>
+  <h1>沖繩自駕<br><em>2027.1.11 – 1.14</em></h1>
+  <p class="meta">6 人・3 間房・1 台 7–8 人座・3 位駕駛</p>
+  <div class="count" id="count" aria-live="polite">
+    <div><b id="cd-d">--</b><span>天</span></div>
+    <div><b id="cd-h">--</b><span>時</span></div>
+    <div><b id="cd-m">--</b><span>分</span></div>
+  </div>
+</header>
+
+<nav class="top" aria-label="區塊導覽">
+  <a href="#days">每日總覽</a><a href="#flight">班機</a><a href="#hotel">住宿</a><a href="#car">租車</a><a href="#back">回程動線</a><a href="#cost">費用</a><a href="#todo">待辦</a>
+</nav>
+
+<main>
+
+<!-- 每日總覽 -->
+<section id="days">
+  <h2>每日總覽</h2>
+  <div class="card">
+    <div class="day">
+      <div class="dh"><span class="dn">DAY 1</span><span class="dd">1/11（一）</span></div>
+      <ul>
+        <li>17:00 台中 → 19:30 那霸（JX312）</li>
+        <li>ゆいレール 那霸機場站 → 美栄橋站（約 14 分）</li>
+        <li>入住 那霸斯特拉特飯店（美栄橋站旁）</li>
+        <li class="tbd">晚餐：待排</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="day">
+      <div class="dh"><span class="dn">DAY 2</span><span class="dd">1/12（二）</span></div>
+      <ul>
+        <li>退房 → 走路到 ORIX 美栄橋駅前店取車（8:00 開店）</li>
+        <li class="tbd">景點：待討論</li>
+        <li>入住 喜璃癒志 LCH 海灘度假飯店（名護・喜瀨）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="day">
+      <div class="dh"><span class="dn">DAY 3</span><span class="dd">1/13（三）</span></div>
+      <ul>
+        <li>退房（11:00 前）</li>
+        <li class="tbd">景點：待討論</li>
+        <li>入住 那霸海灘邊飯店（那霸・辻）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card hl">
+    <div class="day" style="border-color:var(--red)">
+      <div class="dh"><span class="dn">DAY 4</span><span class="dd">1/14（四）</span></div>
+      <ul>
+        <li>退房（11:00 前；<b style="color:#ff6b63">停車場只停到 10:00</b>）</li>
+        <li class="tbd">景點：待討論</li>
+        <li>15:30 美栄橋還車 → 搭單軌去機場（<a href="#back">看動線</a>）</li>
+        <li>18:50 那霸 → 19:40 台中（JX303）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 班機 -->
+<section id="flight">
+  <h2>班機</h2>
+  <div class="card">
+    <div class="row"><span><span class="pill p-blue">去程</span><b>JX312</b> 星宇航空・經濟艙</span><span class="muted">1/11（一）</span></div>
+    <div class="fl">
+      <div><div class="t">17:00</div><div class="c">RMQ 台中 第 2 航廈</div></div>
+      <div class="mid">1 小時 30 分<i></i>直飛</div>
+      <div class="r"><div class="t">19:30</div><div class="c">OKA 那霸 國際線</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row"><span><span class="pill p-red">回程</span><b>JX303</b> 星宇航空・經濟艙</span><span class="muted">1/14（四）</span></div>
+    <div class="fl">
+      <div><div class="t">18:50</div><div class="c">OKA 那霸 國際線</div></div>
+      <div class="mid">1 小時 50 分<i></i>直飛</div>
+      <div class="r"><div class="t">19:40</div><div class="c">RMQ 台中 第 2 航廈</div></div>
+    </div>
+  </div>
+  <p class="small">訂位代號：5CBII6・機位已確認・時間皆為當地時間（沖繩比台灣快 1 小時）</p>
+</section>
+
+<!-- 住宿 -->
+<section id="hotel">
+  <h2>住宿</h2>
+
+  <div class="card">
+    <span class="pill p-blue">1/11 一晚</span><span class="pill p-violet">Klook</span>
+    <h3 style="margin-top:8px">那霸斯特拉特飯店 HOTEL STRATA NAHA</h3>
+    <dl class="kv">
+      <dt>地址</dt><dd>沖繩縣那霸市牧志 1-19-8</dd>
+      <dt>電話</dt><dd><a href="tel:+81988607400">+81-98-860-7400</a></dd>
+      <dt>交通</dt><dd>ゆいレール 美栄橋站 走路約 1 分</dd>
+      <dt>入住</dt><dd>15:00 後～23:00 前</dd>
+      <dt>退房</dt><dd>11:00 前</dd>
+      <dt>房型</dt><dd>緊湊雙人床房 × 3（無早餐）</dd>
+      <dt>訂單</dt><dd>PPX973268・NT$5,814</dd>
+      <dt>免費取消</dt><dd>2027/1/7 22:00 前（日本時間）</dd>
+    </dl>
+    <div class="btns"><a class="btn" href="https://maps.google.com/?q=HOTEL+STRATA+NAHA" target="_blank" rel="noopener">Google 地圖</a></div>
+  </div>
+
+  <div class="card">
+    <span class="pill p-blue">1/12 一晚</span><span class="pill p-violet">Trip.com</span>
+    <h3 style="margin-top:8px">喜璃癒志 LCH 海灘度假飯店<br><span class="muted">KARIYUSHI LCH. RESORT on The Beach</span></h3>
+    <dl class="kv">
+      <dt>地址</dt><dd>1996 Kise, 名護市, 沖繩縣 905-0026</dd>
+      <dt>電話</dt><dd><a href="tel:+81980549900">+81-980-549900</a></dd>
+      <dt>距離</dt><dd>距那霸機場約 46.5 km</dd>
+      <dt>入住</dt><dd>15:00–22:00</dd>
+      <dt>退房</dt><dd>11:00 前</dd>
+      <dt>房型</dt><dd>山景大床房 × 3（無早餐）</dd>
+      <dt>訂單</dt><dd>1616335613879010・NT$3,984</dd>
+      <dt>免費取消</dt><dd>2027/1/5 23:59 前（飯店當地時間）</dd>
+    </dl>
+    <div class="note">停車場：尚未確認有無、是否收費</div>
+    <div class="btns"><a class="btn" href="https://maps.google.com/?q=Kariyushi+LCH+Resort+on+The+Beach" target="_blank" rel="noopener">Google 地圖</a></div>
+  </div>
+
+  <div class="card">
+    <span class="pill p-blue">1/13 一晚</span><span class="pill p-violet">Agoda</span>
+    <h3 style="margin-top:8px">那霸海灘邊飯店 Naha Beach Side Hotel</h3>
+    <dl class="kv">
+      <dt>地址</dt><dd>沖繩縣那霸市辻 3-2-36</dd>
+      <dt>電話</dt><dd><a href="tel:+81988622300">+81-98-862-2300</a></dd>
+      <dt>入住</dt><dd>15:00 後</dd>
+      <dt>退房</dt><dd>11:00 前</dd>
+      <dt>房型</dt><dd>雙人房（低樓層）× 3（無早餐）</dd>
+      <dt>金額</dt><dd>NT$4,282（已付款）</dd>
+      <dt>取消</dt><dd>截圖未顯示，待確認</dd>
+      <dt>停車場</dt><dd>戶外平面、約 80 台、¥1,500／晚、不能預約；車高 3m 以上不能停；滿車會引導到別的停車場</dd>
+    </dl>
+    <div class="warn">⚠️ 停車只能停到<b>退房當天 10:00</b>，1/14 早上要在 10:00 前把車開走。</div>
+    <div class="btns"><a class="btn" href="https://maps.google.com/?q=Naha+Beach+Side+Hotel" target="_blank" rel="noopener">Google 地圖</a></div>
+  </div>
+</section>
+
+<!-- 租車 -->
+<section id="car">
+  <h2>租車</h2>
+  <div class="card hl">
+    <span class="pill p-amber">尚未預約</span><span class="pill p-green">同站取還</span>
+    <h3 style="margin-top:8px">ORIX 租車 美栄橋駅前店</h3>
+    <dl class="kv">
+      <dt>地址</dt><dd>沖繩縣那霸市牧志 2-17-12</dd>
+      <dt>電話</dt><dd><a href="tel:+81988690543">098-869-0543</a></dd>
+      <dt>營業時間</dt><dd>每天 08:00–19:00（過年等期間可能不同）</dd>
+      <dt>交通</dt><dd>美栄橋站走路約 1–3 分；離國際通約 250 m；斯特拉特飯店走過去很近</dd>
+      <dt>外語服務</dt><dd>有外語專用櫃台、外籍員工、13 種語言翻譯螢幕</dd>
+      <dt>車型</dt><dd>7–8 人座（Alphard 等級）× 1</dd>
+      <dt>取車</dt><dd>1/12（二）早上</dd>
+      <dt>還車</dt><dd>1/14（四）15:30 前後（建議）</dd>
+      <dt>駕駛</dt><dd>3 位</dd>
+    </dl>
+    <div class="note">
+      <b>每位駕駛都要帶：</b>台灣駕照正本＋駕照日文譯本（監理站申請）＋護照。少一樣就不能開車。
+    </div>
+    <div class="note">
+      <b>車內空間：</b>7 人座坐滿時後車廂通常只放得下 1 個中型行李箱。6 人＋6 箱要先跟店家確認車型放得下，必要時第三排座椅收起來放行李。
+    </div>
+    <div class="btns">
+      <a class="btn pri" href="https://car.orix.co.jp/shops/?shops_pk=1510" target="_blank" rel="noopener">ORIX 店家頁面</a>
+      <a class="btn" href="https://maps.google.com/?q=沖縄県那覇市牧志2-17-12" target="_blank" rel="noopener">Google 地圖</a>
+    </div>
+  </div>
+</section>
+
+<!-- 回程動線 -->
+<section id="back">
+  <h2>回程動線 1/14</h2>
+  <div class="card">
+    <p class="muted">美栄橋還車 → 搭單軌去機場，18:50 起飛</p>
+    <div class="tl" style="margin-top:12px">
+      <div class="s key"><div class="tm">10:00</div><div class="ds"><b>車開離飯店停車場</b><span>停車只能停到 10:00；11:00 前退房</span></div></div>
+      <div class="s"><div class="tm">10:00</div><div class="ds"><b>自由活動（待排）</b><span>行李放在車上，跟著車走</span></div></div>
+      <div class="s"><div class="tm">15:10</div><div class="ds"><b>加滿油</b><span>到美栄橋附近加油站加滿，保留收據</span></div></div>
+      <div class="s key"><div class="tm">15:30</div><div class="ds"><b>ORIX 美栄橋駅前店 還車</b><span>6 人＋6 箱一起下車，檢查車上有沒有遺留物品</span></div></div>
+      <div class="s"><div class="tm">15:45</div><div class="ds"><b>ゆいレール 美栄橋站上車</b><span>往那霸空港方向，約 14 分，終點站下車</span></div></div>
+      <div class="s"><div class="tm">16:05</div><div class="ds"><b>抵達那霸機場站</b><span>2 樓連通道進航廈，再走到國際線航廈 3 樓出境大廳</span></div></div>
+      <div class="s key"><div class="tm">16:20</div><div class="ds"><b>星宇櫃台報到、托運</b><span>起飛前約 2.5 小時</span></div></div>
+      <div class="s"><div class="tm">17:00</div><div class="ds"><b>安檢・出境・免稅店</b><span></span></div></div>
+      <div class="s key"><div class="tm">18:50</div><div class="ds"><b>JX303 起飛</b><span>19:40 抵達台中</span></div></div>
+    </div>
+  </div>
+
+  <h3 style="margin:16px 0 8px">去機場的兩種方式</h3>
+  <div class="opt">
+    <div class="card">
+      <span class="pill p-blue">A 方案</span>
+      <h4 style="margin-top:6px">ゆいレール 單軌</h4>
+      <p>約 14 分・不會塞車<br>票價每人約 ¥300（待確認）<br>可用 Suica、信用卡感應<br>大型行李箱的放置空間有限，盡量避開上下班時段</p>
+    </div>
+    <div class="card">
+      <span class="pill p-violet">B 方案</span>
+      <h4 style="margin-top:6px">計程車 × 2 台</h4>
+      <p>約 15–20 分・可能塞車<br>每台約 ¥1,700–2,000（參考）<br>門到門，行李不用上下樓梯<br>6 人＋6 箱要叫 2 台，或叫大型計程車</p>
+    </div>
+  </div>
+  <div class="note">如果到時候行李太多、單軌太擠，可以改成 B 方案。也可以 2–3 人搭計程車載行李，其他人搭單軌。</div>
+</section>
+
+<!-- 費用 -->
+<section id="cost">
+  <h2>費用（已付）</h2>
+  <div class="card">
+    <table class="tbl">
+      <thead><tr><th>項目</th><th>平台</th><th style="text-align:right">金額（NT$）</th></tr></thead>
+      <tbody>
+        <tr><td>1/11 斯特拉特飯店</td><td>Klook</td><td class="n">5,814</td></tr>
+        <tr><td>1/12 喜璃癒志 LCH</td><td>Trip.com</td><td class="n">3,984</td></tr>
+        <tr><td>1/13 那霸海灘邊飯店</td><td>Agoda</td><td class="n">4,282</td></tr>
+        <tr class="sum"><td>住宿合計</td><td></td><td class="n">14,080</td></tr>
+        <tr><td class="muted">每人分攤（6 人）</td><td></td><td class="n muted">約 2,347</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:8px">機票、租車、油錢、停車費、過路費之後再補上</p>
+  </div>
+</section>
+
+<!-- 待辦 -->
+<section id="todo">
+  <h2>出發前待辦</h2>
+  <div class="card">
+    <ul class="chk" id="chk">
+      <li><input type="checkbox" id="t1"><label for="t1">預約 ORIX 美栄橋駅前店 7–8 人座（1/12 早上取車，1/14 15:30 還車）</label></li>
+      <li><input type="checkbox" id="t2"><label for="t2">3 位駕駛到監理站申請駕照日文譯本</label></li>
+      <li><input type="checkbox" id="t3"><label for="t3">跟 ORIX 確認 6 人＋6 個行李箱放得下</label></li>
+      <li><input type="checkbox" id="t4"><label for="t4">確認那霸海灘邊飯店的取消條件</label></li>
+      <li><input type="checkbox" id="t5"><label for="t5">確認喜璃癒志 LCH 的停車場、費用</label></li>
+      <li><input type="checkbox" id="t6"><label for="t6">喜璃癒志 LCH 決定要不要取消<span class="due">免費取消期限 1/5 23:59</span></label></li>
+      <li><input type="checkbox" id="t7"><label for="t7">斯特拉特飯店決定要不要取消<span class="due">免費取消期限 1/7 22:00（日本時間）</span></label></li>
+      <li><input type="checkbox" id="t8"><label for="t8">排 D2–D4 行程</label></li>
+      <li><input type="checkbox" id="t9"><label for="t9">決定第 1 天晚上的晚餐（落地後約 21:00 才到飯店）</label></li>
+      <li><input type="checkbox" id="t10"><label for="t10">填好 Visit Japan Web（入境、海關）</label></li>
+    </ul>
+  </div>
+  <p class="small">勾選紀錄只存在這支手機的瀏覽器裡</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="mstripe" style="margin-bottom:14px;opacity:.6"></div>
+  <b>資料來源</b>
+  <ul>
+    <li>班機、住宿：星宇 App、Klook、Trip.com、Agoda 訂單截圖</li>
+    <li><a href="https://car.orix.co.jp/shops/?shops_pk=1510" target="_blank" rel="noopener">ORIX 租車 美栄橋駅前店（官方）</a>、<a href="https://www.travelbook.co.jp/rentacar/okinawa/stores/280" target="_blank" rel="noopener">TravelBook</a></li>
+    <li><a href="https://jcation.com/blog/?p=25633" target="_blank" rel="noopener">jcation：美栄橋駅前店 外語櫃台</a></li>
+    <li><a href="https://visitokinawajapan.com/?p=12318" target="_blank" rel="noopener">Visit Okinawa Japan：HOTEL STRATA NAHA</a></li>
+    <li><a href="https://yado.knt.co.jp/st/S470046/" target="_blank" rel="noopener">近畿日本ツーリスト：那覇ビーチサイドホテル（停車場）</a></li>
+    <li><a href="https://www.jeepe.jp/ja/articles/yui-rail-okinawa-guide-1686" target="_blank" rel="noopener">ゆいレール 指南（付款方式、行李）</a>、<a href="https://www.ana.co.jp/zh/tw/travel-information/airport-and-city-info/naha/" target="_blank" rel="noopener">ANA 那霸機場（計程車參考價）</a></li>
+    <li>報到時間 2.5 小時是參考星宇在其他日本機場的開櫃時間，那霸實際時間以星宇公告為準</li>
+  </ul>
+</footer>
+
+<script>
+(function(){
+  // 倒數：1/11 17:00 台灣時間
+  var target = new Date('2027-01-11T17:00:00+08:00').getTime();
+  function pad(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var d = target - Date.now();
+    if(d<=0){document.getElementById('count').innerHTML='<div style="flex:1"><b>出發囉 ✈️</b><span>旅途愉快</span></div>';return}
+    document.getElementById('cd-d').textContent = Math.floor(d/864e5);
+    document.getElementById('cd-h').textContent = pad(Math.floor(d%864e5/36e5));
+    document.getElementById('cd-m').textContent = pad(Math.floor(d%36e5/6e4));
+  }
+  tick(); setInterval(tick,30000);
+
+  // 待辦勾選（存在本機）
+  var KEY='oka2027-todo', saved={};
+  try{ saved = JSON.parse(localStorage.getItem(KEY)||'{}') }catch(e){ saved={} }
+  var boxes = document.querySelectorAll('#chk input');
+  boxes.forEach(function(b){
+    if(saved[b.id]){ b.checked=true; b.closest('li').classList.add('done') }
+    b.addEventListener('change',function(){
+      saved[b.id]=b.checked;
+      b.closest('li').classList.toggle('done',b.checked);
+      try{ localStorage.setItem(KEY,JSON.stringify(saved)) }catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
