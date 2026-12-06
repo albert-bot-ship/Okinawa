@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="sea">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a5f8a">
+<title>沖繩自駕規則筆記</title>
+<link rel="icon" href="./icon.PNG" type="image/png">
+<link rel="apple-touch-icon" href="./icon.PNG">
+<script>try{var t=localStorage.getItem('oka2027-theme');if(t){try{t=JSON.parse(t)}catch(e){}document.documentElement.setAttribute('data-theme',t)}}catch(e){}</script>
+<style>
+/* ===== 主題：A 海洋藍（預設） ===== */
+:root,[data-theme="sea"]{
+  --bg:#fdf6e9; --card:#ffffff; --card2:#eef8fb; --line:#dde9ec;
+  --text:#10313f; --sub:#4d6a77; --dim:#8aa0aa;
+  --a1:#3ec6e0; --a2:#0a5f8a; --a3:#ff8a65;
+  --lblue:#0a7fb0; --violet:#0a5f8a; --red:#e0533c; --mblue:#0a5f8a; --green:#13a37a; --amber:#c47a12;
+  --hero:radial-gradient(120% 90% at 100% 0%,rgba(62,198,224,.55),transparent 60%),linear-gradient(180deg,#0a5f8a 0%,#1592b8 55%,#3ec6e0 100%);
+  --herotext:#ffffff; --herosub:rgba(255,255,255,.85);
+  --nav:rgba(253,246,233,.85); --shadow:0 4px 18px rgba(10,95,138,.08);
+  --icon:"🐠"; --divider:#fdf6e9;
+  color-scheme:light;
+}
+/* ===== 主題：B 琉球紅瓦 ===== */
+[data-theme="ryukyu"]{
+  --bg:#f6eedf; --card:#fffaf1; --card2:#f7ecd8; --line:#e6d4b6;
+  --text:#1d3557; --sub:#5b6478; --dim:#9a927f;
+  --a1:#c8372d; --a2:#d9a441; --a3:#1d3557;
+  --lblue:#b8322a; --violet:#a8792a; --red:#c8372d; --mblue:#c8372d; --green:#2f7d5b; --amber:#a8792a;
+  --hero:repeating-radial-gradient(circle at 50% 120%,transparent 0 16px,rgba(0,0,0,.08) 16px 18px),linear-gradient(160deg,#a82a22 0%,#c8372d 55%,#d9603a 100%);
+  --herotext:#fff7e6; --herosub:rgba(255,247,230,.88);
+  --nav:rgba(246,238,223,.88); --shadow:0 4px 16px rgba(120,60,20,.08);
+  --icon:""; --divider:#f6eedf;
+  color-scheme:light;
+}
+/* ===== 主題：C 南國夕陽（深色） ===== */
+[data-theme="sunset"]{
+  --bg:#120d14; --card:#1c1520; --card2:#261c2b; --line:#36293b;
+  --text:#fbeee6; --sub:#c6afb4; --dim:#8a7680;
+  --a1:#ff8a3d; --a2:#ff4f81; --a3:#2ec4d6;
+  --lblue:#ff9d5c; --violet:#ff4f81; --red:#ff5a5a; --mblue:#ff6a4f; --green:#3ed6a0; --amber:#ffc15c;
+  --hero:radial-gradient(60% 50% at 50% 100%,rgba(255,200,90,.55),transparent 70%),linear-gradient(180deg,#2a1033 0%,#7a1f4f 45%,#e2523b 80%,#ff8a3d 100%);
+  --herotext:#fff4ec; --herosub:rgba(255,244,236,.85);
+  --nav:rgba(18,13,20,.8); --shadow:none;
+  --icon:"🌺"; --divider:#120d14;
+  color-scheme:dark;
+}
+:root{--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6;font-size:16px;padding-bottom:env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:var(--lblue);text-decoration:none}
+.mstripe{height:4px;background:linear-gradient(90deg,var(--a1) 0 33.3%,var(--a2) 33.3% 66.6%,var(--a3) 66.6% 100%)}
+header.hero{position:relative;padding:calc(22px + env(safe-area-inset-top)) 20px 40px;background:var(--hero);color:var(--herotext);overflow:hidden}
+.hero .tag{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--herosub);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.hero h1{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.hero h1 em{font-style:normal}
+.hero .meta{margin-top:10px;color:var(--herosub);font-size:14px}
+.hero .deco{position:absolute;right:16px;top:calc(50px + env(safe-area-inset-top));width:78px;height:78px;opacity:.9;pointer-events:none}
+.hero .deco>*{display:none;width:100%;height:100%}
+[data-theme="sea"] .deco .d-sea,[data-theme="ryukyu"] .deco .d-ryu,[data-theme="sunset"] .deco .d-sun{display:block}
+.count{display:flex;gap:10px;margin-top:18px;position:relative}
+.count div{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:10px 6px;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.count b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.count span{font-size:11px;color:var(--herosub)}
+/* 主題切換 */
+.themes{display:flex;gap:6px;margin-top:16px;background:rgba(0,0,0,.18);padding:4px;border-radius:12px;position:relative}
+.themes button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--herotext);font:inherit;font-size:14px;font-weight:700;cursor:pointer;opacity:.75}
+.themes button[aria-pressed="true"]{background:rgba(255,255,255,.92);color:#222;opacity:1}
+.themes button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* 分隔：A、C 用波浪；B 用紅瓦 */
+.divider{display:block;width:100%;height:28px;margin-top:-27px;position:relative;color:var(--divider)}
+.divider svg{display:block;width:100%;height:100%}
+[data-theme="ryukyu"] .divider svg{display:none}
+[data-theme="ryukyu"] .divider{height:16px;margin-top:-15px;background:radial-gradient(circle at 12px 0,transparent 11px,var(--divider) 12px) 0 0/24px 16px repeat-x}
+nav.top{position:sticky;top:0;z-index:20;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav.top::-webkit-scrollbar{display:none}
+nav.top a{display:inline-block;padding:14px 14px;min-height:44px;color:var(--sub);font-size:14px;font-weight:600}
+nav.top a:active{color:var(--text)}
+main{max-width:720px;margin:0 auto;padding:8px 16px 40px}
+section{padding-top:26px}
+h2{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+h2::before{content:var(--icon);font-size:20px;line-height:1}
+[data-theme="ryukyu"] h2::before{content:"";width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12 12 4l10 8z' fill='%23c8372d'/%3E%3Cpath d='M4 12h16v2H4z' fill='%23d9a441'/%3E%3Crect x='6' y='14' width='12' height='7' fill='%231d3557'/%3E%3Crect x='10.5' y='16' width='3' height='5' fill='%23f6eedf'/%3E%3C/svg%3E") center/contain no-repeat}
+h2::after{content:"";flex:1;height:2px;margin-left:4px;border-radius:2px;background:linear-gradient(90deg,var(--a1),transparent)}
+h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card.hl{border-color:var(--a1);box-shadow:0 0 0 1px color-mix(in srgb,var(--a1) 25%,transparent) inset,var(--shadow)}
+[data-theme="ryukyu"] .card{border-top:3px solid var(--a1)}
+[data-theme="ryukyu"] .card.hl{border-top-color:var(--a2)}
+.row{display:flex;justify-content:space-between;gap:12px}
+.muted{color:var(--sub);font-size:14px}
+.small{font-size:13px;color:var(--dim)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:middle}
+.p-blue{background:color-mix(in srgb,var(--lblue) 15%,transparent);color:var(--lblue)}
+.p-violet{background:color-mix(in srgb,var(--violet) 16%,transparent);color:var(--violet)}
+.p-red{background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
+.p-green{background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--green)}
+.p-amber{background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber)}
+.fl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:12px 0 6px}
+.fl .t{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.fl .c{font-size:13px;color:var(--sub)}
+.fl .mid{text-align:center;color:var(--dim);font-size:12px;min-width:80px}
+.fl .mid i{display:block;height:2px;background:linear-gradient(90deg,var(--a1),var(--a2));margin:4px 0;border-radius:2px}
+.fl .r{text-align:right}
+dl.kv{display:grid;grid-template-columns:88px 1fr;gap:6px 10px;font-size:14px;margin-top:10px}
+dl.kv dt{color:var(--sub)}
+dl.kv dd{word-break:break-word}
+.warn{background:color-mix(in srgb,var(--red) 9%,transparent);border:1px solid color-mix(in srgb,var(--red) 40%,transparent);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.note{background:color-mix(in srgb,var(--amber) 9%,transparent);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);color:var(--text);font-size:14px;font-weight:600}
+.btn.pri{background:var(--mblue);border-color:var(--mblue);color:#fff}
+.day{border-left:3px solid var(--a2);padding-left:14px;margin-bottom:6px}
+.day .dh{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.day .dn{font-size:13px;font-weight:800;color:var(--lblue);letter-spacing:.08em}
+.day .dd{font-size:18px;font-weight:800}
+.day ul{list-style:none;font-size:14px}
+.day li{padding:4px 0}
+.day li.tbd{color:var(--dim);font-style:italic}
+.tl{position:relative;margin-top:6px}
+.tl::before{content:"";position:absolute;left:52px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--a1),var(--a2),var(--a3));opacity:.7}
+.tl .s{display:grid;grid-template-columns:44px 1fr;gap:20px;padding:8px 0;position:relative}
+.tl .s::after{content:"";position:absolute;left:47px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--a1)}
+.tl .s.key::after{border-color:var(--red);background:var(--red)}
+.tl .tm{font-weight:800;font-variant-numeric:tabular-nums;font-size:14px;padding-top:2px}
+.tl .ds b{display:block;font-size:15px}
+.tl .ds span{font-size:13px;color:var(--sub)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+.tbl th{color:var(--sub);font-weight:600;font-size:12px}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr.sum td{font-weight:800;border-bottom:none}
+.chk{list-style:none}
+.chk li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk li:last-child{border-bottom:none}
+.chk input{appearance:none;-webkit-appearance:none;flex:0 0 24px;width:24px;height:24px;border-radius:7px;border:2px solid var(--dim);margin-top:1px;cursor:pointer;display:grid;place-items:center}
+.chk input:checked{background:var(--mblue);border-color:var(--mblue)}
+.chk input:checked::after{content:"✓";color:#fff;font-size:15px;font-weight:800}
+.chk input:focus-visible{outline:2px solid var(--lblue);outline-offset:2px}
+.chk label{flex:1;font-size:15px;cursor:pointer}
+.chk li.done label{color:var(--dim);text-decoration:line-through}
+.chk .due{display:block;font-size:12px;color:var(--amber);text-decoration:none}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opt .card{margin:0;padding:12px}
+.opt h4{font-size:15px;margin-bottom:4px}
+.opt p{font-size:13px;color:var(--sub)}
+footer{max-width:720px;margin:0 auto;padding:10px 16px 40px;font-size:12px;color:var(--dim)}
+footer a{color:var(--sub)}
+footer li{margin:4px 0 4px 18px}
+@media (max-width:380px){.opt{grid-template-columns:1fr}.fl .t{font-size:24px}.hero .deco{width:60px;height:60px}}
+
+body{padding-bottom:env(safe-area-inset-bottom)}
+.dtop{position:sticky;top:0;z-index:20;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.dtabs{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+.dtabs::-webkit-scrollbar{display:none}
+.dtabs button{flex:0 0 auto;min-height:46px;padding:0 13px;border:0;background:none;color:var(--sub);font:inherit;font-size:14px;font-weight:700;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.dtabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--a1)}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--herotext);font-size:14px;font-weight:700;margin-bottom:12px;min-height:36px}
+.lead{color:var(--sub);font-size:15px;margin:-6px 0 14px}
+.pane{display:none}.pane.on{display:block;animation:paneIn .25s ease}
+@keyframes paneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rule{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border-bottom:0}
+.rule .ri{flex:0 0 38px;height:38px;border-radius:10px;background:var(--card2);display:grid;place-items:center;font-size:19px}
+.rule > div > b{display:block;font-size:16px}
+.rule p{font-size:15px;color:var(--sub);margin-top:2px}
+.tw{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;padding:3px 9px;border-radius:8px;background:color-mix(in srgb,var(--a1) 14%,transparent);color:var(--text)}
+.quick{border:2px solid var(--a1)}
+.ql{padding-left:22px;font-size:16px}
+.ql li{padding:7px 0;border-bottom:1px dashed var(--line)}
+.ql li:last-child{border-bottom:0}
+.steps{list-style:none;counter-reset:s;margin-top:4px}
+.steps li{position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--a2);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.steps li > b{display:block;font-size:15px}
+.steps span{font-size:14px;color:var(--sub)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
+.cmp div{background:var(--card2);border-radius:12px;padding:12px}
+.cmp div > b{font-size:17px;display:block}
+.cmp span{font-size:13px;color:var(--lblue);font-weight:700}
+.cmp p{font-size:14px;margin-top:4px}
+.bl{padding-left:20px;font-size:15px}
+.bl li{padding:4px 0}
+.diag{width:100%;height:auto;border-radius:12px;margin:4px 0 10px;display:block}
+.signrow{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.signrow div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--sub);font-weight:700}
+.signrow svg{width:64px;height:64px}
+.sgs{display:grid;grid-template-columns:1fr;gap:10px}
+.sg{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.sg-ic{flex:0 0 72px}
+.sg-ic svg{width:72px;height:72px;display:block}
+.sg-t > b{font-size:17px;display:block}
+.sg-t span{font-size:13px;font-weight:700;color:var(--lblue)}
+.sg-t p{font-size:14px;color:var(--sub);margin-top:3px}
+.jpt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.jpt div{background:var(--card2);border-radius:10px;padding:8px 10px}
+.jpt div > b{display:block;font-size:16px}
+.jpt small{display:block;font-size:11px;color:var(--dim)}
+.jpt span{font-size:13px;color:var(--sub)}
+.time{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.time div{background:var(--card2);border-radius:12px;padding:12px;text-align:center;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.time b{display:block;font-size:12px;color:var(--sub)}
+.fuel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fuel div{border-radius:12px;padding:10px;background:var(--card2);border-top:6px solid var(--c)}
+.fuel div > b{display:block;font-size:15px}
+.fuel span{display:block;font-size:13px;font-weight:700}
+.fuel small{font-size:12px;color:var(--sub)}
+.say{font-size:20px;font-weight:800;background:var(--card2);border-left:4px solid var(--a1);border-radius:8px;padding:12px 14px;margin:8px 0}
+.say small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+.sos .call{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.sos .call:last-child{margin-bottom:0}
+.sos a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:76px;border-radius:14px;background:#D7261E;color:#fff;text-align:center;padding:8px}
+.sos .call:last-child a{background:var(--a2)}
+.sos a b{font-size:24px;display:block}
+.sos a span{font-size:12px;opacity:.92}
+.card h3{margin-bottom:8px}
+.card p{font-size:15px}
+footer li{margin:4px 0 4px 18px}
+@media (max-width:380px){.jpt,.cmp{grid-template-columns:1fr}.fuel{grid-template-columns:1fr}}
+@media print{.dtop{display:none}.pane{display:block!important}}
+</style>
+</head>
+<body>
+<div class="mstripe"></div>
+<header class="hero">
+  <a class="back" href="./index.html">‹ 回行程網站</a><br>
+  <span class="tag">DRIVING IN OKINAWA</span>
+  <h1>沖繩自駕<br><em>規則筆記</em></h1>
+  <p class="meta">跟台灣不一樣的地方、停車臨停、沖繩特有規定</p>
+</header>
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 28" preserveAspectRatio="none"><path d="M0 14 C150 0 300 28 450 14 S750 0 900 14 S1100 28 1200 12 V28 H0Z" fill="currentColor"/></svg></div>
+<div class="dtop"><nav class="dtabs" role="tablist" aria-label="分類"><button type="button" role="tab" data-p="quick" aria-selected="true">⚡ 速查</button><button type="button" role="tab" data-p="docs" aria-selected="false">🪪 證件租車</button><button type="button" role="tab" data-p="rules" aria-selected="false">🚦 交通規則</button><button type="button" role="tab" data-p="park" aria-selected="false">🅿️ 停車臨停</button><button type="button" role="tab" data-p="oka" aria-selected="false">🌺 沖繩特有</button><button type="button" role="tab" data-p="hwy" aria-selected="false">🛣️ 高速公路</button><button type="button" role="tab" data-p="gas" aria-selected="false">⛽ 加油</button><button type="button" role="tab" data-p="acc" aria-selected="false">🚨 事故故障</button><button type="button" role="tab" data-p="signs" aria-selected="false">🪧 標誌日文</button><button type="button" role="tab" data-p="nav" aria-selected="false">🧭 導航跟車</button></nav></div>
+<main><section class="pane on" id="p-quick" role="tabpanel" aria-label="⚡ 速查">
+<h2>開車前 10 秒速查</h2>
+<p class="lead">跟台灣最不一樣、最容易出錯的 10 件事。每次上車前看一遍。</p>
+<div class="card quick">
+<ol class="ql">
+<li><b>靠左開</b>，駕駛座在右邊。轉彎、出停車場最容易開錯邊。</li>
+<li><b>方向燈在右、雨刷在左</b>，跟台灣相反，常會按錯。</li>
+<li>看到紅色倒三角「<b>止まれ</b>」一定要<b>完全停住</b>再走。</li>
+<li><b>平交道前一定先停</b>，開窗聽、左右看再過。</li>
+<li><b>紅燈不能轉彎</b>，左轉、右轉都不行；只有亮綠色箭頭才能照箭頭走。</li>
+<li><b>右轉（像台灣左轉）要讓</b>對向直行和左轉的車。</li>
+<li><b>有人要過斑馬線就要停</b>，行人優先。</li>
+<li><b>不能拿手機</b>，導航設好再出發。全車都要繫安全帶。</li>
+<li><b>平日 7:30–9:00、17:30–19:00</b> 那霸一帶有公車專用道，不能開進去。</li>
+<li><b>出事一定打 110</b>，就算只是小擦撞，不報警保險不賠。</li>
+</ol>
+</div>
+<div class="card">
+<h3>3 位駕駛輪流開</h3>
+<p class="muted">換人開一定要停到停車場或安全的地方；在紅燈或塞車時下車換手是違規。</p>
+</div>
+</section><section class="pane" id="p-docs" role="tabpanel" aria-label="🪪 證件租車">
+<h2>證件與租車</h2>
+<div class="card">
+<h3>每位駕駛都要帶的 3 樣</h3>
+<div class="rule"><div class="ri">🪪</div><div><b>台灣駕照正本</b><p>要在效期內。</p></div></div>
+<div class="rule"><div class="ri">📄</div><div><b>駕照日文譯本</b><p>到台灣監理站申請。從<b>入境日本那天起 1 年內</b>有效，出境再入境會重新算。</p></div></div>
+<div class="rule"><div class="ri">🛂</div><div><b>護照</b><p>警察臨檢時可能會要看護照上的入境日期，確認還在 1 年內。</p></div></div>
+<div class="note">開車的 3 位，入境時建議走<b>人工通道</b>請海關蓋入境章，方便證明入境日期。</div>
+</div>
+<div class="card">
+<h3>取車時</h3>
+<ol class="steps"><li><b>核對證件</b><span>3 位駕駛都到櫃台，出示駕照、譯本、護照，登記在合約上。沒登記的人不能開。</span></li><li><b>確認保險</b><span>免責補償（CDW）：發生事故時免除你要付的自負額。營業損失補償（NOC）：車子送修期間租車公司的營業損失，一般另外收；可加購補償方案免除。</span></li><li><b>檢查車況</b><span>繞車一圈，刮傷、凹痕都<b>拍照錄影</b>，跟店員一起在車況表上確認。</span></li><li><b>熟悉車子</b><span>方向燈、雨刷、大燈、油箱蓋開關、油種（看油箱蓋內側）、導航、ETC 卡有沒有插好。</span></li><li><b>記下電話</b><span>合約上的店家電話和道路救援電話存進手機。</span></li></ol>
+</div>
+<div class="card">
+<h3>還車時</h3>
+<ol class="steps"><li><b>加滿油</b><span>還車前到附近加油站加滿（滿タン），收據留著給店員看。</span></li><li><b>清空車內</b><span>垃圾帶走，檢查座椅下、置物箱、後車廂有沒有東西忘了拿。</span></li><li><b>ETC 卡</b><span>還車時一起結算過路費（用租車公司 ETC 卡的話）。</span></li><li><b>車況確認</b><span>跟店員一起看車，有新的刮傷要當場說明。</span></li></ol>
+</div>
+</section><section class="pane" id="p-rules" role="tabpanel" aria-label="🚦 交通規則">
+<h2>基本交通規則</h2>
+<div class="card">
+<div class="rule"><div class="ri">⬅️</div><div><b>靠左行駛</b><p>右駕車、靠左開。多線道時最右邊的車道是超車道，超完車回左邊。</p><div class="tw">🇹🇼 台灣習慣 → 🇯🇵 日本：靠右開 → 靠左開</div></div></div>
+<div class="rule"><div class="ri">🔀</div><div><b>轉彎</b><p>左轉轉小彎（靠左側直接轉）；右轉轉大彎，要開到路口中間等對向車過完。</p><div class="tw">🇹🇼 台灣習慣 → 🇯🇵 日本：台灣的左轉 ＝ 日本的右轉（要等對向）</div></div></div>
+<div class="rule"><div class="ri">🚦</div><div><b>紅燈</b><p>紅燈時不能直行，也<b>不能左轉、右轉</b>。紅燈旁亮綠色箭頭時，只能照箭頭方向走。黃燈原則上要停。</p></div></div>
+<div class="rule"><div class="ri">🛑</div><div><b>止まれ（停車再開）</b><p>紅色倒三角形或地上寫「止まれ」：在停止線前<b>完全停住</b>，確認左右再走。只有減速沒有停下來也算違規。</p></div></div>
+<div class="rule"><div class="ri">🚃</div><div><b>平交道</b><p>不論有沒有柵欄，都要在平交道前<b>先停一次</b>，開窗聽聲音、看左右，確認安全再過。警鈴響或柵欄開始放下就不能進去。</p></div></div>
+<div class="rule"><div class="ri">🚶</div><div><b>行人優先</b><p>斑馬線上有人在走、或有人準備要過，車一定要停下來讓行人先走。轉彎時特別注意斑馬線。</p><div class="tw">🇹🇼 台灣習慣 → 🇯🇵 日本：行人看車 → 車讓行人</div></div></div>
+<div class="rule"><div class="ri">🚗</div><div><b>右轉讓直行</b><p>右轉（越過對向車道）要讓對向的直行車和左轉車先走。</p></div></div>
+<div class="rule"><div class="ri">🏍️</div><div><b>左轉看左後方</b><p>左轉前看左後照鏡和左後方，小心腳踏車、機車從左邊直行過來。</p></div></div>
+<div class="rule"><div class="ri">🔢</div><div><b>速限</b><p>沒有標誌的一般道路最高時速 60 公里；有標誌就照標誌。沖繩市區很多路段是 40–50 公里。</p></div></div>
+<div class="rule"><div class="ri">📱</div><div><b>手機</b><p>開車時不能拿著手機講電話、看螢幕。導航出發前設好，或交給副駕駛操作。</p></div></div>
+<div class="rule"><div class="ri">💺</div><div><b>安全帶、兒童座椅</b><p>前座、後座全部都要繫安全帶。未滿 6 歲的小孩要坐兒童座椅。</p></div></div>
+<div class="rule"><div class="ri">🍺</div><div><b>酒駕零容忍</b><p>喝了酒就不能開。<b>同車的人、借車給他的人、叫他開的人也會被處罰</b>。前一天喝太多隔天也可能還超標。</p></div></div>
+<div class="rule"><div class="ri">📯</div><div><b>喇叭</b><p>日本人很少按喇叭，非必要不要按。</p></div></div>
+<div class="rule"><div class="ri">🚑</div><div><b>救護車、消防車</b><p>聽到警笛要靠左減速或停下，讓緊急車輛先過。路口內不要停，開過路口再靠左。</p></div></div>
+<div class="rule"><div class="ri">🚌</div><div><b>公車起步</b><p>公車打方向燈要從站牌開出來時，後面的車要讓它。</p></div></div>
+<div class="rule"><div class="ri">🟡</div><div><b>黃色中線</b><p>路中間是黃色實線：不能越線超車。白色虛線：安全時可以超車。</p></div></div>
+<div class="rule"><div class="ri">💡</div><div><b>打燈</b><p>轉彎、變換車道、靠邊停車前都要先打方向燈。晚上和隧道內要開大燈。</p></div></div>
+</div>
+</section><section class="pane" id="p-park" role="tabpanel" aria-label="🅿️ 停車臨停">
+<h2>停車與臨時停車</h2>
+<p class="lead">日本把「停一下」分成兩種，規定不一樣。這是跟台灣差最多的地方之一。</p>
+<div class="card">
+<h3>停車 vs 駐車</h3>
+<div class="cmp">
+<div><b>停車（ていしゃ）</b><span>短暫停一下</span><p>人上下車，或很快卸個東西，駕駛<b>在車上、可以馬上開走</b>。</p></div>
+<div><b>駐車（ちゅうしゃ）</b><span>停放</span><p>駕駛<b>離開車子</b>，或等人、搬東西停比較久。進超商買東西也算。</p></div>
+</div>
+<div class="warn">⚠️ 違規停放的判斷跟<b>停多久、走多遠、有沒有熄火、有沒有打雙黃燈都無關</b>。只要違規停放、駕駛離開車子，就可能被貼單。</div>
+</div>
+<div class="card">
+<h3>這些地方連「停一下」都不行（駐停車禁止）</h3>
+<svg viewBox="0 0 360 230" class="diag" role="img" aria-label="駐停車禁止位置示意圖">
+<rect width="360" height="230" fill="#e9ecef"/>
+<rect x="0" y="85" width="360" height="60" fill="#5c6068"/>
+<rect x="150" y="0" width="60" height="230" fill="#5c6068"/>
+<path d="M0 115 H150 M210 115 H360" stroke="#F6C700" stroke-width="2" stroke-dasharray="10 8"/>
+<g fill="#fff"><rect x="214" y="88" width="6" height="54"/><rect x="224" y="88" width="6" height="54"/><rect x="234" y="88" width="6" height="54"/><rect x="244" y="88" width="6" height="54"/></g>
+<rect x="100" y="128" width="50" height="14" fill="#D7261E" opacity=".55"/>
+<rect x="210" y="128" width="64" height="14" fill="#D7261E" opacity=".55"/>
+<rect x="196" y="145" width="14" height="40" fill="#D7261E" opacity=".55"/>
+<rect x="304" y="128" width="56" height="14" fill="#D7261E" opacity=".55"/>
+<rect x="326" y="146" width="6" height="22" fill="#1A5FB4"/><circle cx="329" cy="146" r="7" fill="#1A5FB4"/>
+<text x="125" y="160" text-anchor="middle" font-size="12" fill="#222" font-family="sans-serif">路口 5m</text>
+<text x="246" y="160" text-anchor="middle" font-size="12" fill="#222" font-family="sans-serif">斑馬線 前後5m</text>
+<text x="355" y="186" text-anchor="end" font-size="12" fill="#222" font-family="sans-serif">公車站 10m</text>
+<text x="216" y="180" text-anchor="start" font-size="12" fill="#222" font-family="sans-serif">轉角 5m</text>
+<rect x="8" y="196" width="14" height="10" fill="#D7261E" opacity=".55"/><text x="26" y="205" font-size="11" fill="#222" font-family="sans-serif">紅色＝連臨停都不行</text>
+</svg>
+<ul class="bl">
+<li>有「駐停車禁止」標誌（藍底紅 X），或路邊畫<b>黃色實線</b>的地方</li>
+<li>路口裡面，以及路口邊緣、道路轉角 <b>5 公尺內</b></li>
+<li>斑馬線、腳踏車穿越道上，以及前後 <b>5 公尺內</b></li>
+<li>公車站牌 <b>10 公尺內</b>（公車行駛時間內）</li>
+<li>平交道上，以及前後 <b>10 公尺內</b></li>
+<li>坡頂附近、陡坡、隧道裡</li>
+<li>安全島左側及前後 10 公尺內</li>
+</ul>
+</div>
+<div class="card">
+<h3>這些地方不能停放（駐車禁止），但可以短暫停一下</h3>
+<ul class="bl">
+<li>有「駐車禁止」標誌（藍底紅框、一條斜線）的地方</li>
+<li>停車場、車庫等出入口 <b>3 公尺內</b></li>
+<li>道路施工區旁 5 公尺內</li>
+<li>消防栓、消防設施旁 5 公尺內；火災警報器 1 公尺內</li>
+<li>停車後車子右邊剩下的路寬不到 <b>3.5 公尺</b>的地方</li>
+</ul>
+<div class="signrow"><div><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1A5FB4" stroke="#D7261E" stroke-width="9"/><line x1="22" y1="22" x2="78" y2="78" stroke="#D7261E" stroke-width="9"/></svg><span>駐車禁止</span></div><div><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1A5FB4" stroke="#D7261E" stroke-width="9"/><line x1="22" y1="22" x2="78" y2="78" stroke="#D7261E" stroke-width="9"/><line x1="78" y1="22" x2="22" y2="78" stroke="#D7261E" stroke-width="9"/></svg><span>駐停車禁止</span></div><div><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><rect x="0" y="0" width="100" height="100" fill="#5c6068"/><rect x="0" y="0" width="16" height="100" fill="#b9bcc2"/><path d="M22 0 V100" stroke="#F6C700" stroke-width="5"/><text x="60" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" font-family="sans-serif">路邊</text></svg><span>路邊黃實線</span></div></div>
+</div>
+<div class="card">
+<h3>🙋 臨時要停車怎麼辦？</h3>
+<div class="rule"><div class="ri">🏪</div><div><b>便利商店停車場</b><p>最常用。買個飲料、上廁所都可以，用完就走，不要停太久。</p></div></div>
+<div class="rule"><div class="ri">🛍️</div><div><b>道之驛、超市、景點停車場</b><p>多半免費，休息、換人開、等人都很方便。</p></div></div>
+<div class="rule"><div class="ri">🛣️</div><div><b>高速公路休息站（SA／PA）</b><p>高速公路上要休息、換人開，就到休息站。</p></div></div>
+<div class="rule"><div class="ri">🅿️</div><div><b>投幣式停車場（コインパーキング）</b><p>市區要停 10–30 分鐘，就找這種，按時間計費。</p></div></div>
+<div class="rule"><div class="ri">🚫</div><div><b>不要做的事</b><p>不要在路邊打雙黃燈就下車；不要停在公車專用道（規定時段）；高速公路路肩只有故障、緊急才能停。</p></div></div>
+<div class="note">讓人下車：找不違規的路邊、駕駛不離開座位，人下完馬上開走。在國際通、飯店門口這種車多的地方，最好開進飯店或停車場再讓人下車。</div>
+</div>
+<div class="card">
+<h3>投幣式停車場怎麼用</h3>
+<ol class="steps"><li><b>停進格子</b><span>車輪下的擋板（ロック板）幾分鐘後會自動升起，記下<b>車位號碼</b>。</span></li><li><b>離開前先付錢</b><span>到精算機輸入車位號碼 → 顯示金額 → 付現或刷卡。</span></li><li><b>擋板放下</b><span>付完擋板會降下，<b>要在限定時間內（常見幾分鐘）開走</b>，不然會再升起。</span></li><li><b>柵欄式</b><span>入口取票、出口把票插進機器付錢，柵欄打開就能走。</span></li></ol>
+<div class="jpt"><div><b>満車</b><small>まんしゃ</small><span>客滿</span></div><div><b>空車</b><small>くうしゃ</small><span>有空位</span></div><div><b>精算</b><small>せいさん</small><span>付款</span></div><div><b>入口／出口</b><small>いりぐち／でぐち</small><span>入口／出口</span></div><div><b>最大料金</b><small>さいだいりょうきん</small><span>當日最高收費</span></div><div><b>〇〇分 100円</b><small></small><span>每〇〇分鐘 100 圓</span></div></div>
+</div>
+<div class="card">
+<h3>被貼違停單（黃色貼紙）怎麼辦</h3>
+<ol class="steps"><li><b>不要撕掉不管</b><span>駕駛本人到<b>警察署</b>報到、繳罰款。</span></li><li><b>通知 ORIX</b><span>還車時告知店員。若沒處理，租車公司會向你收取補償費，處理完後再依規定退差額。</span></li><li><b>不要拖</b><span>不處理可能被列入租車黑名單，以後在日本租不到車。</span></li></ol>
+</div>
+</section><section class="pane" id="p-oka" role="tabpanel" aria-label="🌺 沖繩特有">
+<h2>沖繩特有的規定</h2>
+<div class="card">
+<h3>🚌 公車專用道（バスレーン）</h3>
+<p>國道 58 號、330 號、329 號、縣道 29 號等那霸一帶主要道路，最左邊的車道在下面時段是公車專用道，一般車不能開：</p>
+<div class="time"><div><b>早上</b>7:30–9:00</div><div><b>傍晚</b>17:30–19:00</div></div>
+<ul class="bl">
+<li><b>週六、週日、國定假日、1/2、1/3 不實施</b></li>
+<li>這趟會碰到：<b>1/12（二）早上取車、1/13（三）傍晚回那霸、1/14（四）</b>。1/11 是國定假日不實施</li>
+<li>計程車、機車可以走公車專用道；一般車要走其他車道</li>
+<li>要左轉時，依路口前的標示提早換到左邊車道</li>
+</ul>
+<div class="signrow"><div><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="6" fill="#1A5FB4"/><rect x="24" y="18" width="52" height="40" rx="6" fill="#FFFFFF"/><rect x="30" y="24" width="40" height="16" fill="#1A5FB4"/><circle cx="34" cy="60" r="5" fill="#FFFFFF"/><circle cx="66" cy="60" r="5" fill="#FFFFFF"/><text x="50" y="86" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF" font-family="sans-serif">専用</text></svg><span>公車專用</span></div></div>
+</div>
+<div class="card">
+<h3>🤝 讓公車車道（ゆずり愛バスレーン）</h3>
+<p>2026 年 11 月 2 日到 2027 年 3 月 31 日，國道 58 號等路段在<b>平日 6:00–22:00</b> 實施「協力型」公車車道：開在最左邊車道時，後面有公車來，<b>請盡量讓開</b>。這不是強制、沒有罰則，但這趟剛好在實施期間內。</p>
+</div>
+<div class="card">
+<div class="rule"><div class="ri">🌧️</div><div><b>下雨路很滑</b><p>沖繩的柏油路面雨後特別滑，煞車距離變長，下雨時放慢、拉開車距。</p></div></div>
+<div class="rule"><div class="ri">🔄</div><div><b>中線會依時段變換</b><p>那霸市區有些路段（例如縣道 29 號部分路段）的車道方向會依時段改變，注意頭上的車道號誌（綠箭頭可走、紅 X 不能走）。</p></div></div>
+<div class="rule"><div class="ri">🇺🇸</div><div><b>美軍相關車輛</b><p>沖繩有美軍基地，看到車牌上有「Y」字的私人車輛是美軍相關人員的車，正常保持車距即可；基地大門不要誤開進去。</p></div></div>
+<div class="rule"><div class="ri">🚗</div><div><b>租車很多</b><p>車牌上有「わ」或「れ」的是租車，駕駛可能也是觀光客，保持距離、多注意突然減速或變換車道。</p></div></div>
+<div class="rule"><div class="ri">🦆</div><div><b>北部山區動物</b><p>北部山區（山原）可能有小動物或鳥類穿越道路，看到黃色菱形動物標誌要減速。</p></div></div>
+<div class="rule"><div class="ri">💨</div><div><b>強風</b><p>1 月東北季風強，過古宇利大橋等跨海大橋要握穩方向盤；海邊停車開車門時抓好門，避免被風吹開撞到隔壁車。</p></div></div>
+<div class="rule"><div class="ri">🚦</div><div><b>那霸塞車</b><p>早上 7–9 點、傍晚 17–19 點那霸市區很塞，行程盡量避開。</p></div></div>
+</div>
+</section><section class="pane" id="p-hwy" role="tabpanel" aria-label="🛣️ 高速公路">
+<h2>沖繩自動車道（高速公路）</h2>
+<div class="card">
+<div class="rule"><div class="ri">🛣️</div><div><b>路線</b><p>那霸（那覇 IC）到名護（許田 IC），全長約 57 公里。往北部景點（美麗海水族館、古宇利島）走這條最快。</p></div></div>
+<div class="rule"><div class="ri">🔢</div><div><b>速限</b><p>照標誌，沖繩自動車道最高 80 公里。最右邊是超車道，超完車回左邊。</p></div></div>
+<div class="rule"><div class="ri">💳</div><div><b>收費方式</b><p>現金、信用卡或 ETC。<b>ETC 比現金便宜</b>。</p></div></div>
+<div class="rule"><div class="ri">🟣</div><div><b>ETC 車道</b><p>收費站上方紫色「ETC」標示的車道。要先確認 ETC 卡插好，通過時<b>降到時速 20 公里以下</b>。</p></div></div>
+<div class="rule"><div class="ri">🟢</div><div><b>一般車道</b><p>綠色「一般」標示：入口按鈕取票，出口把票和錢（或卡）交給收費員。</p></div></div>
+<div class="rule"><div class="ri">🅿️</div><div><b>休息站</b><p>每個方向各有 1 個服務區「伊芸 SA」和 1 個停車區「中城 PA」，可上廁所、吃東西、買伴手禮。</p></div></div>
+<div class="rule"><div class="ri">⛽</div><div><b>先加油</b><p>伊芸 SA 沒有加油站，上高速前油不夠就先在一般道路加好。</p></div></div>
+<div class="rule"><div class="ri">🚫</div><div><b>不能做</b><p>不能迴轉、不能倒車、不能在路肩停車（故障除外）。開過交流道就到下一個再出去。</p></div></div>
+</div>
+<div class="card">
+<h3>ETC 卡使用</h3>
+<ol class="steps"><li><b>租車時</b><span>跟 ORIX 說要 ETC 卡，確認插在車上的 ETC 機裡。</span></li><li><b>上車確認</b><span>發動後 ETC 機會有聲音提示卡片狀態，有錯誤就先處理。</span></li><li><b>過收費站</b><span>走紫色 ETC 車道，慢慢開，柵欄打開再過。</span></li><li><b>還車結算</b><span>還車時跟租車費一起算過路費。</span></li></ol>
+<div class="jpt"><div><b>ETC専用</b><small>イーティーシーせんよう</small><span>只限 ETC</span></div><div><b>一般</b><small>いっぱん</small><span>人工收費</span></div><div><b>料金所</b><small>りょうきんじょ</small><span>收費站</span></div><div><b>出口</b><small>でぐち</small><span>出口</span></div><div><b>方面</b><small>ほうめん</small><span>往〇〇方向</span></div><div><b>合流注意</b><small>ごうりゅうちゅうい</small><span>注意匯入車流</span></div></div>
+</div>
+</section><section class="pane" id="p-gas" role="tabpanel" aria-label="⛽ 加油">
+<h2>加油</h2>
+<div class="card">
+<h3>油種</h3>
+<div class="fuel">
+<div style="--c:#D7261E"><b>レギュラー</b><span>一般汽油</span><small>紅色油槍・租車通常加這個</small></div>
+<div style="--c:#F6C700"><b>ハイオク</b><span>高級汽油</span><small>黃色油槍</small></div>
+<div style="--c:#1F9D55"><b>軽油</b><span>柴油</span><small>綠色油槍・<b>汽油車加錯會壞</b></small></div>
+</div>
+<p class="muted" style="margin-top:8px">油種寫在油箱蓋內側或租車合約上，取車時先確認。常見連鎖：ENEOS、Cosmo、JA-SS、apollostation。</p>
+</div>
+<div class="card">
+<h3>自助加油（セルフ）步驟</h3>
+<ol class="steps"><li><b>停好熄火</b><span>油箱那一側靠近加油機，引擎熄火。</span></li><li><b>先摸靜電板</b><span>加油機上的黑色圓形板子，先用手摸一下消除靜電。</span></li><li><b>操作螢幕</b><span>選付款方式（現金／信用卡），選油種「レギュラー」，選「満タン」（加滿）。</span></li><li><b>開油箱、加油</b><span>拿紅色油槍加油，跳停就是滿了，不要再補。</span></li><li><b>拿收據</b><span>收據收好，還車時給店員看。用現金的話，找零有時要拿收據到旁邊機器換。</span></li></ol>
+</div>
+<div class="card">
+<h3>有人服務（フルサービス）</h3>
+<p>開到加油機旁、熄火，店員過來時說：</p>
+<div class="say">レギュラー満タン、カードで。<small>（一般汽油加滿，刷卡）</small></div>
+<p class="muted">付現金就說「現金で」。</p>
+</div>
+</section><section class="pane" id="p-acc" role="tabpanel" aria-label="🚨 事故故障">
+<h2>事故與故障</h2>
+<div class="card sos">
+<div class="call"><a href="tel:110"><b>110</b><span>警察（事故一定要報）</span></a><a href="tel:119"><b>119</b><span>救護車・消防</span></a></div>
+<div class="call"><a href="tel:+81988690543"><b>ORIX</b><span>美栄橋駅前店 098-869-0543</span></a><a href="tel:%238139"><b>#8139</b><span>JAF 道路救援</span></a></div>
+</div>
+<div class="card">
+<h3>發生事故（就算只是小擦撞）</h3>
+<ol class="steps"><li><b>確保安全</b><span>打雙黃燈，車子能動就移到路邊，人到安全的地方。</span></li><li><b>救人</b><span>有人受傷先救護、打 119 叫救護車。</span></li><li><b>一定報警 110</b><span>就算沒人受傷、只是擦到牆或電線桿也要報。沒有報警就拿不到<b>事故證明</b>，保險不會理賠。</span></li><li><b>通知 ORIX</b><span>報警後馬上打給租車公司，照指示處理。</span></li><li><b>不要私下和解</b><span>不要自己跟對方談賠償、不要現場給錢，交給警察和保險處理。</span></li><li><b>拍照記錄</b><span>現場、車損、對方車牌和駕照都拍照，記下對方姓名電話。</span></li></ol>
+<div class="note">肇事後沒救人、沒報警，處罰會非常重。</div>
+</div>
+<div class="card">
+<h3>故障、爆胎、沒電</h3>
+<ol class="steps"><li><b>移到安全處</b><span>打雙黃燈；高速公路上停到路肩，人到護欄外面。</span></li><li><b>放三角警示牌</b><span>高速公路上一定要放（通常在後車廂）。</span></li><li><b>打給 ORIX</b><span>照合約上的道路救援電話聯絡。</span></li></ol>
+</div>
+<div class="card">
+<div class="jpt"><div><b>事故です</b><small>じこです</small><span>出車禍了</span></div><div><b>けが人がいます</b><small>けがにんがいます</small><span>有人受傷</span></div><div><b>救急車をお願いします</b><small>きゅうきゅうしゃを おねがいします</small><span>請派救護車</span></div><div><b>レンタカーです</b><small>れんたかーです</small><span>這是租來的車</span></div><div><b>中国語は話せますか</b><small>ちゅうごくごは はなせますか</small><span>會說中文嗎</span></div><div><b>ここはどこですか</b><small>ここは どこですか</small><span>這裡是哪裡</span></div></div>
+<p class="muted" style="margin-top:8px">說不清楚地點時，看路邊電線桿上的地址牌、附近店名，或打開 Google 地圖把位置念給對方或傳過去。</p>
+</div>
+</section><section class="pane" id="p-signs" role="tabpanel" aria-label="🪧 標誌日文">
+<h2>常見標誌與日文</h2>
+<p class="lead">標誌是自己畫的簡化示意，形狀和顏色比照日本的標誌。</p>
+<div class="sgs"><div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><path d="M6 12 H94 L50 92 Z" fill="#D7261E" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/><text x="50" y="44" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF" font-family="sans-serif">止まれ</text></svg></div><div class="sg-t"><b>止まれ</b><span>停車再開</span><p>紅色倒三角形。一定要在停止線前<b>完全停住</b>（車輪不動），左右確認後再走。只有減速不算停。</p></div></div>
+<div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><path d="M6 12 H94 L50 92 Z" fill="#D7261E" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/><text x="50" y="44" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF" font-family="sans-serif">徐行</text></svg></div><div class="sg-t"><b>徐行</b><span>慢行</span><p>紅色倒三角形寫「徐行」。要降到能馬上停住的速度（大約時速 10 公里以下）。</p></div></div>
+<div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#D7261E"/><rect x="18" y="42" width="64" height="16" fill="#FFFFFF"/></svg></div><div class="sg-t"><b>車両進入禁止</b><span>禁止進入</span><p>紅底白橫槓。單行道的出口常見，<b>不能從這邊開進去</b>。</p></div></div>
+<div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#FFFFFF" stroke="#D7261E" stroke-width="9"/></svg></div><div class="sg-t"><b>車両通行止め</b><span>禁止車輛通行</span><p>白底紅框、中間空白。所有車都不能通行。</p></div></div>
+<div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1A5FB4" stroke="#D7261E" stroke-width="9"/><line x1="22" y1="22" x2="78" y2="78" stroke="#D7261E" stroke-width="9"/></svg></div><div class="sg-t"><b>駐車禁止</b><span>禁止停放</span><p>藍底紅框、<b>一條</b>紅斜線。不能停放，但人上下車這種短暫停車（停車）可以。</p></div></div>
+<div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1A5FB4" stroke="#D7261E" stroke-width="9"/><line x1="22" y1="22" x2="78" y2="78" stroke="#D7261E" stroke-width="9"/><line x1="78" y1="22" x2="22" y2="78" stroke="#D7261E" stroke-width="9"/></svg></div><div class="sg-t"><b>駐停車禁止</b><span>禁止臨停也禁止停放</span><p>藍底紅框、<b>紅色 X</b>。連短暫停一下讓人上下車都不行。</p></div></div>
+<div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#FFFFFF" stroke="#D7261E" stroke-width="9"/><text x="50" y="63" text-anchor="middle" font-size="40" font-weight="900" fill="#1A5FB4" font-family="sans-serif">50</text></svg></div><div class="sg-t"><b>最高速度</b><span>最高速限</span><p>白底紅框藍字。數字就是最高時速。沒有標誌的一般道路最高 60 公里。</p></div></div>
+<div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#FFFFFF" stroke="#D7261E" stroke-width="9"/><path d="M62 74 V44 a14 14 0 0 0 -28 0 V58" fill="none" stroke="#111" stroke-width="7"/><path d="M24 54 L34 70 L44 54 Z" fill="#111"/><line x1="22" y1="22" x2="78" y2="78" stroke="#D7261E" stroke-width="8"/></svg></div><div class="sg-t"><b>転回禁止</b><span>禁止迴轉</span><p>白底紅框、迴轉箭頭加紅斜線。</p></div></div>
+<div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><rect x="4" y="26" width="92" height="48" rx="5" fill="#1A5FB4"/><path d="M14 50 H70" stroke="#FFFFFF" stroke-width="9"/><path d="M66 36 L88 50 L66 64 Z" fill="#FFFFFF"/></svg></div><div class="sg-t"><b>一方通行</b><span>單行道</span><p>藍底白箭頭（常寫「一方通行」）。只能往箭頭方向開。</p></div></div>
+<div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#1A5FB4"/><path d="M50 82 V30" stroke="#FFFFFF" stroke-width="9"/><path d="M34 36 L50 16 L66 36 Z" fill="#FFFFFF"/></svg></div><div class="sg-t"><b>指定方向外進行禁止</b><span>只能往箭頭方向</span><p>藍色圓形白箭頭。只能照箭頭方向走（例：只能直行，不能左右轉）。</p></div></div>
+<div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="6" fill="#1A5FB4"/><path d="M50 12 L88 84 H12 Z" fill="#FFFFFF"/><circle cx="50" cy="40" r="6" fill="#111"/><path d="M50 47 L46 64 L38 76 M48 58 L58 76 M44 52 L36 58 M50 52 L60 56" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><div class="sg-t"><b>横断歩道</b><span>行人穿越道</span><p>藍底白三角、裡面有行人。前面有斑馬線，有人要過就一定要停。</p></div></div>
+<div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><path d="M50 4 L96 50 L50 96 L4 50 Z" fill="#F6C700" stroke="#111" stroke-width="3"/><rect x="28" y="38" width="44" height="24" rx="4" fill="#111"/><rect x="33" y="42" width="10" height="8" fill="#F6C700"/><rect x="57" y="42" width="10" height="8" fill="#F6C700"/><path d="M26 70 H74" stroke="#111" stroke-width="4"/></svg></div><div class="sg-t"><b>踏切あり</b><span>前有平交道</span><p>黃色菱形。前面有平交道，要在平交道前<b>先停一次</b>，開窗聽、左右看再過。</p></div></div>
+<div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><path d="M50 4 L96 50 L50 96 L4 50 Z" fill="#F6C700" stroke="#111" stroke-width="3"/><ellipse cx="50" cy="56" rx="16" ry="11" fill="#111"/><circle cx="66" cy="44" r="7" fill="#111"/><path d="M71 44 L80 46 L71 48 Z" fill="#111"/><path d="M44 66 L42 78 M56 66 L58 78" stroke="#111" stroke-width="4"/></svg></div><div class="sg-t"><b>動物が飛び出すおそれ</b><span>小心動物</span><p>黃色菱形、動物圖案。沖繩北部山區可能畫的是山原秧雞（やんばるくいな）等，要減速。</p></div></div>
+<div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="6" fill="#1A5FB4"/><rect x="24" y="18" width="52" height="40" rx="6" fill="#FFFFFF"/><rect x="30" y="24" width="40" height="16" fill="#1A5FB4"/><circle cx="34" cy="60" r="5" fill="#FFFFFF"/><circle cx="66" cy="60" r="5" fill="#FFFFFF"/><text x="50" y="86" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF" font-family="sans-serif">専用</text></svg></div><div class="sg-t"><b>バス専用</b><span>公車專用道</span><p>藍底白巴士＋「専用」，下方會寫時段（沖繩多為平日 7:30–9:00、17:30–19:00）。這段時間一般車不能開進該車道。</p></div></div>
+<div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><rect x="0" y="0" width="100" height="100" fill="#5c6068"/><path d="M50 0 V100" stroke="#F6C700" stroke-width="6"/><path d="M22 10 V30 M22 45 V65 M22 80 V100 M78 10 V30 M78 45 V65 M78 80 V100" stroke="#FFFFFF" stroke-width="3"/></svg></div><div class="sg-t"><b>黄色の中央線</b><span>黃色中線</span><p>路中間是<b>黃色實線</b>：不能越線超車。白色虛線才可以在安全時超車。</p></div></div>
+<div class="sg"><div class="sg-ic"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><rect x="0" y="0" width="100" height="100" fill="#5c6068"/><rect x="0" y="0" width="16" height="100" fill="#b9bcc2"/><path d="M22 0 V100" stroke="#F6C700" stroke-width="5"/><text x="60" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" font-family="sans-serif">路邊</text></svg></div><div class="sg-t"><b>路側の黄色実線</b><span>路邊黃色實線</span><p>路邊畫<b>黃色實線</b>＝駐停車禁止，連臨停都不行。</p></div></div></div>
+<div class="card" style="margin-top:12px">
+<h3>路上常見的日文</h3>
+<div class="jpt"><div><b>止まれ</b><small>とまれ</small><span>停車</span></div><div><b>徐行</b><small>じょこう</small><span>慢行</span></div><div><b>一方通行</b><small>いっぽうつうこう</small><span>單行道</span></div><div><b>通行止</b><small>つうこうどめ</small><span>禁止通行</span></div><div><b>工事中</b><small>こうじちゅう</small><span>施工中</span></div><div><b>右折／左折</b><small>うせつ／させつ</small><span>右轉／左轉</span></div><div><b>直進</b><small>ちょくしん</small><span>直行</span></div><div><b>優先</b><small>ゆうせん</small><span>優先</span></div><div><b>注意</b><small>ちゅうい</small><span>注意</span></div><div><b>渋滞</b><small>じゅうたい</small><span>塞車</span></div><div><b>駐車場</b><small>ちゅうしゃじょう</small><span>停車場</span></div><div><b>出口</b><small>でぐち</small><span>出口</span></div><div><b>この先</b><small>このさき</small><span>前方</span></div><div><b>スクールゾーン</b><small></small><span>學區（限時禁止車輛）</span></div><div><b>車線減少</b><small>しゃせんげんしょう</small><span>車道減少</span></div><div><b>落石注意</b><small>らくせきちゅうい</small><span>小心落石</span></div></div>
+</div>
+</section><section class="pane" id="p-nav" role="tabpanel" aria-label="🧭 導航跟車">
+<h2>導航與 2 台車同行</h2>
+<div class="card">
+<h3>設定導航的方法</h3>
+<div class="rule"><div class="ri">📞</div><div><b>用電話號碼</b><p>日本的車用導航可以輸入目的地的電話號碼直接找到，最快最準。</p></div></div>
+<div class="rule"><div class="ri">🔢</div><div><b>用 MAPCODE</b><p>沖繩的旅遊書、景點官網常附「MAPCODE（マップコード）」數字，輸入就能定位到停車場附近。</p></div></div>
+<div class="rule"><div class="ri">📱</div><div><b>用手機 Google 地圖</b><p>可以用手機導航，但要固定在手機架上，<b>開車時不能拿在手上操作</b>，交給副駕駛。出發前先下載離線地圖。</p></div></div>
+<div class="rule"><div class="ri">🅿️</div><div><b>目的地設停車場</b><p>景點的入口和停車場常常不在同一個地方，目的地盡量設停車場。</p></div></div>
+</div>
+<div class="card">
+<h3>🚙🚙 2 台車同行</h3>
+<div class="rule"><div class="ri">🧭</div><div><b>各自設好導航</b><p>兩台車都設同一個目的地，不要只靠跟前車。</p></div></div>
+<div class="rule"><div class="ri">📍</div><div><b>約好集合點</b><p>每一段都先約好下一個集合點（景點停車場、休息站、超商），走散了直接到集合點會合。</p></div></div>
+<div class="rule"><div class="ri">🟡</div><div><b>不要為了跟車闖黃燈</b><p>前車過了、後車遇到黃燈紅燈就停，到集合點等。</p></div></div>
+<div class="rule"><div class="ri">📞</div><div><b>聯絡交給副駕駛</b><p>開 LINE 群組通話保持聯絡，由副駕駛講，駕駛不要拿手機。</p></div></div>
+<div class="rule"><div class="ri">⛽</div><div><b>一起加油</b><p>兩台車油量差不多時一起加，還車前也一起加滿。</p></div></div>
+<div class="rule"><div class="ri">🅿️</div><div><b>停車位</b><p>那霸海灘邊飯店停車場不能預約、先到先停，兩台都要找位子，那天傍晚早點回飯店。</p></div></div>
+</div>
+</section></main>
+<footer>
+  <div class="mstripe" style="margin-bottom:14px;opacity:.6"></div>
+  <b>資料來源</b>
+  <ul>
+<li><a href="https://www.police.pref.fukuoka.jp/data/open/cnt/3/23136/1/1Chinese-han.pdf" target="_blank" rel="noopener">日本警察廳・都道府縣警察：在日本安全駕駛（繁體中文）</a></li>
+<li><a href="https://www.police.pref.wakayama.lg.jp/02_koutsu/jikoboushi/documents/rule.pdf" target="_blank" rel="noopener">和歌山縣警：基本交通規則（中英日）</a></li>
+<li><a href="https://jaf.or.jp/-/media/1/2590/2708/3096/pdf_info_traditional_chinese_202607_ippan_001.pdf" target="_blank" rel="noopener">JAF：日文譯本規定（繁體中文）</a></li>
+<li><a href="https://www.police.pref.kanagawa.jp/assets/entry/pdf/f4051_01.pdf" target="_blank" rel="noopener">神奈川縣警：駐停車禁止場所</a>、<a href="https://www.city.nagoya.jp/bousai/anzen/1014355/1014415/1014418.html" target="_blank" rel="noopener">名古屋市：駐車・停車禁止場所</a></li>
+<li><a href="https://www.pref.shizuoka.jp/police/anzen/jiko/ihochusha/qa.html" target="_blank" rel="noopener">靜岡縣警：違規停車 Q&amp;A</a>、<a href="https://kuruma-news.jp/post/371704" target="_blank" rel="noopener">くるまのニュース：租車違停處理</a></li>
+<li><a href="https://www.police.pref.okinawa.jp/docs/2015030300110/file_contents/R07_.pdf" target="_blank" rel="noopener">沖繩縣警：公車專用道規制圖（2025/5/2 起）</a>、<a href="https://www.police.pref.okinawa.jp/docs/2015030300110/file_contents/R3_bus_jp.pdf" target="_blank" rel="noopener">（實施除外日）</a></li>
+<li><a href="https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/040/938/45siryou3.pdf" target="_blank" rel="noopener">沖繩縣：協力型公車車道實證實驗</a>、<a href="https://www.excite.co.jp/news/article/OkinawaTimes_1885382/" target="_blank" rel="noopener">沖繩時報</a></li>
+<li><a href="https://ryukyushimpo.jp/news/entry-806100.html" target="_blank" rel="noopener">琉球新報：那霸中線變換</a></li>
+<li><a href="https://www.driveplaza.com/sapa/1350/1350046/1/" target="_blank" rel="noopener">NEXCO 西日本：伊芸 SA</a>、<a href="https://www.driveplaza.com/sapa/1350/1350016/1/" target="_blank" rel="noopener">中城 PA</a>、<a href="https://kids.rurubu.jp/article/sapa/80043242/" target="_blank" rel="noopener">るるぶ（SA 設施）</a></li>
+<li><a href="https://www.w-nexco.co.jp/lp/okinawa_ageageetc/travel/" target="_blank" rel="noopener">NEXCO 西日本：沖繩 ETC</a>、<a href="https://travel.yam.com/post/2387" target="_blank" rel="noopener">yam：沖繩租車</a></li>
+<li><a href="https://www.funtime.com.tw/blog/funtime/okinawa-car-rental-comparison" target="_blank" rel="noopener">FunTime：限速、油種、兒童座椅</a>、<a href="https://www.fubon.com/insurance/blog/lifestyle/okinawa-self-driving.html" target="_blank" rel="noopener">富邦：雨天路滑、報警</a>、<a href="https://uptogo.com.tw/?p=932570" target="_blank" rel="noopener">uptogo：止まれ、方向燈</a></li>
+<li><a href="https://www.nownews.com/news/6712950" target="_blank" rel="noopener">NOWnews：紅燈換駕駛違規</a></li>
+</ul>
+  <p style="margin-top:8px">規定以日本警察和現場標誌為準。標誌圖為簡化示意。</p>
+</footer>
+<script>
+(function(){
+  var TC={sea:'#0a5f8a',ryukyu:'#a82a22',sunset:'#2a1033'};
+  var th=document.documentElement.getAttribute('data-theme');
+  var m=document.querySelector('meta[name="theme-color"]'); if(m&&TC[th]) m.setAttribute('content',TC[th]);
+  var btns=document.querySelectorAll('.dtabs button');
+  function show(k,scroll){
+    btns.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-p')===k?'true':'false');});
+    document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+k);});
+    var a=document.querySelector('.dtabs [aria-selected="true"]'); if(a&&a.scrollIntoView) a.scrollIntoView({block:'nearest',inline:'center'});
+    try{history.replaceState(null,'','#'+k);}catch(e){}
+    if(scroll){var y=document.querySelector('.dtop').getBoundingClientRect().top+window.scrollY; if(window.scrollY>y) window.scrollTo({top:y});}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-p'),true);});});
+  var h=location.hash.slice(1); if(document.getElementById('p-'+h)) show(h,false);
+})();
+</script>
+</body>
+</html>
