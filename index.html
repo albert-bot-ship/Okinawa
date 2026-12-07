@@ -591,6 +591,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   <button type="button" data-go="car">🚗 ORIX</button>
   <button type="button" data-go="hotel" data-find="停車">🅿️ 停車</button>
   <button type="button" data-go="drive">⚠️ 自駕規則</button>
+  <button type="button" data-go="fuel">⛽ 加油</button>
   <button type="button" data-go="fx">💴 匯率</button>
   <button type="button" data-go="expenses">🧾 記帳</button>
   <button type="button" data-go="hotel" data-find="免費取消">⏰ 取消期限</button>
@@ -767,7 +768,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       <div class="s drv"><div class="tm"></div><div class="ds"><a class="drvbar" href="https://www.google.com/maps/dir/?api=1&destination=%E7%80%AC%E9%95%B7%E5%B3%B6%E3%82%A6%E3%83%9F%E3%82%AB%E3%82%B8%E3%83%86%E3%83%A9%E3%82%B9&travelmode=driving" target="_blank" rel="noopener" aria-label="Google 地圖導航到瀨長島"><i>🚗</i><b>約 30 分</b><small>估計</small><span class="go">導航到 瀨長島 ›</span></a></div></div>
       <div class="s"><div class="tm">13:15</div><div class="ds"><b>瀨長島 Umikaji Terrace</b><span>離那霸機場約 12 分，可以看飛機起降</span></div></div>
       <div class="s drv"><div class="tm"></div><div class="ds"><a class="drvbar" href="https://www.google.com/maps/dir/?api=1&destination=%E3%82%AA%E3%83%AA%E3%83%83%E3%82%AF%E3%82%B9%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E7%BE%8E%E6%A0%84%E6%A9%8B%E9%A7%85%E5%89%8D%E5%BA%97&travelmode=driving" target="_blank" rel="noopener" aria-label="Google 地圖導航到ORIX 美栄橋（先加油）"><i>🚗</i><b>約 25 分</b><small>估計</small><span class="go">導航到 ORIX 美栄橋（先加油） ›</span></a></div></div>
-      <div class="s"><div class="tm">15:10</div><div class="ds"><b>2 台都加滿油</b><span>美栄橋附近加油站；「レギュラー満タン」，保留收據</span></div></div>
+      <div class="s"><div class="tm">15:10</div><div class="ds"><b>2 台都加滿油</b><span>美栄橋附近加油站；「レギュラー満タン」，2 張收據都保留・<a href="#fuel">看加油教學 ›</a></span></div></div>
       <div class="s key"><div class="tm">15:30</div><div class="ds"><b>美栄橋 2 台一起還車 → 單軌到機場</b><span><a href="#back">看回程動線</a></span></div></div>
       <div class="s key"><div class="tm">18:50</div><div class="ds"><b>JX303 起飛</b><span>19:40 抵達台中</span></div></div>
     </div>
@@ -811,7 +812,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     <div class="tl" style="margin-top:12px">
       <div class="s key"><div class="tm">10:00</div><div class="ds"><b>車開離飯店停車場</b><span>停車只能停到 10:00；11:00 前退房</span></div></div>
       <div class="s"><div class="tm">10:15</div><div class="ds"><b>首里城 → 午餐 → 瀨長島</b><span>行李放在車上，跟著車走（詳見 D4）</span></div></div>
-      <div class="s"><div class="tm">15:10</div><div class="ds"><b>2 台都加滿油</b><span>到美栄橋附近加油站加滿，2 張收據都保留</span></div></div>
+      <div class="s"><div class="tm">15:10</div><div class="ds"><b>2 台都加滿油</b><span>到美栄橋附近加油站加滿，2 張收據都保留・<a href="#fuel">看加油教學 ›</a></span></div></div>
       <div class="s key"><div class="tm">15:30</div><div class="ds"><b>ORIX 美栄橋駅前店 2 台一起還車</b><span>6 人＋6 箱一起下車，2 台都檢查有沒有遺留物品</span></div></div>
       <div class="s"><div class="tm">15:45</div><div class="ds"><b>ゆいレール 美栄橋站上車</b><span>往那霸空港方向，約 14 分，終點站下車</span></div></div>
       <div class="s"><div class="tm">16:05</div><div class="ds"><b>抵達那霸機場站</b><span>2 樓連通道進航廈，再走到國際線航廈 3 樓出境大廳</span></div></div>
@@ -1061,10 +1062,59 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     <div class="rule"><div class="ri">🛑</div><div><b>「止まれ」一定要完全停下</b><p>紅色倒三角形標誌和沒有號誌的平交道，都要完全停住、看清楚再開。</p></div></div>
     <div class="rule"><div class="ri">🚌</div><div><b>巴士專用道</b><p>國道 58 號等路段，平日 7:30–9:00、17:30–19:00 不能開進巴士專用道。D2 改成 11:00 出發、D3 吃完晚餐 19:15 後才回那霸，都已經避開；臨時改行程時再注意。</p></div></div>
     <div class="rule"><div class="ri">🛣️</div><div><b>沖繩自動車道</b><p>限速 80 km/h，最右邊是超車道。那霸到許田：ETC ¥1,040、現金 ¥1,610（普通車）。ETC 車道要降到時速 20 km 以下。</p></div></div>
-    <div class="rule"><div class="ri">⛽</div><div><b>加油</b><p>一般汽油叫「レギュラー」（紅色油槍）；還車前加滿，說「レギュラー満タン」。常見連鎖：ENEOS、Cosmo、JA-SS。</p></div></div>
+    <div class="rule"><div class="ri">⛽</div><div><b>加油</b><p>一般汽油叫「レギュラー」（紅色油槍）；還車前加滿，說「レギュラー満タン」。常見連鎖：ENEOS、Cosmo、JA-SS。 <a href="#fuel">看加油教學 ›</a></p></div></div>
     <div class="rule"><div class="ri">🌧️</div><div><b>下雨路滑</b><p>沖繩的柏油路面雨後特別滑，放慢速度。</p></div></div>
     <div class="rule"><div class="ri">🚓</div><div><b>出事一定報警（110）</b><p>就算只是小擦撞，也要報警拿事故證明，不然保險不理賠。再通知 ORIX。</p></div></div>
     <div class="rule"><div class="ri">🍺</div><div><b>開車的人不能喝酒</b><p>日本酒駕罰得很重，同車的人也會被罰。</p></div></div>
+  </div>
+</section>
+
+<section id="fuel" data-title="加油教學">
+  <h2>加油教學</h2>
+  <div class="card hl">
+    <h3>⛽ 先記住這 3 件事</h3>
+    <div class="rule"><div class="ri">🔴</div><div><b>只加紅色油槍「レギュラー」</b><p>紅色＝一般汽油（レギュラー）、黃色＝高級汽油（ハイオク）、綠色＝柴油（軽油）。「軽油」是柴油，不是輕型車的油，加錯會傷引擎。油種也寫在油箱蓋內側的貼紙，取車時先看一次。</p></div></div>
+    <div class="rule"><div class="ri">🈵</div><div><b>還車前一定要加滿「満タン」</b><p>D4 15:10 在 ORIX 附近 2 台都加滿，<strong>2 張收據都保留</strong>，還車時可能會被要求出示。</p></div></div>
+    <div class="rule"><div class="ri">🪧</div><div><b>看招牌分店型</b><p>「セルフ」＝自助，自己操作；「フルサービス」／「フル」＝店員幫你加。店名沒寫「セルフ」的多半是有人服務，不想自己操作就選這種（通常晚上 8、9 點就關，白天去）。</p></div></div>
+  </div>
+
+  <div class="card">
+    <h3>🙋 有人服務（フルサービス）</h3>
+    <p class="muted">開到加油機旁、熄火，店員過來時說：</p>
+    <div class="note" style="font-size:16px"><b>レギュラー満タンでお願いします。カードで。</b><br><span class="small">（Regyurā mantan de onegaishimasu. Kādo de.）＝一般汽油加滿，刷卡</span></div>
+    <p class="small" style="margin-top:8px">店員可能會問要不要幫忙擦窗、丟垃圾，不需要就說「大丈夫です」（daijōbu desu）。</p>
+  </div>
+
+  <div class="card">
+    <h3>🧑‍🔧 自助加油（セルフ）步驟</h3>
+    <ol class="stops">
+      <li><span class="no">1</span><div>停好、熄火<small>油箱口靠加油機那一側；開油箱蓋的拉桿或按鈕位置依車款不同，取車時問店員</small></div></li>
+      <li><span class="no">2</span><div>觸控螢幕選語言<small>有的機台有「English」或中文，沒有就照下面的日文按</small></div></li>
+      <li><span class="no">3</span><div>選付款方式<small>「現金」或「クレジットカード」；問到會員卡、集點卡選「いいえ」或「なし」</small></div></li>
+      <li><span class="no">4</span><div>選油種「レギュラー」<small>畫面上通常是紅色按鈕</small></div></li>
+      <li><span class="no">5</span><div>選油量「満タン」<small>也可以選金額或公升，但還車要加滿</small></div></li>
+      <li><span class="no">6</span><div>投錢或插卡<small>付現金先投進去，多的之後找零</small></div></li>
+      <li><span class="no">7</span><div><b>先摸一下靜電消除板</b><small>黑色的圓形板，摸了再打開油箱蓋、拿油槍</small></div></li>
+      <li><span class="no">8</span><div>拿紅色油槍插進油箱口，扣住扳機<small>加滿會自動跳停，不要再硬補</small></div></li>
+      <li><span class="no">9</span><div>掛回油槍、鎖好油箱蓋</div></li>
+      <li><span class="no">10</span><div>拿收據<small>刷卡的直接拿；付現金的拿著收據到旁邊的「精算機」掃條碼找零</small></div></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>⚠️ 常見狀況</h3>
+    <div class="rule"><div class="ri">💳</div><div><b>信用卡刷不過</b><p>有些自助機台會要求輸入密碼。刷不過就改付現金，或到店內請店員處理。</p></div></div>
+    <div class="rule"><div class="ri">🌙</div><div><b>晚上找不到開的店</b><p>郊區很多 20:00–21:00 就關；深夜無人時段可能只收信用卡。D2、D3 晚上不需要加油，白天油量剩一半就先加。</p></div></div>
+    <div class="rule"><div class="ri">🔍</div><div><b>導航怎麼找</b><p>搜尋「ガソリンスタンド」或品牌名稱（ENEOS、コスモ石油、apollostation），比打中文「加油站」準。</p></div></div>
+  </div>
+
+  <div class="card">
+    <h3>📍 D4 還車前加油</h3>
+    <p class="muted">美栄橋 ORIX 附近的加油站，還車前用下面的按鈕找最近、營業中的那一家。還車規定（要在店附近多遠內加）以取車時店員說明為準。</p>
+    <div class="btns">
+      <a class="btn pri" href="https://www.google.com/maps/search/%E3%82%AC%E3%82%BD%E3%83%AA%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%89/@26.2186938,127.6864461,15z" target="_blank" rel="noopener">找 ORIX 美栄橋附近加油站</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AC%E3%82%BD%E3%83%AA%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%89" target="_blank" rel="noopener">找我附近的加油站</a>
+    </div>
   </div>
 </section>
 
@@ -1210,6 +1260,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     <li><a href="https://www.jeepe.jp/ja/articles/yui-rail-okinawa-guide-1686" target="_blank" rel="noopener">ゆいレール付款方式</a>、<a href="https://www.ana.co.jp/zh/tw/travel-information/airport-and-city-info/naha/" target="_blank" rel="noopener">ANA 那霸機場（計程車參考價）</a></li>
     <li>景點時間與票價：<a href="https://www.trvlogue.com/ja/okinawa-churaumi-aquarium-tour" target="_blank" rel="noopener">美麗海水族館</a>、<a href="https://rurubu.jp/andmore/spot/80043120" target="_blank" rel="noopener">今歸仁城跡（るるぶ）</a>、<a href="https://www.mapple.net/tourism/okinawa/09" target="_blank" rel="noopener">古宇利大橋（まっぷる）</a>、<a href="https://rurubu.jp/andmore/spot/80042865" target="_blank" rel="noopener">部瀨名海中公園</a>、<a href="https://www.gltjp.com/ja/directory/item/13877/" target="_blank" rel="noopener">名護鳳梨園</a>、<a href="https://www.ana.co.jp/ja/vn/japan-travel-planner/okinawa/0000008.html" target="_blank" rel="noopener">萬座毛（ANA）</a>、<a href="https://rurubu.jp/andmore/spot/80085405" target="_blank" rel="noopener">瀨長島</a></li>
     <li>休息站：<a href="https://rurubu.jp/andmore/spot/80043243" target="_blank" rel="noopener">伊芸 SA（るるぶ）</a>、<a href="https://www.driveplaza.com/sapa/1350/1350016/2/" target="_blank" rel="noopener">中城 PA（NEXCO 西日本）</a>、<a href="https://kids.rurubu.jp/article/108331/" target="_blank" rel="noopener">道之驛 許田</a></li>
+    <li>加油：<a href="https://samuraicarjapanjdm.jp/zh-tw/japan-gas-station-guide/" target="_blank" rel="noopener">Samurai Car Japan（油槍顏色、店型）</a>、<a href="https://global.hk01.com/%E6%95%B0%E7%A0%81%E7%94%9F%E6%B4%BB/60302793/" target="_blank" rel="noopener">HK01（自助步驟、靜電）</a>、<a href="https://uptogo.com.tw/汽機車/自助加油可以現金嗎？/" target="_blank" rel="noopener">uptogo（刷卡密碼、收據）</a>、<a href="https://jcation.com/blog/tag/レンタカー-返却-給油/" target="_blank" rel="noopener">Jcation（還車加滿、收據）</a></li>
     <li>首里城正殿預約：<a href="https://www.traicy.com/posts/20260814379116/" target="_blank" rel="noopener">Traicy</a>、<a href="https://tinpanblog.com/?p=79279" target="_blank" rel="noopener">1 月票開賣時間</a>、<a href="https://www.iwafu.com/jp/events/1167204" target="_blank" rel="noopener">開放時間</a></li>
     <li>報到時間 2.5 小時是參考星宇在其他日本機場的開櫃時間，那霸實際時間以星宇公告為準</li>
   </ul>
@@ -1326,7 +1377,7 @@ var TABS = [
   { id:'trip',  sections:[['today','今日重點'],['d1','D1'],['d2','D2'],['d3','D3'],['d4','D4'],['weather','天氣'],['back','回程動線']] },
   { id:'map',   sections:[['mapview','每日路線'],['hotelmap','飯店周邊']] },
   { id:'stay',  sections:[['flight','班機'],['hotel','住宿'],['car','租車']] },
-  { id:'prep',  sections:[['prep','行前準備'],['packing','打包'],['drive','自駕提醒'],['payment','支付']] },
+  { id:'prep',  sections:[['prep','行前準備'],['packing','打包'],['drive','自駕提醒'],['fuel','加油'],['payment','支付']] },
   { id:'tools', sections:[['fx','匯率'],['expenses','花費'],['cost','已付費用'],['faq','常見問題']] }
 ];
 var secTab = {}, lastSec = {}, activeSec = null, printing = false;
@@ -1689,7 +1740,7 @@ var GUIDE_DAYS = [
     links:[['住宿','hotel'],['自駕提醒','drive'],['回程動線','back']] },
   { id:'d4', iso:'2027-01-14', date:'1/14（四）', area:'還車回台',
     notes:['<b>10:00 前</b>把車開離飯店停車場（11:00 前退房）','<b>10:15</b> 首里城（正殿內部要預約）→ <b>13:15</b> 瀨長島','<b>15:10</b> 2 台都加滿油（レギュラー満タン），保留收據','<b>15:30</b> 美栄橋 2 台一起還車 → 單軌到機場','<b>18:50</b> JX303 起飛 → 19:40 台中'],
-    links:[['回程動線','back'],['花費','expenses'],['匯率','fx']] }
+    links:[['回程動線','back'],['加油教學','fuel'],['花費','expenses']] }
 ];
 var TASKS = [
   { w:60, t:'預約 ORIX 美栄橋駅前店 小型 SUV × 2（1/12 上午取、11:00 出發，1/14 15:30 還）', go:'car' },
