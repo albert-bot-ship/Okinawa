@@ -1277,6 +1277,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
         <tr><td>日圓小計（2 台）</td><td class="n">¥9,680–11,480</td></tr>
         <tr><td class="muted">日圓每組（÷3）</td><td class="n muted">¥3,230–3,830</td></tr>
         <tr class="sum"><td>每組合計<br><span class="small" style="font-weight:400">租金＋日圓每組換算台幣</span></td><td class="n" id="trGrp">—</td></tr>
+        <tr class="sum"><td>總額（3 組合計）<br><span class="small" style="font-weight:400">租金 NT$13,500＋日圓小計換算台幣</span></td><td class="n" id="trAll">—</td></tr>
       </tbody>
     </table>
     <div class="note">另外每人自己付：單軌 2 趟（D1 機場 → 美栄橋、D4 美栄橋 → 機場），每趟約 ¥270–300（估計），共約 ¥600。</div>
@@ -2239,9 +2240,10 @@ window._hmInit = function(){
 window.renderTrans = function(){
   var r = (typeof FX !== 'undefined' && FX.rate) ? FX.rate() : null, g = $('trGrp'), fx = $('trFx');
   if (!g) return;
-  if (!r) { g.textContent = 'NT$4,500＋¥3,230–3,830'; fx.textContent = '匯率載入後顯示台幣合計'; return; }
+  if (!r) { g.textContent = 'NT$4,500＋¥3,230–3,830'; $('trAll').textContent = 'NT$13,500＋¥9,680–11,480'; fx.textContent = '匯率載入後顯示台幣合計'; return; }
   var f = function(n){ return Math.round(n / 10) * 10; }, lo = 4500 + 9680 / 3 * r, hi = 4500 + 11480 / 3 * r;
   g.textContent = 'NT$' + f(lo).toLocaleString('en-US') + '–' + f(hi).toLocaleString('en-US');
+  $('trAll').textContent = 'NT$' + f(13500 + 9680 * r).toLocaleString('en-US') + '–' + f(13500 + 11480 * r).toLocaleString('en-US');
   fx.textContent = '換算匯率：1 日圓 ≈ ' + r.toFixed(4) + ' 台幣（見「匯率」）';
 };
 window.renderTrans();
