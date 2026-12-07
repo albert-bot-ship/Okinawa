@@ -211,6 +211,12 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .fuel small{font-size:12px;color:var(--sub)}
 .say{font-size:20px;font-weight:800;background:var(--card2);border-left:4px solid var(--a1);border-radius:8px;padding:12px 14px;margin:8px 0}
 .say small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+.pls{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+.pl{display:flex;gap:12px;align-items:center;background:var(--card2);border-radius:12px;padding:10px}
+.pl-ic{flex:0 0 120px}
+.pl-ic svg{width:120px;height:auto;display:block}
+.pl-t > b{display:block;font-size:15px}
+.pl-t p{font-size:13px;color:var(--sub);margin-top:2px}
 .sos .call{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .sos .call:last-child{margin-bottom:0}
 .sos a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:76px;border-radius:14px;background:#D7261E;color:#fff;text-align:center;padding:8px}
@@ -383,8 +389,29 @@ footer li{margin:4px 0 4px 18px}
 <div class="card">
 <div class="rule"><div class="ri">🌧️</div><div><b>下雨路很滑</b><p>沖繩的柏油路面雨後特別滑，煞車距離變長，下雨時放慢、拉開車距。</p></div></div>
 <div class="rule"><div class="ri">🔄</div><div><b>中線會依時段變換</b><p>那霸市區有些路段（例如縣道 29 號部分路段）的車道方向會依時段改變，注意頭上的車道號誌（綠箭頭可走、紅 X 不能走）。</p></div></div>
-<div class="rule"><div class="ri">🇺🇸</div><div><b>美軍相關車輛</b><p>沖繩有美軍基地，看到車牌上有「Y」字的私人車輛是美軍相關人員的車，正常保持車距即可；基地大門不要誤開進去。</p></div></div>
-<div class="rule"><div class="ri">🚗</div><div><b>租車很多</b><p>車牌上有「わ」或「れ」的是租車，駕駛可能也是觀光客，保持距離、多注意突然減速或變換車道。</p></div></div>
+</div>
+<div class="card">
+<h3>🔤 看懂沖繩的車牌</h3>
+<p class="muted">日本車牌左下角那一個字，代表車子的用途。在沖繩特別容易看到下面這幾種：</p>
+<div class="pls">
+<div class="pl"><div class="pl-ic"><svg viewBox="0 0 220 110" role="img" aria-hidden="true"><rect x="3" y="3" width="214" height="104" rx="10" fill="#FFFFFF" stroke="#1F7A3A" stroke-width="4"/><circle cx="22" cy="20" r="4" fill="#1F7A3A" opacity=".5"/><circle cx="198" cy="20" r="4" fill="#1F7A3A" opacity=".5"/><text x="110" y="38" text-anchor="middle" font-size="24" font-weight="800" fill="#1F7A3A" font-family="sans-serif">沖縄 500</text><text x="30" y="88" text-anchor="middle" font-size="30" font-weight="900" fill="#1F7A3A" font-family="sans-serif">さ</text><text x="132" y="92" text-anchor="middle" font-size="46" font-weight="900" fill="#1F7A3A" font-family="sans-serif">12-34</text></svg></div><div class="pl-t"><b>一般私家車</b><p>左下角是平假名（さ、た、な…），白底綠字。</p></div></div>
+<div class="pl"><div class="pl-ic"><svg viewBox="0 0 220 110" role="img" aria-hidden="true"><rect x="3" y="3" width="214" height="104" rx="10" fill="#FFFFFF" stroke="#1F7A3A" stroke-width="4"/><circle cx="22" cy="20" r="4" fill="#1F7A3A" opacity=".5"/><circle cx="198" cy="20" r="4" fill="#1F7A3A" opacity=".5"/><text x="110" y="38" text-anchor="middle" font-size="24" font-weight="800" fill="#1F7A3A" font-family="sans-serif">沖縄 500</text><text x="30" y="88" text-anchor="middle" font-size="30" font-weight="900" fill="#1F7A3A" font-family="sans-serif">わ</text><text x="132" y="92" text-anchor="middle" font-size="46" font-weight="900" fill="#1F7A3A" font-family="sans-serif">12-34</text></svg></div><div class="pl-t"><b>租車（わ・れ）</b><p>左下角是「わ」或「れ」。駕駛多半是觀光客，可能突然減速、找路、變換車道，保持距離。我們租的車也是這種。</p></div></div>
+<div class="pl"><div class="pl-ic"><svg viewBox="0 0 220 110" role="img" aria-hidden="true"><rect x="3" y="3" width="214" height="104" rx="10" fill="#FFFFFF" stroke="#1F7A3A" stroke-width="4"/><circle cx="22" cy="20" r="4" fill="#1F7A3A" opacity=".5"/><circle cx="198" cy="20" r="4" fill="#1F7A3A" opacity=".5"/><text x="110" y="38" text-anchor="middle" font-size="24" font-weight="800" fill="#1F7A3A" font-family="sans-serif">沖縄 300</text><text x="30" y="88" text-anchor="middle" font-size="30" font-weight="900" fill="#1F7A3A" font-family="sans-serif">Y</text><text x="132" y="92" text-anchor="middle" font-size="46" font-weight="900" fill="#1F7A3A" font-family="sans-serif">12-34</text></svg></div><div class="pl-t"><b>美軍相關人員的私人車</b><p>左下角是英文字母。<b>Y</b>＝在日本買的車；<b>E、H、K、M</b>＝從國外帶進來的免稅車；T、よ 很少見。在基地附近、國道 58 號沿線很常見。</p></div></div>
+<div class="pl"><div class="pl-ic"><svg viewBox="0 0 220 110" role="img" aria-hidden="true"><rect x="3" y="3" width="214" height="104" rx="10" fill="#F6D21C" stroke="#111" stroke-width="4"/><circle cx="22" cy="20" r="4" fill="#111" opacity=".5"/><circle cx="198" cy="20" r="4" fill="#111" opacity=".5"/><text x="110" y="38" text-anchor="middle" font-size="24" font-weight="800" fill="#111" font-family="sans-serif">沖縄 580</text><text x="30" y="88" text-anchor="middle" font-size="30" font-weight="900" fill="#111" font-family="sans-serif">A</text><text x="132" y="92" text-anchor="middle" font-size="46" font-weight="900" fill="#111" font-family="sans-serif">12-34</text></svg></div><div class="pl-t"><b>美軍相關人員的輕型車、機車</b><p>黃底黑字是輕型車（軽自動車）。左下角是 <b>A</b> 或 <b>B</b> 的，是美軍相關人員的輕型車或機車。</p></div></div>
+</div>
+<p class="small" style="margin-top:8px">車牌是簡化示意。2023 年起沖繩也有首里城圖案的地方車牌，一般私家車也會掛。</p>
+</div>
+<div class="card">
+<h3>🇺🇸 美軍基地與美軍車輛</h3>
+<p class="muted">沖繩本島約有 15% 的土地是美軍專用設施，國道 58 號、330 號、沖繩自動車道沿線都會經過基地。</p>
+<div class="rule"><div class="ri">🚙</div><div><b>遇到字母車牌的車</b><p>正常開、<b>保持車距</b>，不要跟太近、不要硬切到前面。萬一擦撞，處理比一般車禍複雜（見「事故故障」分頁）。</p></div></div>
+<div class="rule"><div class="ri">🚛</div><div><b>美軍卡車、軍用車隊</b><p>國道 58 號和高速公路上偶爾會遇到美軍卡車或幾台軍車排成一列。<b>不要切進車隊中間</b>，要超車時一次超過整列，或乾脆跟在後面。</p></div></div>
+<div class="rule"><div class="ri">🚧</div><div><b>基地大門不要開進去</b><p>國道 58 號沿線有好幾個基地入口（例如嘉手納、瑞慶覽），入口車道會直接通到檢查哨。導航叫你轉彎時先看清楚是不是基地大門；不小心開進去，就停下來照警衛指示迴轉，<b>不要自己倒車或衝過去</b>。</p></div></div>
+<div class="rule"><div class="ri">📵</div><div><b>不要在大門前拍照、停車</b><p>不要把車停在基地大門、圍牆旁拍照，也不要對著警衛或檢查哨拍；警衛可能會出來要求停止拍攝。不要飛空拍機。</p></div></div>
+<div class="rule"><div class="ri">✈️</div><div><b>飛機和直升機</b><p>嘉手納、普天間基地附近常有軍機低空飛過、聲音很大，開車時不要被嚇到急煞。</p></div></div>
+</div>
+
+<div class="card">
 <div class="rule"><div class="ri">🦆</div><div><b>北部山區動物</b><p>北部山區（山原）可能有小動物或鳥類穿越道路，看到黃色菱形動物標誌要減速。</p></div></div>
 <div class="rule"><div class="ri">💨</div><div><b>強風</b><p>1 月東北季風強，過古宇利大橋等跨海大橋要握穩方向盤；海邊停車開車門時抓好門，避免被風吹開撞到隔壁車。</p></div></div>
 <div class="rule"><div class="ri">🚦</div><div><b>那霸塞車</b><p>早上 7–9 點、傍晚 17–19 點那霸市區很塞，行程盡量避開。</p></div></div>
@@ -437,6 +464,10 @@ footer li{margin:4px 0 4px 18px}
 <h3>發生事故（就算只是小擦撞）</h3>
 <ol class="steps"><li><b>確保安全</b><span>打雙黃燈，車子能動就移到路邊，人到安全的地方。</span></li><li><b>救人</b><span>有人受傷先救護、打 119 叫救護車。</span></li><li><b>一定報警 110</b><span>就算沒人受傷、只是擦到牆或電線桿也要報。沒有報警就拿不到<b>事故證明</b>，保險不會理賠。</span></li><li><b>通知 ORIX</b><span>報警後馬上打給租車公司，照指示處理。</span></li><li><b>不要私下和解</b><span>不要自己跟對方談賠償、不要現場給錢，交給警察和保險處理。</span></li><li><b>拍照記錄</b><span>現場、車損、對方車牌和駕照都拍照，記下對方姓名電話。</span></li></ol>
 <div class="note">肇事後沒救人、沒報警，處罰會非常重。</div>
+</div>
+<div class="card">
+<h3>🇺🇸 對方是美軍相關車輛（字母車牌）</h3>
+<ol class="steps"><li><b>一樣打 110</b><span>處理步驟跟一般事故相同：確保安全、救人、報警。不論對方是誰，都由日本警察到場處理。</span></li><li><b>記錄對方資料</b><span>車牌（含左下角字母）、對方姓名、聯絡方式、保險資料都拍照記下。對方說英文的話，請他寫下來。</span></li><li><b>通知 ORIX</b><span>照租車公司指示處理保險。</span></li><li><b>不要私下和解</b><span>賠償可能牽涉美軍和日本政府，比一般車禍複雜，一律交給警察、ORIX 和保險公司。</span></li><li><b>後續賠償窓口</b><span>美軍人員或其雇員造成的損害，日本政府的<b>沖繩防衛局</b>負責受理賠償申請，可以請保險公司協助聯繫。</span></li></ol>
 </div>
 <div class="card">
 <h3>故障、爆胎、沒電</h3>
@@ -503,6 +534,8 @@ footer li{margin:4px 0 4px 18px}
 <li><a href="https://www.driveplaza.com/sapa/1350/1350046/1/" target="_blank" rel="noopener">NEXCO 西日本：伊芸 SA</a>、<a href="https://www.driveplaza.com/sapa/1350/1350016/1/" target="_blank" rel="noopener">中城 PA</a>、<a href="https://kids.rurubu.jp/article/sapa/80043242/" target="_blank" rel="noopener">るるぶ（SA 設施）</a></li>
 <li><a href="https://www.w-nexco.co.jp/lp/okinawa_ageageetc/travel/" target="_blank" rel="noopener">NEXCO 西日本：沖繩 ETC</a>、<a href="https://travel.yam.com/post/2387" target="_blank" rel="noopener">yam：沖繩租車</a></li>
 <li><a href="https://www.funtime.com.tw/blog/funtime/okinawa-car-rental-comparison" target="_blank" rel="noopener">FunTime：限速、油種、兒童座椅</a>、<a href="https://www.fubon.com/insurance/blog/lifestyle/okinawa-self-driving.html" target="_blank" rel="noopener">富邦：雨天路滑、報警</a>、<a href="https://uptogo.com.tw/?p=932570" target="_blank" rel="noopener">uptogo：止まれ、方向燈</a></li>
+<li><a href="https://car-me.jp/articles/19355" target="_blank" rel="noopener">CarMe：美軍相關車牌字母（自動車登錄規則）</a>、<a href="https://kuruma-news.jp/post/565729" target="_blank" rel="noopener">くるまのニュース：Y・E・A 車牌</a>、<a href="https://car-me.jp/articles/12251" target="_blank" rel="noopener">CarMe：沖繩車牌</a></li>
+<li><a href="https://www.mod.go.jp/rdb/okinawa/effort/reparation/index.html" target="_blank" rel="noopener">沖繩防衛局：損害賠償</a>、<a href="https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/014/728/cyura03_0405.pdf" target="_blank" rel="noopener">沖繩縣：美軍基地面積</a>、<a href="https://ryukyushimpo.jp/news/entry-1244040.html" target="_blank" rel="noopener">琉球新報：基地大門拍攝</a></li>
 <li><a href="https://www.nownews.com/news/6712950" target="_blank" rel="noopener">NOWnews：紅燈換駕駛違規</a></li>
 </ul>
   <p style="margin-top:8px">規定以日本警察和現場標誌為準。標誌圖為簡化示意。</p>
