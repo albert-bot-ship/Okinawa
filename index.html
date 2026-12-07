@@ -1429,7 +1429,7 @@ document.addEventListener('visibilitychange', function(){ if (document.visibilit
     $('ckZone').textContent = jp ? '日本' : '台灣';
     $('ckTime').textContent = hms(main, true);
     $('ckDay').textContent = (main.getUTCMonth() + 1) + '/' + main.getUTCDate() + '（' + WD[main.getUTCDay()] + '）';
-    $('ckSub').textContent = (jp ? '台灣 ' : '日本 ') + hms(sub, false) + (jp ? '（比日本慢 1 小時）' : '（比台灣快 1 小時）');
+    $('ckSub').textContent = (jp ? '台灣 ' : '日本 ') + hms(sub, false);
   }
   tick(); setInterval(tick, 1000);
 })();
