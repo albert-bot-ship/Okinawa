@@ -128,7 +128,7 @@ dl.kv dd{word-break:break-word}
 .tl .s::after{content:"";position:absolute;left:47px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--a1)}
 .tl .s.key::after{border-color:var(--red);background:var(--red)}
 .tl .tm{font-weight:800;font-variant-numeric:tabular-nums;font-size:14px;padding-top:2px}
-.tl .ds b{display:block;font-size:15px}
+.tl .ds > b{display:block;font-size:15px}
 .tl .ds span{font-size:13px;color:var(--sub)}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl th,.tbl td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
@@ -460,6 +460,14 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .pt-h{background:var(--card2);font-weight:800;font-size:12px;color:var(--sub)}
 .pt-plan{display:inline-block;font-style:normal;font-weight:800;font-size:12px;padding:1px 7px;border-radius:6px;margin:0 4px 3px 0;background:color-mix(in srgb,var(--a1) 18%,transparent);color:var(--text)}
 .pt-tbd{color:var(--dim);font-style:italic}
+
+.dinner{list-style:none}
+.dinner li{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dinner li:last-child{border-bottom:0}
+.dinner b{font-size:15px}
+.dinner span{grid-column:1;font-size:13px;color:var(--sub)}
+.dinner em{grid-column:1;font-style:normal;font-size:12px;color:var(--lblue);font-weight:700}
+.dinner a{grid-column:2;grid-row:1/4;align-self:center;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--text);background:var(--card2)}
 </style>
 </head>
 <body>
@@ -516,16 +524,41 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   <div class="card">
     <div class="day">
       <div class="dh"><span class="dn">DAY 1</span><span class="dd">1/11（一）</span></div>
-      <ul>
-        <li>17:00 台中 → 19:30 那霸（JX312）</li>
-        <li>開車的 3 位入境走<b>人工通道</b>，請海關蓋入境章</li>
-        <li>ゆいレール 那霸機場站 → 美栄橋站（約 14 分）</li>
-        <li>入住 那霸斯特拉特飯店（美栄橋站旁，23:00 前入住）</li>
-        <li class="tbd">晚餐：待排</li>
-      </ul>
+      <p class="small" style="margin-bottom:6px">機票上的時間都是當地時間：台灣 17:00 起飛，沖繩 19:30 抵達（台灣時間 18:30）。1/11 是日本國定假日「成人之日」。</p>
     </div>
-    <div class="day-wx" data-day="d1"></div>
+    <div class="tl" style="margin-top:8px">
+      <div class="s key"><div class="tm">19:30</div><div class="ds"><b>抵達那霸機場 國際線</b><span>星宇 JX312</span></div></div>
+      <div class="s"><div class="tm">19:30</div><div class="ds"><b>入境、領行李、海關</b><span>約 30–45 分（估計）。開車的 3 位走<b>人工通道</b>，請海關蓋入境章</span></div></div>
+      <div class="s"><div class="tm">20:15</div><div class="ds"><b>走到單軌「那霸空港站」</b><span>國際線 2 樓連絡通道 → 國內線航廈 → 國內線 2 樓連絡通道到車站，推行李約 8–10 分</span></div></div>
+      <div class="s key"><div class="tm">20:30</div><div class="ds"><b>搭ゆいレール</b><span>那霸空港是起點站，車來直接上，不會搭錯方向。約 10–15 分一班，末班約 23:30</span></div></div>
+      <div class="s"><div class="tm">20:45</div><div class="ds"><b>美栄橋站下車</b><span>縣庁前站的下一站</span></div></div>
+      <div class="s key"><div class="tm">20:50</div><div class="ds"><b>入住 那霸斯特拉特飯店</b><span>從車站走約 1 分；23:00 前辦好入住</span></div></div>
+      <div class="s"><div class="tm">21:15</div><div class="ds"><b>晚餐</b><span>候選見下方，還沒決定</span></div></div>
+    </div>
   </div>
+
+  <div class="card">
+    <h3>🚝 搭單軌注意</h3>
+    <div class="rule"><div class="ri">🎫</div><div><b>一人一張</b><p>每個人都要用自己的 Suica、信用卡感應或 QR 車票進站，一張信用卡不能幫 6 個人過閘門。沒有卡的人在售票機買 QR 車票。</p></div></div>
+    <div class="rule"><div class="ri">💴</div><div><b>票價</b><p>那霸空港到縣庁前 270 圓；美栄橋是再下一站，以站內票價表為準。</p></div></div>
+    <div class="rule"><div class="ri">🧳</div><div><b>行李</b><p>車廂放大行李的空間有限，6 個行李箱分散站在門邊，不要擋住走道。晚上 8 點多不是通勤尖峰，通常不會太擠。</p></div></div>
+    <div class="rule"><div class="ri">🚕</div><div><b>備案</b><p>單軌停駛或太擠時，改搭計程車 2 台（到國際通一帶約 15 分、每台約 1,500–2,000 圓）。</p></div></div>
+  </div>
+
+  <div class="card">
+    <h3>🍽️ 晚餐候選（還沒決定）</h3>
+    <p class="small" style="margin-bottom:6px">都在飯店附近、1/11（週一）21:00 以後還有營業。營業時間來自 Google 地圖，假日可能不同，以店家公告為準。6 個人建議先訂位。</p>
+    <ul class="dinner">
+      <li><b>居酒屋 Mirinmaru 美栄橋本店</b><span>沖繩料理、喝到飽、有包廂</span><em>到 24:00・走路約 2 分</em><a href="https://www.google.com/maps/search/?api=1&query=26.219134,127.6835893&query_place_id=ChIJe1YmGOtp5TQRn8TjSe0G-j4" target="_blank" rel="noopener">地圖</a></li>
+      <li><b>ま～ちぬ屋</b><span>沖繩料理居酒屋（要先訂位）</span><em>到 23:00・約 3 分</em><a href="https://www.google.com/maps/search/?api=1&query=26.220612,127.684778&query_place_id=ChIJC7DsMHlp5TQRWWDYGeGp3v4" target="_blank" rel="noopener">地圖</a></li>
+      <li><b>一郎屋</b><span>漁夫老闆直送海鮮・居酒屋</span><em>到 23:00・約 2 分</em><a href="https://www.google.com/maps/search/?api=1&query=26.2200602,127.6846697&query_place_id=ChIJVT8aPXlp5TQRt06PnGJUgag" target="_blank" rel="noopener">地圖</a></li>
+      <li><b>てぃーだんぶい</b><span>居酒屋，國際通後巷</span><em>到 0:30・約 5 分</em><a href="https://www.google.com/maps/search/?api=1&query=26.2196209,127.6884776&query_place_id=ChIJhwRrj3tp5TQRdxwm62Es34A" target="_blank" rel="noopener">地圖</a></li>
+      <li><b>海渡 KAITO</b><span>阿古豬涮涮鍋、沖繩料理</span><em>到 0:00・約 8 分</em><a href="https://www.google.com/maps/search/?api=1&query=26.2171644,127.6896343&query_place_id=ChIJgchlrG1p5TQRsjzGvZxJIy8" target="_blank" rel="noopener">地圖</a></li>
+      <li><b>ぶらんちゅ</b><span>國際通上的居酒屋</span><em>到 1:00・約 8 分</em><a href="https://www.google.com/maps/search/?api=1&query=26.2167183,127.6899344&query_place_id=ChIJOxu25Hpp5TQR8YAme9xc8VE" target="_blank" rel="noopener">地圖</a></li>
+    </ul>
+    <p class="small" style="margin-top:6px">太累的話，飯店旁就有 24 小時的 7-Eleven、Lawson。更多店家見「地圖 → 飯店周邊」。</p>
+  </div>
+  <div class="card"><div class="day-wx" data-day="d1"></div></div>
 </section>
 
 <section id="d2" data-title="D2 取車北上">
@@ -1451,7 +1484,7 @@ var Weather = (function(){
 // ---------- 今日重點：出發前任務／今日＋明日預告 ----------
 var GUIDE_DAYS = [
   { id:'d1', iso:'2027-01-11', date:'1/11（一）', area:'抵達那霸',
-    notes:['<b>17:00</b> 台中機場第 2 航廈・星宇 JX312（建議 15:00 前到）','開車的 3 位入境走<b>人工通道</b>，請海關蓋入境章','ゆいレール 那霸機場站 → 美栄橋站（約 14 分）','斯特拉特飯店 <b>23:00 前</b>入住；晚餐待排'],
+    notes:['<b>17:00</b> 台中機場第 2 航廈・星宇 JX312（建議 15:00 前到）','<b>19:30</b> 抵達（沖繩時間）；開車的 3 位入境走<b>人工通道</b>蓋章','<b>20:30</b> ゆいレール 那霸空港 → 美栄橋，<b>一人一張</b>卡或車票','<b>20:50</b> 入住斯特拉特；<b>21:15</b> 晚餐（候選見 D1）'],
     links:[['班機','flight'],['飯店','hotel'],['天氣','weather']] },
   { id:'d2', iso:'2027-01-12', date:'1/12（二）', area:'取車北上',
     notes:['<b>08:00</b> ORIX 美栄橋駅前店取 2 台車（3 位駕駛帶證件三件套）','2 台各自設好導航，約好集合點','平日 <b>7:30–9:00</b> 巴士專用道不能開','上高速走 ETC 車道（時速 20 km 以下）','喜璃癒志 <b>22:00 前</b>入住；露天停車 ¥500 × 2，不用預約'],
