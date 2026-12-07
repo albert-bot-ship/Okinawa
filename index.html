@@ -449,6 +449,17 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .drivelink b{display:block;font-size:17px}
 .drivelink small{font-size:12px;color:var(--sub)}
 .drivelink .dl-go{font-size:26px;color:var(--lblue);font-weight:800}
+
+.paytbl{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+.pt-row{display:grid;grid-template-columns:1.3fr 1.2fr .8fr;border-top:1px solid var(--line)}
+.pt-row:first-child{border-top:0}
+.pt-row span{padding:9px 8px;border-left:1px solid var(--line)}
+.pt-row span:first-child{border-left:0}
+.pt-row b{display:block;font-size:14px}
+.pt-row small{display:block;color:var(--sub);font-size:11px}
+.pt-h{background:var(--card2);font-weight:800;font-size:12px;color:var(--sub)}
+.pt-plan{display:inline-block;font-style:normal;font-weight:800;font-size:12px;padding:1px 7px;border-radius:6px;margin:0 4px 3px 0;background:color-mix(in srgb,var(--a1) 18%,transparent);color:var(--text)}
+.pt-tbd{color:var(--dim);font-style:italic}
 </style>
 </head>
 <body>
@@ -851,7 +862,46 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     <div class="rule"><div class="ri">🚝</div><div><b>ゆいレール</b><p>可用 Suica 等交通 IC 卡、信用卡感應或 QR 車票。</p></div></div>
     <div class="rule"><div class="ri">🛣️</div><div><b>高速公路</b><p>可付現金、刷卡或走 ETC；ETC 比現金便宜。</p></div></div>
     <div class="rule"><div class="ri">💴</div><div><b>現金</b><p>小吃店、市場、部分停車場只收現金，身上留一些日圓。</p></div></div>
-    <div class="note">信用卡海外回饋待補：告訴我這次要用哪幾張卡，再幫你查 2027 年 1 月的日本優惠。</div>
+  </div>
+
+  <div class="card">
+    <span class="pill p-blue">Visa</span><span class="pill p-green">1 月可用</span>
+    <h3 style="margin-top:8px">台新 Richart 卡</h3>
+    <p class="small">以下「」內為台新銀行官網原文</p>
+    <dl class="kv">
+      <dt>活動期間</dt><dd>「2026/7/1 – 2027/3/31之消費適用本活動辦法」→ 1/11–1/14 在期間內</dd>
+      <dt>玩旅刷</dt><dd>3.3%，適用「海外消費(含實體及線上、歐洲國家交易)」，定義為「交易幣別為外幣，或交易國別非臺灣」；交通網路含「SUICA、ICOCA、PASMO」</dd>
+      <dt>Pay著刷</dt><dd>台新Pay+「日韓交易再享免1.5%國外交易手續費，含日本LAWSON、BicCamera」；需選擇「海外支付」</dd>
+      <dt>回饋條件</dt><dd>3.3%／3.8% 為 LEVEL 2：「有設定台新帳戶扣繳台新信用卡帳款」</dd>
+      <dt>上限</dt><dd>「每期加碼消費以永久信用額度加計NT$30萬為限，超出部分僅適用一般消費0.3%」</dd>
+      <dt>切換</dt><dd>「同一正卡人不論名下是否持有多張卡別，當日僅能適用擇一方案」</dd>
+      <dt>不適用</dt><dd>「LINE Pay綁定不適用玩旅刷」；單筆分期 0 利率、特約商店分期不回饋；其他不回饋項目以官網為準</dd>
+    </dl>
+    <div class="warn">⚠️ <b>一天只能選一個方案</b>。同一天如果選「玩旅刷」，在 LAWSON 用台新Pay+ 就不會是 Pay著刷的回饋，反過來也一樣。建議旅途中每天切換成「<b>玩旅刷</b>」；哪天要在 LAWSON 或 BicCamera 大量消費，那天再切「Pay著刷」。</div>
+    <p class="small" style="margin-top:6px">這 4 天都不是台灣的國定假日，「假日刷」不適用（官網：節假日依行政院人事行政總處公告之國定例假日為準）。</p>
+    <div class="btns"><a class="btn" href="https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3" target="_blank" rel="noopener">台新官網活動頁</a></div>
+  </div>
+
+  <div class="card">
+    <span class="pill p-amber">待公布</span>
+    <h3 style="margin-top:8px">國泰 CUBE 卡</h3>
+    <p class="muted">2027 年 1 月的權益方案還沒公布，公布後依國泰官網原文補上，也會一起填進下面的對照表。</p>
+  </div>
+
+  <div class="card">
+    <h3>在哪裡刷哪張卡</h3>
+    <div class="paytbl" role="table" aria-label="付款對照表">
+      <div class="pt-row pt-h" role="row"><span role="columnheader">地方</span><span role="columnheader">台新 Richart</span><span role="columnheader">國泰 CUBE</span></div>
+      <div class="pt-row" role="row"><span role="cell"><b>LAWSON 超商</b><small>台新Pay+（海外支付）</small></span><span role="cell"><em class="pt-plan">Pay著刷</em>免 1.5% 國外交易手續費</span><span role="cell" class="pt-tbd">待公布</span></div>
+      <div class="pt-row" role="row"><span role="cell"><b>BicCamera</b><small>台新Pay+（海外支付）</small></span><span role="cell"><em class="pt-plan">Pay著刷</em>免 1.5% 國外交易手續費</span><span role="cell" class="pt-tbd">待公布</span></div>
+      <div class="pt-row" role="row"><span role="cell"><b>7-Eleven、FamilyMart</b><small>刷卡</small></span><span role="cell"><em class="pt-plan">玩旅刷</em>海外消費 3.3%</span><span role="cell" class="pt-tbd">待公布</span></div>
+      <div class="pt-row" role="row"><span role="cell"><b>唐吉訶德、藥妝、超市</b><small>刷卡</small></span><span role="cell"><em class="pt-plan">玩旅刷</em>海外消費 3.3%</span><span role="cell" class="pt-tbd">待公布</span></div>
+      <div class="pt-row" role="row"><span role="cell"><b>餐廳、居酒屋</b><small>刷卡（小店可能只收現金）</small></span><span role="cell"><em class="pt-plan">玩旅刷</em>海外消費 3.3%</span><span role="cell" class="pt-tbd">待公布</span></div>
+      <div class="pt-row" role="row"><span role="cell"><b>加油站、停車場</b><small>刷卡</small></span><span role="cell"><em class="pt-plan">玩旅刷</em>海外消費 3.3%</span><span role="cell" class="pt-tbd">待公布</span></div>
+      <div class="pt-row" role="row"><span role="cell"><b>ORIX 租車費、ETC 過路費</b><small>還車時在店裡刷卡</small></span><span role="cell"><em class="pt-plan">玩旅刷</em>海外消費 3.3%</span><span role="cell" class="pt-tbd">待公布</span></div>
+      <div class="pt-row" role="row"><span role="cell"><b>ゆいレール</b><small>Suica 或信用卡感應</small></span><span role="cell"><em class="pt-plan">玩旅刷</em>SUICA 為官網列出的交通網路</span><span role="cell" class="pt-tbd">待公布</span></div>
+    </div>
+    <p class="small" style="margin-top:8px">台新欄的 3.3% 為 LEVEL 2；「海外消費」依官網定義是交易幣別為外幣或交易國別非臺灣，實際是否回饋以台新銀行認定為準。用 Apple Pay 等綁定付款是否適用，以官網為準。</p>
   </div>
 </section>
 
