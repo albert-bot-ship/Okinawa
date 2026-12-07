@@ -118,7 +118,14 @@ header.hero{transition:background .6s}
   radial-gradient(1.5px 1.5px at 78% 16%,#fff,transparent),radial-gradient(1px 1px at 88% 44%,#fff,transparent),radial-gradient(1px 1px at 8% 56%,#fff,transparent),
   radial-gradient(1px 1px at 40% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 72% 62%,#fff,transparent),radial-gradient(1px 1px at 94% 26%,#fff,transparent)}
 [data-sky="night"] .sky::before{opacity:.85}
-.hero .tag,.hero h1,.hero .meta,.hero .count,.hero .themes{position:relative;z-index:1}
+.hero .tag,.hero h1,.hero .meta,.hero .count,.hero .themes,.hero .clock{position:relative;z-index:1}
+.clock{margin-top:14px}
+.ck-main{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ck-ic{font-size:18px;align-self:center}
+.ck-zone{font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);align-self:center}
+.ck-main b{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em;line-height:1.1}
+.ck-day{font-size:14px;color:var(--herosub)}
+.ck-sub{font-size:13px;color:var(--herosub);margin:2px 0 0 34px;font-variant-numeric:tabular-nums}
 .hero .deco{z-index:1}
 @media (prefers-reduced-motion:reduce){header.hero,.sky i,.sky::before{transition:none}}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -572,6 +579,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     <svg class="d-ryu" viewBox="0 0 80 80"><g fill="#d9a441"><circle cx="40" cy="14" r="8"/><circle cx="22" cy="20" r="8"/><circle cx="58" cy="20" r="8"/><circle cx="14" cy="36" r="8"/><circle cx="66" cy="36" r="8"/><circle cx="18" cy="54" r="8"/><circle cx="62" cy="54" r="8"/><circle cx="30" cy="64" r="8"/><circle cx="50" cy="64" r="8"/></g><circle cx="40" cy="40" r="22" fill="#fff3dc"/><circle cx="31" cy="35" r="5" fill="#fff"/><circle cx="49" cy="35" r="5" fill="#fff"/><circle cx="31" cy="35" r="2.8" fill="#1d3557"/><circle cx="49" cy="35" r="2.8" fill="#1d3557"/><path d="M26 28q5-4 10 0M44 28q5-4 10 0" stroke="#1d3557" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="43" rx="5" ry="3.5" fill="#c8372d"/><path d="M29 50q11 9 22 0" fill="#c8372d"/><path d="M33 50l2 4 2-4M43 50l2 4 2-4" fill="#fff"/></svg>
     <svg class="d-sun" viewBox="0 0 80 80"><g fill="#ff4f81"><ellipse cx="40" cy="20" rx="12" ry="16"/><ellipse cx="40" cy="20" rx="12" ry="16" transform="rotate(72 40 40)"/><ellipse cx="40" cy="20" rx="12" ry="16" transform="rotate(144 40 40)"/><ellipse cx="40" cy="20" rx="12" ry="16" transform="rotate(216 40 40)"/><ellipse cx="40" cy="20" rx="12" ry="16" transform="rotate(288 40 40)"/></g><circle cx="40" cy="40" r="7" fill="#b3164f"/><path d="M40 40L56 22" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round"/><circle cx="57" cy="21" r="3" fill="#ffd166"/></svg>
   </div>
+  <div class="clock" id="clock"><div class="ck-main"><span class="ck-ic" aria-hidden="true">🕒</span><span class="ck-zone" id="ckZone">台灣</span><b id="ckTime">--:--:--</b><span class="ck-day" id="ckDay"></span></div><div class="ck-sub" id="ckSub"></div></div>
   <div class="count" id="count" aria-live="polite">
     <div><b id="cd-d">--</b><span>天</span></div>
     <div><b id="cd-h">--</b><span>時</span></div>
@@ -1408,6 +1416,23 @@ function refreshSky(){
 }
 refreshSky(); setInterval(refreshSky, 60000);
 document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') refreshSky(); });
+
+// ---------- 時鐘：抵達那霸前與起飛回台後用台灣時間，在沖繩期間用日本時間 ----------
+(function(){
+  var ARR = Date.parse('2027-01-11T19:30:00+09:00'), DEP = Date.parse('2027-01-14T18:50:00+09:00');
+  var WD = ['日','一','二','三','四','五','六'];
+  function at(now, off){ return new Date(now + off * 36e5); }
+  function hms(d, sec){ var p = function(n){ return String(n).padStart(2, '0'); }; return p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + (sec ? ':' + p(d.getUTCSeconds()) : ''); }
+  function tick(){
+    var now = Date.now(), jp = now >= ARR && now < DEP;
+    var main = at(now, jp ? 9 : 8), sub = at(now, jp ? 8 : 9);
+    $('ckZone').textContent = jp ? '日本' : '台灣';
+    $('ckTime').textContent = hms(main, true);
+    $('ckDay').textContent = (main.getUTCMonth() + 1) + '/' + main.getUTCDate() + '（' + WD[main.getUTCDay()] + '）';
+    $('ckSub').textContent = (jp ? '台灣 ' : '日本 ') + hms(sub, false) + (jp ? '（比日本慢 1 小時）' : '（比台灣快 1 小時）');
+  }
+  tick(); setInterval(tick, 1000);
+})();
 
 // ---------- 倒數 ----------
 (function(){
