@@ -1266,17 +1266,17 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <section id="trans" data-title="交通費估算">
   <h2>交通費估算</h2>
   <div class="card">
-    <p class="muted">每台車坐 3 人，各台自己分攤。<b>台幣金額依目前匯率自動換算</b>，只是心裡有個底，實際以收據為準。</p>
+    <p class="muted">6 人分 3 組（3 對），2 台車的費用由 3 組平均分攤。<b>台幣金額依目前匯率自動換算</b>，只是心裡有個底，實際以收據為準。</p>
     <table class="tbl" style="margin-top:10px">
-      <thead><tr><th>項目（每台車）</th><th style="text-align:right">金額</th></tr></thead>
+      <thead><tr><th>項目</th><th style="text-align:right">金額</th></tr></thead>
       <tbody>
-        <tr><td>租金 3 天（含保險、ETC 卡）<br><span class="small">較小的那台可能再便宜一點</span></td><td class="n">NT$4,500</td></tr>
-        <tr><td>油錢（油電車）<br><span class="small">全程約 245 km（估計）÷ 每公升 22–25 km（油電車實際油耗，估計）× 約 ¥155–170／公升；若拿到汽油車約 ¥2,000–2,700</span></td><td class="n">¥1,500–1,900</td></tr>
-        <tr><td>高速公路過路費<br><span class="small">D2 那霸 IC → 許田 IC，ETC（現金 ¥1,610）；回程走一般道路</span></td><td class="n">¥1,040</td></tr>
-        <tr><td>停車費<br><span class="small">喜璃癒志 ¥500＋那霸海灘邊 ¥1,500＋首里城一帶約 ¥300–800（估計）；水族館 P7、今歸仁、古宇利、萬座毛、部瀨名、美國村免費</span></td><td class="n">¥2,300–2,800</td></tr>
-        <tr class="sum"><td>日圓小計</td><td class="n">¥4,840–5,740</td></tr>
-        <tr class="sum"><td>每台合計</td><td class="n" id="trCar">—</td></tr>
-        <tr><td class="muted">每人（÷3）</td><td class="n muted" id="trPer">—</td></tr>
+        <tr><td>租金（每組分攤，含保險、ETC 卡）<br><span class="small">較小的那台可能再便宜一點</span></td><td class="n">NT$4,500</td></tr>
+        <tr><td>油錢（油電車，2 台）<br><span class="small">每台全程約 245 km（估計）÷ 每公升 22–25 km（油電車實際油耗，估計）× 約 ¥155–170／公升＝每台 ¥1,500–1,900；若拿到汽油車每台約 ¥2,000–2,700</span></td><td class="n">¥3,000–3,800</td></tr>
+        <tr><td>高速公路過路費（2 台）<br><span class="small">D2 那霸 IC → 許田 IC，ETC 每台 ¥1,040（現金 ¥1,610）；回程走一般道路</span></td><td class="n">¥2,080</td></tr>
+        <tr><td>停車費（2 台）<br><span class="small">每台：喜璃癒志 ¥500＋那霸海灘邊 ¥1,500＋首里城一帶約 ¥300–800（估計）；水族館 P7、今歸仁、古宇利、萬座毛、部瀨名、美國村免費</span></td><td class="n">¥4,600–5,600</td></tr>
+        <tr><td>日圓小計（2 台）</td><td class="n">¥9,680–11,480</td></tr>
+        <tr><td class="muted">日圓每組（÷3）</td><td class="n muted">¥3,230–3,830</td></tr>
+        <tr class="sum"><td>每組合計<br><span class="small" style="font-weight:400">租金＋日圓每組換算台幣</span></td><td class="n" id="trGrp">—</td></tr>
       </tbody>
     </table>
     <div class="note">另外每人自己付：單軌 2 趟（D1 機場 → 美栄橋、D4 美栄橋 → 機場），每趟約 ¥270–300（估計），共約 ¥600。</div>
@@ -2237,12 +2237,11 @@ window._hmInit = function(){
 
 // ---------- 交通費估算 ----------
 window.renderTrans = function(){
-  var r = (typeof FX !== 'undefined' && FX.rate) ? FX.rate() : null, car = $('trCar'), per = $('trPer'), fx = $('trFx');
-  if (!car) return;
-  if (!r) { car.textContent = 'NT$4,500＋¥4,840–5,740'; per.textContent = '匯率載入後顯示'; fx.textContent = ''; return; }
-  var lo = 4500 + 4840 * r, hi = 4500 + 5740 * r, f = function(n){ return Math.round(n / 10) * 10; };
-  car.textContent = 'NT$' + f(lo).toLocaleString('en-US') + '–' + f(hi).toLocaleString('en-US');
-  per.textContent = 'NT$' + f(lo / 3).toLocaleString('en-US') + '–' + f(hi / 3).toLocaleString('en-US');
+  var r = (typeof FX !== 'undefined' && FX.rate) ? FX.rate() : null, g = $('trGrp'), fx = $('trFx');
+  if (!g) return;
+  if (!r) { g.textContent = 'NT$4,500＋¥3,230–3,830'; fx.textContent = '匯率載入後顯示台幣合計'; return; }
+  var f = function(n){ return Math.round(n / 10) * 10; }, lo = 4500 + 9680 / 3 * r, hi = 4500 + 11480 / 3 * r;
+  g.textContent = 'NT$' + f(lo).toLocaleString('en-US') + '–' + f(hi).toLocaleString('en-US');
   fx.textContent = '換算匯率：1 日圓 ≈ ' + r.toFixed(4) + ' 台幣（見「匯率」）';
 };
 window.renderTrans();
