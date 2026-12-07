@@ -182,10 +182,12 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 @keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--a1)}100%{box-shadow:var(--shadow)}}
 
 /* 分頁內導覽 */
-.trail{position:sticky;top:0;z-index:15;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:none;margin-top:12px}
+.trail{position:sticky;top:0;z-index:15;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:none;margin-top:12px;padding:8px 16px}
 .trail::-webkit-scrollbar{display:none}
-.trail a{display:inline-block;padding:12px 13px;min-height:44px;color:var(--sub);font-size:14px;font-weight:600;border-bottom:2px solid transparent}
-.trail a.active{color:var(--text);border-bottom-color:var(--a1)}
+.trail .tin{display:inline-flex;gap:4px;background:var(--card2);border:1px solid var(--line);padding:4px;border-radius:12px}
+.trail a{display:inline-flex;align-items:center;padding:0 14px;min-height:40px;border-radius:9px;color:var(--sub);font-size:14px;font-weight:700}
+.trail a.active{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+[data-theme="sunset"] .trail a.active{color:#fff;background:color-mix(in srgb,var(--a1) 38%,var(--card2));box-shadow:0 1px 6px rgba(0,0,0,.4)}
 
 /* 底部分頁列 */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--nav);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -1152,7 +1154,7 @@ function showSection(id, opt){
     b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
   var trail = $('trailNav');
-  trail.innerHTML = cfg.sections.map(function(s){ return '<a href="#' + s[0] + '"' + (s[0] === id ? ' class="active" aria-current="true"' : '') + '>' + s[1] + '</a>'; }).join('');
+  trail.innerHTML = '<div class="tin">' + cfg.sections.map(function(s){ return '<a href="#' + s[0] + '"' + (s[0] === id ? ' class="active" aria-current="true"' : '') + '>' + s[1] + '</a>'; }).join('') + '</div>';
   var act = trail.querySelector('.active'); if (act && act.scrollIntoView) act.scrollIntoView({ block:'nearest', inline:'center' });
   try { history.replaceState(null, '', '#' + id); } catch (e) {}
   if (id === 'mapview' || id === 'hotelmap') initMaps(id);
