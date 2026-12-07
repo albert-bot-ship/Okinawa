@@ -485,6 +485,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     <div><b id="cd-d">--</b><span>天</span></div>
     <div><b id="cd-h">--</b><span>時</span></div>
     <div><b id="cd-m">--</b><span>分</span></div>
+    <div><b id="cd-s">--</b><span>秒</span></div>
   </div>
 </header>
 <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 28" preserveAspectRatio="none"><path d="M0 14 C150 0 300 28 450 14 S750 0 900 14 S1100 28 1200 12 V28 H0Z" fill="currentColor"/></svg></div>
@@ -1122,8 +1123,9 @@ document.querySelectorAll('.themes button, #setTheme button').forEach(function(b
     $('cd-d').textContent = Math.floor(d / 864e5);
     $('cd-h').textContent = pad(Math.floor(d % 864e5 / 36e5));
     $('cd-m').textContent = pad(Math.floor(d % 36e5 / 6e4));
+    $('cd-s').textContent = pad(Math.floor(d % 6e4 / 1e3));
   }
-  tick(); setInterval(tick, 30000);
+  tick(); setInterval(tick, 1000);
 })();
 
 // ---------- 分頁 ----------
