@@ -12,6 +12,51 @@
 <link rel="apple-touch-icon" href="./icon.PNG">
 <link rel="manifest" href="./manifest.json">
 <script>try{var t=JSON.parse(localStorage.getItem('oka2027-theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){try{var t2=localStorage.getItem('oka2027-theme');if(t2)document.documentElement.setAttribute('data-theme',t2)}catch(e2){}}</script>
+<script>
+// 依日出日落設定頂端天色：旅途中（日本時間 1/11–1/14）用那霸，其他日子用台中
+(function(){
+  var PLACES = { naha:{ n:'那霸', lat:26.2124, lon:127.6792, tz:9 }, tc:{ n:'台中', lat:24.1477, lon:120.6736, tz:8 } };
+  function sunTimes(doy, lat, lon, tz){ // NOAA 簡化公式，回傳當地時間（分鐘）
+    var r = Math.PI / 180, g = 2 * Math.PI / 365 * (doy - 1);
+    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    var dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    var ha = Math.acos(Math.cos(90.833 * r) / (Math.cos(lat * r) * Math.cos(dec)) - Math.tan(lat * r) * Math.tan(dec)) / r;
+    return { rise: 720 - 4 * (lon + ha) - eq + tz * 60, set: 720 - 4 * (lon - ha) - eq + tz * 60 };
+  }
+  function calc(now){
+    now = now || Date.now();
+    var jpIso = new Date(now + 9 * 36e5).toISOString().slice(0, 10);
+    var p = (jpIso >= '2027-01-11' && jpIso <= '2027-01-14') ? PLACES.naha : PLACES.tc;
+    var loc = new Date(now + p.tz * 36e5), y = loc.getUTCFullYear();
+    var doy = Math.floor((Date.UTC(y, loc.getUTCMonth(), loc.getUTCDate()) - Date.UTC(y, 0, 1)) / 864e5) + 1;
+    var m = loc.getUTCHours() * 60 + loc.getUTCMinutes() + loc.getUTCSeconds() / 60;
+    var t = sunTimes(doy, p.lat, p.lon, p.tz), W = 45, sky;
+    if (m >= t.rise - W && m < t.rise + W) sky = 'dawn';
+    else if (m >= t.rise + W && m < t.set - W) sky = 'day';
+    else if (m >= t.set - W && m < t.set + W) sky = 'dusk';
+    else sky = 'night';
+    var sunF = (m >= t.rise && m <= t.set) ? (m - t.rise) / (t.set - t.rise) : null;
+    var nightLen = 1440 - t.set + t.rise, moonF = sunF == null ? ((m > t.set ? m - t.set : m + 1440 - t.set) / nightLen) : null;
+    return { sky:sky, place:p.n, rise:t.rise, set:t.set, sunF:sunF, moonF:moonF };
+  }
+  function pos(el, f){
+    if (!el) return;
+    if (f == null) { el.style.opacity = 0; return; }
+    el.style.opacity = '';
+    el.style.left = (4 + f * 84) + '%';
+    el.style.top = (62 - Math.sin(Math.PI * f) * 50) + '%';
+  }
+  function apply(now){
+    var c = calc(now);
+    document.documentElement.setAttribute('data-sky', c.sky);
+    pos(document.querySelector('.sky .sun'), c.sunF);
+    pos(document.querySelector('.sky .moon'), c.moonF);
+    return c;
+  }
+  window.SKY = { calc:calc, apply:apply };
+  apply();
+})();
+</script>
 <style>
 /* ===== 主題：A 海洋藍（預設） ===== */
 :root,[data-theme="sea"]{
@@ -50,6 +95,32 @@
   color-scheme:dark;
 }
 :root{--radius:16px}
+/* ===== 依日出日落變化的頂端天色（只改頂端橫幅） ===== */
+[data-theme="sea"][data-sky="dawn"]{--hero:radial-gradient(90% 70% at 30% 100%,rgba(255,196,140,.75),transparent 65%),linear-gradient(180deg,#34477f 0%,#b4628c 55%,#ffa77a 100%)}
+[data-theme="sea"][data-sky="dusk"]{--hero:radial-gradient(90% 70% at 70% 100%,rgba(255,170,90,.7),transparent 65%),linear-gradient(180deg,#1f2a58 0%,#7c3a74 48%,#e6704c 85%,#ffae5c 100%)}
+[data-theme="sea"][data-sky="night"]{--hero:radial-gradient(80% 60% at 50% 110%,rgba(30,120,170,.45),transparent 70%),linear-gradient(180deg,#040e22 0%,#0a2848 60%,#0f4a72 100%)}
+[data-theme="ryukyu"][data-sky="dawn"]{--hero:repeating-radial-gradient(circle at 50% 120%,transparent 0 16px,rgba(0,0,0,.08) 16px 18px),linear-gradient(160deg,#7e2638 0%,#c0442f 55%,#e98a4b 100%)}
+[data-theme="ryukyu"][data-sky="dusk"]{--hero:repeating-radial-gradient(circle at 50% 120%,transparent 0 16px,rgba(0,0,0,.08) 16px 18px),linear-gradient(160deg,#561828 0%,#932828 55%,#cf5d30 100%)}
+[data-theme="ryukyu"][data-sky="night"]{--hero:repeating-radial-gradient(circle at 50% 120%,transparent 0 16px,rgba(0,0,0,.12) 16px 18px),linear-gradient(160deg,#220c14 0%,#45161e 55%,#682822 100%)}
+[data-theme="sunset"][data-sky="dawn"]{--hero:radial-gradient(70% 50% at 40% 100%,rgba(255,190,110,.55),transparent 70%),linear-gradient(180deg,#331640 0%,#a83d5a 50%,#ff9a5a 100%)}
+[data-theme="sunset"][data-sky="day"]{--hero:radial-gradient(60% 50% at 50% 0%,rgba(255,230,160,.5),transparent 70%),linear-gradient(180deg,#b8462c 0%,#f07a38 55%,#ffbf5c 100%)}
+[data-theme="sunset"][data-sky="night"]{--hero:radial-gradient(60% 50% at 50% 110%,rgba(120,40,110,.45),transparent 70%),linear-gradient(180deg,#0a0510 0%,#241030 60%,#431844 100%)}
+header.hero{transition:background .6s}
+.sky{position:absolute;inset:0;pointer-events:none;z-index:0}
+.sky i{position:absolute;display:block;border-radius:50%;transform:translate(-50%,-50%);transition:left 1s,top 1s,opacity .6s}
+.sky .sun{width:42px;height:42px;background:radial-gradient(circle,#fff6d6 0 38%,#ffd36b 60%,rgba(255,200,90,0) 72%);box-shadow:0 0 30px 10px rgba(255,214,120,.35)}
+.sky .sun,.sky .moon{filter:opacity(.8)}
+[data-sky="dawn"] .sky .sun,[data-sky="dusk"] .sky .sun{background:radial-gradient(circle,#ffe2b8 0 38%,#ff9a52 60%,rgba(255,140,70,0) 72%);box-shadow:0 0 46px 18px rgba(255,140,80,.45)}
+.sky .moon{width:30px;height:30px;background:#f4f1e4;box-shadow:inset -8px -3px 0 0 #d6d1bd,0 0 24px 6px rgba(240,236,220,.3)}
+.sky::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .8s;background:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 22% 42%,#fff,transparent),radial-gradient(1.5px 1.5px at 35% 12%,#fff,transparent),
+  radial-gradient(1px 1px at 48% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 58% 8%,#fff,transparent),radial-gradient(1px 1px at 66% 36%,#fff,transparent),
+  radial-gradient(1.5px 1.5px at 78% 16%,#fff,transparent),radial-gradient(1px 1px at 88% 44%,#fff,transparent),radial-gradient(1px 1px at 8% 56%,#fff,transparent),
+  radial-gradient(1px 1px at 40% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 72% 62%,#fff,transparent),radial-gradient(1px 1px at 94% 26%,#fff,transparent)}
+[data-sky="night"] .sky::before{opacity:.85}
+.hero .tag,.hero h1,.hero .meta,.hero .count,.hero .themes{position:relative;z-index:1}
+.hero .deco{z-index:1}
+@media (prefers-reduced-motion:reduce){header.hero,.sky i,.sky::before{transition:none}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6;font-size:16px;padding-bottom:env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
@@ -475,6 +546,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <body>
 <div class="mstripe"></div>
 <header class="hero" id="top">
+  <div class="sky" aria-hidden="true"><i class="sun"></i><i class="moon"></i></div>
   <span class="tag">OKINAWA ROAD TRIP</span>
   <h1>沖繩自駕<br><em>2027.1.11 – 1.14</em></h1>
   <p class="meta">6 人・3 間房・2 台小型 SUV・3 位駕駛</p>
@@ -901,7 +973,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   </div>
 
   <div class="card">
-    <span class="pill p-blue">Visa</span><span class="pill p-green">1 月可用</span>
+    <span class="pill p-blue">Mastercard</span><span class="pill p-green">1 月可用</span>
     <h3 style="margin-top:8px">台新 Richart 卡</h3>
     <p class="small">以下「」內為台新銀行官網原文</p>
     <dl class="kv">
@@ -1061,6 +1133,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     <button type="button" data-t="ryukyu">🏯 琉球</button>
     <button type="button" data-t="sunset">🌅 夕陽</button>
   </div>
+  <div class="setrow"><span>頂端天色依日出日落變化</span><span class="small" id="skyInfo" style="text-align:right"></span></div>
   <div class="setrow"><span>旅途中打開時，自動跳到當天行程</span><div class="seg" id="setToday" style="margin:0;min-width:120px"><button type="button" data-v="on">開</button><button type="button" data-v="off">關</button></div></div>
   <div class="setrow"><span>列印／存成 PDF</span><button type="button" class="btn" id="setPrint">列印</button></div>
   <div class="setrow"><span>預覽某天的「今日重點」</span><div class="seg" id="setPreview" style="margin:0"><button type="button" data-v="">今天</button><button type="button" data-v="d1">D1</button><button type="button" data-v="d2">D2</button><button type="button" data-v="d3">D3</button><button type="button" data-v="d4">D4</button></div></div>
@@ -1114,6 +1187,16 @@ function setTheme(t){
 }
 setTheme((function(){ try { var v = localStorage.getItem('oka2027-theme'); if (!v) return 'sea'; try { return JSON.parse(v); } catch (e) { return v; } } catch (e) { return 'sea'; } })());
 document.querySelectorAll('.themes button, #setTheme button').forEach(function(b){ b.addEventListener('click', function(){ setTheme(b.getAttribute('data-t')); }); });
+
+// ---------- 天色（日出日落） ----------
+var SKYNAME = { dawn:'清晨', day:'白天', dusk:'黃昏', night:'夜晚' };
+function hhmm(m){ m = Math.round(m); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+function refreshSky(){
+  var c = window.SKY.apply();
+  var el = $('skyInfo'); if (el) el.textContent = '現在：' + SKYNAME[c.sky] + '（' + c.place + ' 日出 ' + hhmm(c.rise) + '・日落 ' + hhmm(c.set) + '）';
+}
+refreshSky(); setInterval(refreshSky, 60000);
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') refreshSky(); });
 
 // ---------- 倒數 ----------
 (function(){
