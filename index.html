@@ -198,6 +198,13 @@ dl.kv dd{word-break:break-word}
 .tl .s{display:grid;grid-template-columns:44px 1fr;gap:20px;padding:8px 0;position:relative}
 .tl .s::after{content:"";position:absolute;left:47px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--a1)}
 .tl .s.key::after{border-color:var(--red);background:var(--red)}
+.tl .s.drv{padding:0 0 2px}
+.tl .s.drv::after{display:none}
+.tl .s.drv .ds span{display:inline-block;font-size:12px;font-weight:700;color:var(--lblue);background:var(--card2);border-radius:999px;padding:1px 10px}
+.drvsum{display:inline-block;font-size:13px;font-weight:700;color:var(--sub);margin:2px 0 6px}
+.tix dt{font-weight:700;color:var(--text)}
+.tix{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.tix:first-of-type{border-top:0;padding-top:0}
 .tl .tm{font-weight:800;font-variant-numeric:tabular-nums;font-size:14px;padding-top:2px}
 .tl .ds > b{display:block;font-size:15px}
 .tl .ds span{font-size:13px;color:var(--sub)}
@@ -612,7 +619,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       <div class="s"><div class="tm">22:30</div><div class="ds"><b>國際通散步</b><span>飯店走過去約 5–8 分，整條街到深夜都還很熱鬧；平和通、牧志公設市場這時已關</span></div></div>
       <div class="s"><div class="tm">23:00</div><div class="ds"><b>唐吉訶德 國際通店</b><span>營業到凌晨 5 點，先買零食、常備藥；大量伴手禮留到 D3、D4 再買</span></div></div>
       <div class="s"><div class="tm">回程</div><div class="ds"><b>MaxValu 牧志</b><span>24 小時超市，買隔天早餐和開車要喝的水</span></div></div>
-      <div class="s key"><div class="tm">23:45</div><div class="ds"><b>回飯店休息</b><span>隔天 08:00 取車，3 位駕駛別太晚睡、晚餐不喝酒過量</span></div></div>
+      <div class="s key"><div class="tm">23:45</div><div class="ds"><b>回飯店休息</b><span>隔天 10:30 取車，3 位駕駛別太晚睡、晚餐不喝酒過量</span></div></div>
     </div>
   </div>
 
@@ -645,20 +652,49 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   <div class="card">
     <div class="day">
       <div class="dh"><span class="dn">DAY 2</span><span class="dd">1/12（二）</span></div>
+      <span class="drvsum">🚗 今日開車合計約 3 小時 30 分</span>
     </div>
     <div class="tl" style="margin-top:8px">
-      <div class="s key"><div class="tm">08:00</div><div class="ds"><b>ORIX 美栄橋駅前店取 2 台車</b><span>8:00 開店；2 台手續估計 30–40 分。3 位駕駛帶證件三件套，登記誰開哪台</span></div></div>
-      <div class="s"><div class="tm">08:45</div><div class="ds"><b>那霸 IC 上沖繩自動車道 → 許田 IC</b><span>約 1.5–2 小時。<b>平日 7:30–9:00</b> 國道 58 號等路段有巴士專用道，跟著導航、不要開進去</span></div></div>
-      <div class="s key"><div class="tm">10:30</div><div class="ds"><b>沖繩美麗海水族館</b><span>約 2 小時・大人 ¥2,180・8:30–18:30（最後入館 17:30）</span></div></div>
-      <div class="s"><div class="tm">12:30</div><div class="ds"><b>午餐：本部町沖繩麵</b><span>水族館一帶</span></div></div>
-      <div class="s"><div class="tm">13:30</div><div class="ds"><b>備瀨福木林道</b><span>水族館旁邊，散步 30–45 分</span></div></div>
-      <div class="s"><div class="tm">14:30</div><div class="ds"><b>今歸仁城跡（可省略）</b><span>世界遺產・大人 ¥1,000・8:00–18:00（最後入城 17:30）；累了就跳過，在古宇利島多待</span></div></div>
-      <div class="s key"><div class="tm">15:30</div><div class="ds"><b>古宇利大橋・古宇利島</b><span>橋上禁止停車；拍照把車停在屋我地島側橋頭的免費停車場</span></div></div>
-      <div class="s"><div class="tm">17:00</div><div class="ds"><b>開回喜瀨，約 40 分</b><span>1/12 日落約 17:56，可在飯店前的海灘看夕陽</span></div></div>
-      <div class="s key"><div class="tm">17:45</div><div class="ds"><b>入住 喜璃癒志 LCH</b><span>22:00 前入住；露天停車 ¥500 × 2，不用預約</span></div></div>
+      <div class="s"><div class="tm">08:00</div><div class="ds"><b>早餐、逛第一牧志公設市場</b><span>市場 8:00 開門（D1 晚上去時已關）；早餐用 MaxValu 買的也可以</span></div></div>
+      <div class="s"><div class="tm">10:15</div><div class="ds"><b>退房，帶行李走到 ORIX</b><span>斯特拉特 11:00 前退房，走路很近</span></div></div>
+      <div class="s key"><div class="tm">10:30</div><div class="ds"><b>ORIX 美栄橋駅前店取 2 台車</b><span>2 台手續估計 30–40 分。3 位駕駛帶證件三件套，登記誰開哪台</span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><span>🚗 約 2 小時：美栄橋 → 那霸 IC → 沖繩自動車道 → 許田 IC → 本部（高速限速 80）</span></div></div>
+      <div class="s"><div class="tm">13:10</div><div class="ds"><b>午餐：本部町沖繩麵</b><span>吃快一點，約 45 分</span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><span>🚗 約 5 分</span></div></div>
+      <div class="s key"><div class="tm">14:00</div><div class="ds"><b>沖繩美麗海水族館</b><span>約 1.5 小時・大人 ¥2,180・最後入館 17:30（門票見下方）</span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><span>🚗 約 5 分（就在水族館旁）</span></div></div>
+      <div class="s"><div class="tm">15:35</div><div class="ds"><b>備瀨福木林道</b><span>散步 30 分；太趕就跳過，水族館多待 30 分</span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><span>🚗 約 10 分（估計）</span></div></div>
+      <div class="s key"><div class="tm">16:15</div><div class="ds"><b>今歸仁城跡</b><span>約 45 分・大人 ¥1,000・<b>最後入場 17:30</b>（門票見下方）</span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><span>🚗 約 25 分（估計）</span></div></div>
+      <div class="s key"><div class="tm">17:25</div><div class="ds"><b>古宇利大橋・古宇利島</b><span>17:56 日落看夕陽；橋上禁止停車，停屋我地島側橋頭免費停車場</span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><span>🚗 約 45 分（估計）</span></div></div>
+      <div class="s key"><div class="tm">18:45</div><div class="ds"><b>入住 喜璃癒志 LCH</b><span>22:00 前入住；露天停車 ¥500 × 2，不用預約</span></div></div>
       <div class="s"><div class="tm">晚上</div><div class="ds"><b>晚餐：恩納 Sunset Mall 一帶</b><span>店家見「地圖 → 飯店周邊」；開車的人不能喝酒</span></div></div>
     </div>
     <div class="day-wx" data-day="d2"></div>
+  </div>
+  <div class="card">
+    <h3>🎫 D2 門票</h3>
+    <dl class="kv tix">
+      <dt>美麗海水族館</dt><dd></dd>
+      <dt>票價</dt><dd>大人 ¥2,180、高中生 ¥1,440、國中小 ¥710、6 歲以下免費</dd>
+      <dt>怎麼買</dt><dd>現場售票處買；也可以先在 Lawson Ticket（ローチケ）買入館引換券，發券後 1 個月內有效。D2 路上會經過的道之驛許田也有賣（價錢沒查證）</dd>
+      <dt>注意</dt><dd>現場買票可能會被要求出示身分證件（帶護照）；開館 8:30–18:30，<b>最後入館 17:30</b>；當天有票可以再入館</dd>
+    </dl>
+    <dl class="kv tix">
+      <dt>今歸仁城跡</dt><dd></dd>
+      <dt>票價</dt><dd>大人 ¥1,000、國高中生 ¥500、小學生以下免費</dd>
+      <dt>怎麼買</dt><dd>到現場入口買</dd>
+      <dt>注意</dt><dd>8:00–18:00，<b>最後入場 17:30</b>，晚到就進不去；停車場免費，走到城跡有一段坡</dd>
+    </dl>
+    <dl class="kv tix">
+      <dt>古宇利大橋</dt><dd></dd>
+      <dt>票價</dt><dd>免費通行</dd>
+      <dt>注意</dt><dd>橋上禁止停車；要拍照停在屋我地島側橋頭的免費停車場，可以走上橋</dd>
+    </dl>
+    <div class="btns"><a class="btn" href="https://churaumi.okinawa" target="_blank" rel="noopener">美麗海水族館官網</a><a class="btn" href="https://l-tike.com/churaumi/" target="_blank" rel="noopener">ローチケ 購票</a><a class="btn" href="https://nakijinjo.jp" target="_blank" rel="noopener">今歸仁城跡官網</a></div>
+    <p class="small" style="margin-top:8px">付款方式各館現場可能不同，現金準備一些</p>
   </div>
 </section>
 
@@ -667,17 +703,44 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   <div class="card">
     <div class="day">
       <div class="dh"><span class="dn">DAY 3</span><span class="dd">1/13（三）</span></div>
+      <span class="drvsum">🚗 今日開車合計約 1 小時 45 分（選鳳梨園再多約 40 分）</span>
     </div>
     <div class="tl" style="margin-top:8px">
       <div class="s"><div class="tm">上午</div><div class="ds"><b>飯店海灘、慢慢整理</b><span>11:00 前退房</span></div></div>
-      <div class="s key"><div class="tm">11:15</div><div class="ds"><b>二選一：部瀨名海中公園／名護鳳梨園</b><span>部瀨名：離飯店約 5 分，海中展望塔大人 ¥1,050、冬季最後入場 17:00<br>鳳梨園：大人 ¥1,500，10:00–18:00（最後入園 17:30）</span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><span>🚗 約 5 分</span></div></div>
+      <div class="s key"><div class="tm">11:15</div><div class="ds"><b>二選一：部瀨名海中公園／名護鳳梨園</b><span>門票見下方；鳳梨園從飯店開車較遠（估計約 25 分）</span></div></div>
       <div class="s"><div class="tm">13:00</div><div class="ds"><b>午餐</b><span>名護、恩納一帶</span></div></div>
-      <div class="s key"><div class="tm">14:00</div><div class="ds"><b>萬座毛</b><span>每人 ¥100・8:00 到日落・免費停車</span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><span>🚗 約 20 分（估計）</span></div></div>
+      <div class="s key"><div class="tm">14:00</div><div class="ds"><b>萬座毛</b><span>每人 ¥100・開放到日落・免費停車</span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><span>🚗 約 45 分（估計）</span></div></div>
       <div class="s"><div class="tm">15:30</div><div class="ds"><b>北谷美國村</b><span>逛街、17:56 左右看夕陽，晚餐在這裡吃</span></div></div>
-      <div class="s"><div class="tm">19:15</div><div class="ds"><b>開回那霸</b><span>約 30–40 分。吃完晚餐再走，剛好過了 <b>17:30–19:00</b> 巴士專用道時段</span></div></div>
-      <div class="s key"><div class="tm">20:00</div><div class="ds"><b>入住 那霸海灘邊飯店</b><span>停車 ¥1,500 × 2，不能預約，滿車會引導到別處；今晚整理行李，明天行李都跟車走</span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><span>🚗 約 35 分（估計）</span></div></div>
+      <div class="s"><div class="tm">19:15</div><div class="ds"><b>開回那霸</b><span>吃完晚餐再走，剛好過了 <b>17:30–19:00</b> 巴士專用道時段</span></div></div>
+      <div class="s key"><div class="tm">19:50</div><div class="ds"><b>入住 那霸海灘邊飯店</b><span>停車 ¥1,500 × 2，不能預約，滿車會引導到別處；今晚整理行李，明天行李都跟車走</span></div></div>
     </div>
     <div class="day-wx" data-day="d3"></div>
+  </div>
+  <div class="card">
+    <h3>🎫 D3 門票</h3>
+    <dl class="kv tix">
+      <dt>部瀨名海中公園</dt><dd></dd>
+      <dt>票價</dt><dd>海中展望塔 大人 ¥1,050；玻璃船 ¥1,560；兩個一起買 約 ¥2,000–2,100（不同來源寫的不一樣，以現場為準）</dd>
+      <dt>怎麼買</dt><dd>到現場售票處買，一般遊客不用預約</dd>
+      <dt>注意</dt><dd>冬季（11–3 月）9:00–17:30，最後入場 17:00；售票處到展望塔有點遠，可以搭接駁車；風浪大時玻璃船會停航</dd>
+    </dl>
+    <dl class="kv tix">
+      <dt>名護鳳梨園（二選一）</dt><dd></dd>
+      <dt>票價</dt><dd>大人（16 歲以上）¥1,500、4–15 歲 ¥800</dd>
+      <dt>怎麼買</dt><dd>到現場買；可刷卡、付現、WAON、Edy</dd>
+      <dt>注意</dt><dd>10:00–18:00，最後入園 17:30；只買伴手禮不用買票，跟停車場人員說一聲</dd>
+    </dl>
+    <dl class="kv tix">
+      <dt>萬座毛</dt><dd></dd>
+      <dt>票價</dt><dd>每人 ¥100，學齡前免費</dd>
+      <dt>怎麼買</dt><dd>到 1 樓售票機買</dd>
+      <dt>注意</dt><dd>當天可以重複進出；停車免費；懸崖邊風大，顧好隨身物品</dd>
+    </dl>
+    <div class="btns"><a class="btn" href="https://www.busena-marinepark.com/" target="_blank" rel="noopener">部瀨名海中公園官網</a><a class="btn" href="https://www.nagopine.com" target="_blank" rel="noopener">鳳梨園官網</a><a class="btn" href="https://www.manzamo.jp" target="_blank" rel="noopener">萬座毛官網</a></div>
   </div>
 </section>
 
@@ -686,13 +749,17 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   <div class="card hl">
     <div class="day" style="border-color:var(--red)">
       <div class="dh"><span class="dn">DAY 4</span><span class="dd">1/14（四）</span></div>
+      <span class="drvsum">🚗 今日開車合計約 1 小時 15 分</span>
     </div>
     <div class="tl" style="margin-top:8px">
       <div class="s key"><div class="tm">09:45</div><div class="ds"><b>車開離飯店停車場</b><span><b style="color:var(--red)">停車只到 10:00</b>；11:00 前退房，行李放車上</span></div></div>
-      <div class="s key"><div class="tm">10:15</div><div class="ds"><b>首里城</b><span>開車約 20 分・大人 ¥1,000；正殿內部要先預約（見下方）</span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><span>🚗 約 20 分（估計）</span></div></div>
+      <div class="s key"><div class="tm">10:15</div><div class="ds"><b>首里城</b><span>大人 ¥1,000；正殿內部要先預約（見下方）</span></div></div>
       <div class="s"><div class="tm">12:30</div><div class="ds"><b>午餐</b><span></span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><span>🚗 約 30 分（估計）</span></div></div>
       <div class="s"><div class="tm">13:15</div><div class="ds"><b>瀨長島 Umikaji Terrace</b><span>離那霸機場約 12 分，可以看飛機起降</span></div></div>
-      <div class="s"><div class="tm">15:10</div><div class="ds"><b>2 台都加滿油</b><span>「レギュラー満タン」，保留收據</span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><span>🚗 約 25 分（估計）</span></div></div>
+      <div class="s"><div class="tm">15:10</div><div class="ds"><b>2 台都加滿油</b><span>美栄橋附近加油站；「レギュラー満タン」，保留收據</span></div></div>
       <div class="s key"><div class="tm">15:30</div><div class="ds"><b>美栄橋 2 台一起還車 → 單軌到機場</b><span><a href="#back">看回程動線</a></span></div></div>
       <div class="s key"><div class="tm">18:50</div><div class="ds"><b>JX303 起飛</b><span>19:40 抵達台中</span></div></div>
     </div>
@@ -889,7 +956,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       <dt>交通</dt><dd>美栄橋站走路約 1–3 分；離國際通約 250 m；斯特拉特飯店走過去很近</dd>
       <dt>外語服務</dt><dd>有外語專用櫃台、外籍員工、13 種語言翻譯螢幕</dd>
       <dt>車型</dt><dd>小型 SUV（Yaris Cross／Raize 等級）× 2，每台 5 人座</dd>
-      <dt>取車</dt><dd>1/12（二）早上，2 台一起取</dd>
+      <dt>取車</dt><dd>1/12（二）10:30，2 台一起取</dd>
       <dt>還車</dt><dd>1/14（四）15:30 前後，2 台一起還（建議）</dd>
       <dt>駕駛</dt><dd>3 位，每台至少 1 位；租車時要登記誰開哪台</dd>
       <dt>加購</dt><dd>ETC 卡（走 ETC 車道比較便宜）、免責補償（CDW）、營業損失補償（NOC）</dd>
@@ -984,7 +1051,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     <div class="rule"><div class="ri">⬅️</div><div><b>靠左行駛、右駕</b><p>方向燈在右邊、雨刷在左邊，常會按錯。左轉小彎、右轉大彎。</p></div></div>
     <div class="rule"><div class="ri">🚙</div><div><b>2 台車跟車</b><p>不要硬跟前車闖黃燈；2 台各自設好導航，約好下一個集合點（景點停車場或休息站），走散了就直接到集合點會合。</p></div></div>
     <div class="rule"><div class="ri">🛑</div><div><b>「止まれ」一定要完全停下</b><p>紅色倒三角形標誌和沒有號誌的平交道，都要完全停住、看清楚再開。</p></div></div>
-    <div class="rule"><div class="ri">🚌</div><div><b>巴士專用道</b><p>國道 58 號等路段，平日 7:30–9:00、17:30–19:00 不能開進巴士專用道。<b>D2（二）早上取車、D3（三）傍晚回那霸</b>剛好碰到。</p></div></div>
+    <div class="rule"><div class="ri">🚌</div><div><b>巴士專用道</b><p>國道 58 號等路段，平日 7:30–9:00、17:30–19:00 不能開進巴士專用道。D2 改成 10:30 取車、D3 吃完晚餐 19:15 後才回那霸，都已經避開；臨時改行程時再注意。</p></div></div>
     <div class="rule"><div class="ri">🛣️</div><div><b>沖繩自動車道</b><p>限速 80 km/h，最右邊是超車道。那霸到許田：ETC ¥1,040、現金 ¥1,610（普通車）。ETC 車道要降到時速 20 km 以下。</p></div></div>
     <div class="rule"><div class="ri">⛽</div><div><b>加油</b><p>一般汽油叫「レギュラー」（紅色油槍）；還車前加滿，說「レギュラー満タン」。常見連鎖：ENEOS、Cosmo、JA-SS。</p></div></div>
     <div class="rule"><div class="ri">🌧️</div><div><b>下雨路滑</b><p>沖繩的柏油路面雨後特別滑，放慢速度。</p></div></div>
@@ -1603,10 +1670,10 @@ var Weather = (function(){
 // ---------- 今日重點：出發前任務／今日＋明日預告 ----------
 var GUIDE_DAYS = [
   { id:'d1', iso:'2027-01-11', date:'1/11（一）', area:'抵達那霸',
-    notes:['<b>17:00</b> 台中機場第 2 航廈・星宇 JX312（建議 15:00 前到）','<b>19:30</b> 抵達（沖繩時間）；開車的 3 位入境走<b>人工通道</b>蓋章','<b>20:30</b> ゆいレール 那霸空港 → 美栄橋，<b>一人一張</b>卡或車票','<b>20:50</b> 入住斯特拉特；<b>21:15</b> 晚餐（候選見 D1）','<b>22:30</b> 國際通散步 → 唐吉訶德 → MaxValu 買隔天早餐和水','<b>23:45</b> 回飯店休息（明天 08:00 取車）'],
+    notes:['<b>17:00</b> 台中機場第 2 航廈・星宇 JX312（建議 15:00 前到）','<b>19:30</b> 抵達（沖繩時間）；開車的 3 位入境走<b>人工通道</b>蓋章','<b>20:30</b> ゆいレール 那霸空港 → 美栄橋，<b>一人一張</b>卡或車票','<b>20:50</b> 入住斯特拉特；<b>21:15</b> 晚餐（候選見 D1）','<b>22:30</b> 國際通散步 → 唐吉訶德 → MaxValu 買隔天早餐和水','<b>23:45</b> 回飯店休息（明天 10:30 取車）'],
     links:[['班機','flight'],['飯店','hotel'],['天氣','weather']] },
   { id:'d2', iso:'2027-01-12', date:'1/12（二）', area:'取車北上',
-    notes:['<b>08:00</b> ORIX 取 2 台車（3 位駕駛帶證件三件套）→ 高速到許田 IC','<b>10:30</b> 美麗海水族館 → 午餐 → 備瀨福木林道','<b>14:30</b> 今歸仁城跡（可省略）→ <b>15:30</b> 古宇利大橋','平日 <b>7:30–9:00</b> 巴士專用道不能開；2 台約好集合點','<b>17:45</b> 入住喜璃癒志；露天停車 ¥500 × 2，不用預約'],
+    notes:['早上逛第一牧志公設市場；<b>10:15</b> 退房走到 ORIX','<b>10:30</b> 取 2 台車（證件三件套）→ 高速約 2 小時到本部','<b>14:00</b> 美麗海水族館 → <b>15:35</b> 備瀨福木林道','<b>16:15</b> 今歸仁城跡（<b>最後入場 17:30</b>）→ <b>17:25</b> 古宇利大橋看夕陽','<b>18:45</b> 入住喜璃癒志；露天停車 ¥500 × 2，不用預約'],
     links:[['租車','car'],['自駕提醒','drive'],['飯店周邊','hotelmap']] },
   { id:'d3', iso:'2027-01-13', date:'1/13（三）', area:'北部 → 那霸',
     notes:['<b>11:00 前</b>退房 → 部瀨名海中公園或名護鳳梨園','<b>14:00</b> 萬座毛 → <b>15:30</b> 北谷美國村（夕陽、晚餐）','<b>19:15 後</b>再開回那霸，避開 17:30–19:00 巴士專用道','那霸海灘邊停車 ¥1,500 × 2，<b>不能預約</b>','今晚整理行李：明天行李都跟著車走'],
@@ -1616,7 +1683,7 @@ var GUIDE_DAYS = [
     links:[['回程動線','back'],['花費','expenses'],['匯率','fx']] }
 ];
 var TASKS = [
-  { w:60, t:'預約 ORIX 美栄橋駅前店 小型 SUV × 2（1/12 早上取、1/14 15:30 還）', go:'car' },
+  { w:60, t:'預約 ORIX 美栄橋駅前店 小型 SUV × 2（1/12 10:30 取、1/14 15:30 還）', go:'car' },
   { w:60, t:'3 位駕駛到監理站申請駕照日文譯本', go:'prep', find:'日文譯本' },
   { w:60, t:'跟 ORIX 確認每台 3 人＋3 個行李箱放得下', go:'car', find:'車內空間' },
   { w:60, t:'確認那霸海灘邊飯店的取消條件', go:'hotel', find:'截圖未顯示' },
@@ -1693,8 +1760,8 @@ var P = {
 };
 var ROUTES = [
   { stops:[['oka','19:30 抵達'],['strata','單軌 美栄橋站，20:50 入住'],['kokusai','22:30 散步'],['donki','23:00 零食、常備藥'],['maxv','買隔天早餐和水'],['strata','23:45 回飯店']] },
-  { stops:[['strata','退房'],['orix','08:00 取 2 台車'],['chura','10:30 約 2 小時'],['bise','13:30 散步'],['nakijin','14:30（可省略）'],['kouri','15:30 停橋頭停車場'],['kise','17:45 入住']] },
-  { stops:[['kise','11:00 前退房'],['busena','11:15（或名護鳳梨園）'],['manzamo','14:00'],['amevil','15:30 夕陽、晚餐'],['nbs','19:15 後出發，入住']] },
+  { stops:[['strata','退房'],['orix','10:30 取 2 台車'],['chura','14:00 約 1.5 小時'],['bise','15:35 散步'],['nakijin','16:15 最後入場 17:30'],['kouri','17:25 看夕陽'],['kise','18:45 入住']] },
+  { stops:[['kise','11:00 前退房'],['busena','11:15（或名護鳳梨園）'],['manzamo','14:00'],['amevil','15:30 夕陽、晚餐'],['nbs','19:50 入住']] },
   { stops:[['nbs','10:00 前開走車'],['shuri','10:15 正殿要預約'],['senaga','13:15'],['orix','15:10 加油、15:30 還車'],['oka','單軌到機場，18:50 起飛']] }
 ];
 var dayMap = null, dayLayer = null, mapIdx = 0;
