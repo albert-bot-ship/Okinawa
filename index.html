@@ -1578,6 +1578,8 @@ document.querySelectorAll('#quickFind button, [data-go]').forEach(function(b){
   }
   function run(){
     var q = input.value.trim();
+    // 在搜尋框輸入 #me：這個 App／瀏覽器開始顯示信用卡內容（主畫面捷徑和 Safari 的記憶是分開的）
+    if (q.toLowerCase() === '#me') { try { localStorage.setItem('oka_owner', '1'); } catch (e) {} input.value = ''; location.hash = 'payment'; location.reload(); return; }
     if (!q) { out.classList.add('hidden'); out.innerHTML = ''; return; }
     if (!idx) build();
     var ql = q.toLowerCase(), seen = {}, hits = [];
