@@ -11,6 +11,7 @@
 <link rel="icon" href="./icon.PNG" type="image/png">
 <link rel="apple-touch-icon" href="./icon.PNG">
 <link rel="manifest" href="./manifest.json">
+<script>try{var d2p=localStorage.getItem('oka_d2plan');if(d2p==='B')document.documentElement.setAttribute('data-d2','B')}catch(e){}</script>
 <script>try{if(location.hash==='#me'){localStorage.setItem('oka_owner','1');history.replaceState(null,'',location.pathname+location.search+'#payment')}if(localStorage.getItem('oka_owner')==='1')document.documentElement.classList.add('owner')}catch(e){}</script>
 <script>try{var t=JSON.parse(localStorage.getItem('oka2027-theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){try{var t2=localStorage.getItem('oka2027-theme');if(t2)document.documentElement.setAttribute('data-theme',t2)}catch(e2){}}</script>
 <script>
@@ -571,6 +572,10 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 #paySecret{display:none}
 html.owner #paySecret{display:block}
 .pl-relock{margin:4px 0 12px}
+
+/* D2 兩種排法切換 */
+html:not([data-d2="B"]) [data-plan-only="B"],html[data-d2="B"] [data-plan-only="A"]{display:none}
+@media print{[data-plan-only]{display:block!important}}
 </style>
 </head>
 <body>
@@ -679,8 +684,14 @@ html.owner #paySecret{display:block}
   <div class="card">
     <div class="day">
       <div class="dh"><span class="dn">DAY 2</span><span class="dd">1/12（二）</span></div>
-      <span class="drvsum">🚗 今日開車合計約 3 小時（估計）</span>
+      <span class="drvsum" data-plan-only="A">🚗 今日開車合計約 3 小時（估計）</span><span class="drvsum" data-plan-only="B">🚗 今日開車合計約 3 小時 20 分（估計）</span>
     </div>
+    <div class="seg" id="d2Plan" role="group" aria-label="選擇 D2 排法" style="margin:10px 0 0">
+      <button type="button" data-plan="A">A：古宇利先</button>
+      <button type="button" data-plan="B">B：水族館先</button>
+    </div>
+    <div data-plan-only="A">
+<div class="note" style="margin:8px 0 4px"><b>排法 A：古宇利島先、水族館後</b><br>・中午到古宇利島，<b>太陽最高、古宇利藍最漂亮</b>；午餐在島上吃錦屋<br>・水族館 15:15 進館，<b>避開 10–16 時人多的時段</b>；17:30 起還可以上 4 樓從水面看鯨鯊大水槽（黑潮探險）<br>・夕陽在備瀨一帶看，19:00 入住，晚上到恩納 Sunset Mall 吃<br>⚠️ 緩衝少：古宇利午餐拖太久或塞車，到水族館會很接近 17:30 最後入館</div>
     <div class="tl" style="margin-top:8px">
       <div class="s"><div class="tm">08:00</div><div class="ds"><b>早餐、逛第一牧志公設市場</b><span>市場 8:00 開門（D1 晚上去時已關）；早餐用 MaxValu 買的也可以</span></div></div>
       <div class="s"><div class="tm">09:45</div><div class="ds"><b>退房，帶行李走到 ORIX</b><span>斯特拉特飯店走過去很近</span></div></div>
@@ -699,16 +710,37 @@ html.owner #paySecret{display:block}
       <div class="s key"><div class="tm">19:00</div><div class="ds"><b>入住 喜璃癒志 LCH</b><span>22:00 前入住；露天停車 ¥500 × 2，不用預約</span></div></div>
       <div class="s"><div class="tm">晚上</div><div class="ds"><b>晚餐：恩納 Sunset Mall 一帶</b><span>店家見「地圖 → 飯店周邊」；開車的人不能喝酒</span></div></div>
     </div>
+    </div>
+    <div data-plan-only="B">
+<div class="note" style="margin:8px 0 4px"><b>排法 B：水族館先、古宇利島後</b><br>・水族館 13:30 就進館，<b>不用趕最後入館</b>，可以慢慢逛<br>・古宇利島一次看完：<b>先看藍海、17:56 在橋邊看夕陽</b>，晚餐吃錦屋<br>⚠️ 水族館碰上人多的時段；1 月 16:30 以後太陽比較低，海的顏色可能沒有中午藍；約 20:00 才入住</div>
+    <div class="tl" style="margin-top:8px">
+      <div class="s"><div class="tm">08:00</div><div class="ds"><b>早餐、逛第一牧志公設市場</b><span>市場 8:00 開門（D1 晚上去時已關）；早餐用 MaxValu 買的也可以</span></div></div>
+      <div class="s"><div class="tm">09:45</div><div class="ds"><b>退房，帶行李走到 ORIX</b><span>斯特拉特飯店走過去很近</span></div></div>
+      <div class="s key"><div class="tm">10:00</div><div class="ds"><b>ORIX 美栄橋駅前店 取車</b><span>10:00 預約取車。2 台車、3 位駕駛，手續估計 45–60 分（證件核對、簽約、保險、ETC、驗車、說明、放行李）<br>省時間：前一晚決定誰開哪台；證件三件套放同一袋；驗車用手機繞車錄影；導航用電話號碼或 Mapcode 設定；出發前先上洗手間</span></div></div>
+      <div class="s key"><div class="tm">10:50</div><div class="ds"><b>2 台車出發</b><span>2 台約好下一個集合點：美麗海水族館 P7 停車場（免費）</span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><a class="drvbar" href="https://www.google.com/maps/dir/?api=1&destination=%E6%B2%96%E7%B8%84%E7%BE%8E%E3%82%89%E6%B5%B7%E6%B0%B4%E6%97%8F%E9%A4%A8&travelmode=driving" target="_blank" rel="noopener" aria-label="Google 地圖導航到美麗海水族館一帶"><i>🚗</i><b>約 2 小時</b><small>美栄橋 → 那霸 IC → 沖繩自動車道 → 許田 IC → 本部（估計）</small><span class="go">導航到 美麗海水族館一帶 ›</span></a></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><div class="note" style="margin:0">☕ <b>中途休息站（看狀況決定要不要停）</b><br>・<b>伊芸 SA</b>：約全程中間（開約 50 分後，估計）。海景美食區、沖繩麵、Blue Seal 冰淇淋、伴手禮，往北商店 8:00–20:00。<b>沒有加油站</b><br>・<b>道之驛 許田</b>：許田 IC 下高速約 3 分。8:30–19:00，停車場與 1 樓廁所 24 小時；農產直售、美食區、伴手禮<br>・中城 PA：出發後不久，有廁所和輕食<br><span class="small">停的話後面行程會延後，時間沒有另外調整</span></div></div></div>
+      <div class="s"><div class="tm">12:50</div><div class="ds"><b>午餐：本部一帶</b><span>水族館附近吃（見下方午餐候選），或進館後在館內咖啡廳吃</span></div></div>
+      <div class="s key"><div class="tm">13:30</div><div class="ds"><b>沖縄美麗海水族館</b><span>約 1.5–2 小時・大人 ¥2,180・<b>最後入館 17:30</b>（門票見下方）</span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><a class="drvbar" href="https://www.google.com/maps/dir/?api=1&destination=%E4%BB%8A%E5%B8%B0%E4%BB%81%E5%9F%8E%E8%B7%A1&travelmode=driving" target="_blank" rel="noopener" aria-label="Google 地圖導航到今歸仁城跡"><i>🚗</i><b>約 15 分</b><small>估計</small><span class="go">導航到 今歸仁城跡 ›</span></a></div></div>
+      <div class="s"><div class="tm">15:30</div><div class="ds"><b>今歸仁城跡</b><span>約 45 分・大人 ¥1,000・<b>最後入場 17:30</b></span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><a class="drvbar" href="https://www.google.com/maps/dir/?api=1&destination=%E5%8F%A4%E5%AE%87%E5%88%A9%E5%A4%A7%E6%A9%8B&travelmode=driving" target="_blank" rel="noopener" aria-label="Google 地圖導航到古宇利島"><i>🚗</i><b>約 20 分</b><small>估計</small><span class="go">導航到 古宇利島 ›</span></a></div></div>
+      <div class="s key"><div class="tm">16:35</div><div class="ds"><b>古宇利島：古宇利藍＋夕陽</b><span>趁天還亮先看海，17:56 在橋邊看夕陽；停屋我地島側橋頭免費停車場；時間夠可去心形岩（ティーヌ浜，停車與車程未查證）</span></div></div>
+      <div class="s"><div class="tm">18:15</div><div class="ds"><b>晚餐：錦屋</b><span>古宇利島上，營業到 21:00（見下方）；開車的人不能喝酒</span></div></div>
+      <div class="s drv"><div class="tm"></div><div class="ds"><a class="drvbar" href="https://www.google.com/maps/dir/?api=1&destination=%E3%82%AB%E3%83%AA%E3%83%A6%E3%82%B7LCH%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%20%E3%82%AA%E3%83%B3%E3%82%B6%E3%83%93%E3%83%BC%E3%83%81&travelmode=driving" target="_blank" rel="noopener" aria-label="Google 地圖導航到喜璃癒志 LCH"><i>🚗</i><b>約 45 分</b><small>估計</small><span class="go">導航到 喜璃癒志 LCH ›</span></a></div></div>
+      <div class="s key"><div class="tm">20:00</div><div class="ds"><b>入住 喜璃癒志 LCH</b><span>22:00 前入住；露天停車 ¥500 × 2，不用預約</span></div></div>
+    </div>
+    </div>
     <div class="day-wx" data-day="d2"></div>
   </div>
   <div class="card">
-    <h3>🍜 D2 午餐候選（1/12 週二）</h3>
-    <p class="small" style="margin-bottom:6px">12:30 左右到古宇利島，在島上吃。營業時間和價位來自網路資料，以店家公告為準。</p>
+    <h3>🍜 D2 午餐／晚餐候選（1/12 週二）</h3>
+    <p class="small" style="margin-bottom:6px"><b>排法 A</b>：12:30 左右在古宇利島吃錦屋。<b>排法 B</b>：12:50 左右在本部吃（きしもと食堂八重岳店），錦屋改成 18:15 的晚餐。營業時間和價位來自網路資料，以店家公告為準。</p>
     <ul class="dinner">
       <li><b>錦屋（古宇利島）</b><span>海膽海鮮丼、鰻魚海膽雙拼丼，海膽可加量；過古宇利大橋右轉上坡約 400 m，大石獅子是標記</span><em>9:00–21:00・無固定公休（颱風、天候或缺貨會臨時休）・每人約 ¥2,000–3,000・出發前再確認</em><a href="https://www.google.com/maps/search/?api=1&query=%E9%8C%A6%E5%B1%8B%20%E5%8F%A4%E5%AE%87%E5%88%A9%E5%B3%B6" target="_blank" rel="noopener">地圖</a></li>
       <li><b>きしもと食堂 八重岳店</b><span>1905 年創業老店的 2 號店，木灰手打麵</span><em>11:00–17:00（15:00 後賣完就收）・無休・大碗約 ¥950・停車 25 台</em><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%8D%E3%81%97%E3%82%82%E3%81%A8%E9%A3%9F%E5%A0%82%20%E5%85%AB%E9%87%8D%E5%B2%B3%E5%BA%97" target="_blank" rel="noopener">地圖</a></li>
     </ul>
-    <p class="small" style="margin-top:6px">きしもと食堂八重岳店在本部，是錦屋沒開時的備案（今歸仁 → 水族館路上，要多繞一點路）。</p>
+    <p class="small" style="margin-top:6px">排法 A 時，きしもと食堂八重岳店是錦屋沒開時的備案；排法 B 時，錦屋沒開的話晚餐改到恩納 Sunset Mall 一帶。</p>
   </div>
   <div class="card">
     <h3>🎫 D2 門票</h3>
@@ -1854,7 +1886,8 @@ var GUIDE_DAYS = [
     notes:['<b>17:00</b> 台中機場第 2 航廈・星宇 JX312（建議 15:00 前到）','<b>19:30</b> 抵達（沖繩時間）；開車的 3 位入境走<b>人工通道</b>蓋章','<b>20:30</b> ゆいレール 那霸空港 → 美栄橋，<b>一人一張</b>卡或車票','<b>20:50</b> 入住斯特拉特；<b>21:15</b> 晚餐（候選見 D1）','<b>22:30</b> 國際通散步 → 唐吉訶德 → MaxValu 買隔天早餐和水','<b>23:45</b> 回飯店休息（明天 10:00 取車）'],
     links:[['班機','flight'],['飯店','hotel'],['天氣','weather']] },
   { id:'d2', iso:'2027-01-12', date:'1/12（二）', area:'取車北上',
-    notes:['早上逛第一牧志公設市場；<b>10:00</b> ORIX 取車（約 45–60 分）','<b>10:50</b> 2 台車出發（證件三件套）→ 約 1 小時 40 分到古宇利島','<b>12:30</b> 古宇利島（白天看古宇利藍、午餐吃錦屋）','<b>14:15</b> 今歸仁城跡 → <b>15:15</b> 美麗海水族館（<b>最後入館 17:30</b>）','<b>17:20</b> 備瀨看 17:56 夕陽 → <b>19:00</b> 入住喜璃癒志','喜璃癒志露天停車 ¥500 × 2，不用預約'],
+    notes:[], notesA:['早上逛第一牧志公設市場；<b>10:00</b> ORIX 取車（約 45–60 分）','<b>10:50</b> 2 台車出發（證件三件套）→ 約 1 小時 40 分到古宇利島','<b>12:30</b> 古宇利島（白天看古宇利藍、午餐吃錦屋）','<b>14:15</b> 今歸仁城跡 → <b>15:15</b> 美麗海水族館（<b>最後入館 17:30</b>）','<b>17:20</b> 備瀨看 17:56 夕陽 → <b>19:00</b> 入住喜璃癒志','喜璃癒志露天停車 ¥500 × 2，不用預約'],
+    notesB:['早上逛第一牧志公設市場；<b>10:00</b> ORIX 取車（約 45–60 分）','<b>10:50</b> 2 台車出發 → 約 2 小時到本部','<b>12:50</b> 本部午餐 → <b>13:30</b> 美麗海水族館（<b>最後入館 17:30</b>）','<b>15:30</b> 今歸仁城跡（最後入場 17:30）','<b>16:35</b> 古宇利島：看古宇利藍、17:56 夕陽 → <b>18:15</b> 錦屋晚餐','<b>20:00</b> 入住喜璃癒志；露天停車 ¥500 × 2'],
     links:[['租車','car'],['自駕提醒','drive'],['飯店周邊','hotelmap']] },
   { id:'d3', iso:'2027-01-13', date:'1/13（三）', area:'北部 → 那霸',
     notes:['<b>09:30</b> 退房 → <b>09:50</b> 萬座毛','<b>10:45</b> 琉球村（看 12:00 的 Eisa）→ 恩納午餐','<b>13:45</b> 北谷美國村','<b>17:00</b> 首里城（逛外面，17:56 日落，最後入場 18:30）','<b>18:30</b> 回飯店：巴士專用道時段，靠右側車道開','那霸海灘邊停車 ¥1,500 × 2，<b>不能預約</b>；今晚整理行李'],
@@ -1944,7 +1977,7 @@ var P = {
 };
 var ROUTES = [
   { stops:[['oka','19:30 抵達'],['strata','單軌 美栄橋站，20:50 入住'],['kokusai','22:30 散步'],['donki','23:00 零食、常備藥'],['maxv','買隔天早餐和水'],['strata','23:45 回飯店']] },
-  { stops:[['strata','09:45 退房'],['orix','10:00 取車，10:50 出發'],['kouri','12:30 古宇利藍、午餐'],['nakijin','14:15 最後入場 17:30'],['chura','15:15 最後入館 17:30'],['bise','17:20 看夕陽'],['kise','19:00 入住']] },
+  { stops:[], stopsA:[['strata','09:45 退房'],['orix','10:00 取車，10:50 出發'],['kouri','12:30 古宇利藍、午餐'],['nakijin','14:15 最後入場 17:30'],['chura','15:15 最後入館 17:30'],['bise','17:20 看夕陽'],['kise','19:00 入住']], stopsB:[['strata','09:45 退房'],['orix','10:00 取車，10:50 出發'],['chura','12:50 午餐、13:30 水族館'],['nakijin','15:30 最後入場 17:30'],['kouri','16:35 古宇利藍、17:56 夕陽、錦屋晚餐'],['kise','20:00 入住']] },
   { stops:[['kise','09:30 退房'],['manzamo','09:50'],['ryumura','10:45 看 12:00 Eisa'],['amevil','13:45 逛街'],['shuri','17:00 逛外面'],['nbs','19:00 入住']] },
   { stops:[['nbs','09:00 出發'],['naminoue','09:00 走路參拜'],['nbs','09:45 開車離開'],['senaga','10:00 看飛機、午餐'],['oka','13:00 4 人＋行李先下車'],['orix','13:30 加油、14:00 還車'],['oka','14:30 單軌回機場會合，18:50 起飛']] }
 ];
@@ -2040,6 +2073,26 @@ function initMaps(which){
 }
 window._mapsRestyle = function(){ if (dayMap) renderDay(mapIdx); };
 document.querySelectorAll('#mapTabs button').forEach(function(b){ b.addEventListener('click', function(){ renderDay(+b.getAttribute('data-i')); }); });
+
+
+// ---------- D2 兩種排法 ----------
+function d2Plan(){ return document.documentElement.getAttribute('data-d2') === 'B' ? 'B' : 'A'; }
+function applyD2(){
+  var pl = d2Plan();
+  GUIDE_DAYS[1].notes = pl === 'B' ? GUIDE_DAYS[1].notesB : GUIDE_DAYS[1].notesA;
+  ROUTES[1].stops = pl === 'B' ? ROUTES[1].stopsB : ROUTES[1].stopsA;
+  GUIDE_DAYS[1].area = '取車北上（排法 ' + pl + '）';
+  document.querySelectorAll('#d2Plan button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-plan') === pl ? 'true' : 'false'); });
+}
+applyD2(); renderGuide();
+document.querySelectorAll('#d2Plan button').forEach(function(b){
+  b.addEventListener('click', function(){
+    var pl = b.getAttribute('data-plan');
+    if (pl === 'B') document.documentElement.setAttribute('data-d2', 'B'); else document.documentElement.removeAttribute('data-d2');
+    try { localStorage.setItem('oka_d2plan', pl); } catch (e) {}
+    applyD2(); renderGuide(); if (typeof mapIdx !== 'undefined' && mapIdx === 1) renderDay(1);
+  });
+});
 
 // ---------- 匯率 ----------
 var FX = (function(){
