@@ -11,6 +11,7 @@
 <link rel="icon" href="./icon.PNG" type="image/png">
 <link rel="apple-touch-icon" href="./icon.PNG">
 <link rel="manifest" href="./manifest.json">
+<script>try{if(location.hash==='#me'){localStorage.setItem('oka_owner','1');history.replaceState(null,'',location.pathname+location.search+'#payment')}if(localStorage.getItem('oka_owner')==='1')document.documentElement.classList.add('owner')}catch(e){}</script>
 <script>try{var t=JSON.parse(localStorage.getItem('oka2027-theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){try{var t2=localStorage.getItem('oka2027-theme');if(t2)document.documentElement.setAttribute('data-theme',t2)}catch(e2){}}</script>
 <script>
 // 依日出日落設定頂端天色：旅途中（日本時間 1/11–1/14）用那霸，其他日子用台中
@@ -566,10 +567,9 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .dinner em{grid-column:1;font-style:normal;font-size:12px;color:var(--lblue);font-weight:700}
 .dinner a{grid-column:2;grid-row:1/4;align-self:center;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--text);background:var(--card2)}
 
-/* 支付：信用卡內容上鎖 */
-.paylock .pl-row{display:flex;gap:8px;margin-top:10px}
-.paylock input{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-size:16px;padding:0 12px}
-.paylock .pl-err{color:var(--red);font-size:13px;margin-top:6px;min-height:18px}
+/* 支付：信用卡內容只在本人手機顯示 */
+#paySecret{display:none}
+html.owner #paySecret{display:block}
 .pl-relock{margin:4px 0 12px}
 </style>
 </head>
@@ -1216,7 +1216,6 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   </div>
 
   <div id="paySecret">
-<!--PAY-SECRET-START-->
   <div class="card">
     <span class="pill p-blue">Mastercard</span><span class="pill p-green">1 月可用</span>
     <h3 style="margin-top:8px">台新 Richart 卡</h3>
@@ -1256,7 +1255,6 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     </div>
     <p class="small" style="margin-top:8px">台新欄的 3.3% 為 LEVEL 2；「海外消費」依官網定義是交易幣別為外幣或交易國別非臺灣，實際是否回饋以台新銀行認定為準。用 Apple Pay 等綁定付款是否適用，以官網為準。</p>
   </div>
-<!--PAY-SECRET-END-->
   </div>
 </section>
 
@@ -2378,49 +2376,18 @@ window.renderTrans();
 })();
 
 
-// ---------- 支付：信用卡內容加密（密碼解鎖，這支手機記住） ----------
+// ---------- 支付：信用卡內容只在本人手機顯示（網址加 #me 開一次就記住） ----------
 (function(){
-  var host = $('paySecret'), box = document.getElementById('payLocked');
-  if (!host) return;
-  if (!box) {
-    host.insertAdjacentHTML('afterbegin', '<div class="warn" style="margin-bottom:12px">⚠️ <b>這是未上鎖版本</b>：下面的信用卡內容大家都看得到。上傳前請先用 lock.html 加密。</div>');
-    return;
-  }
-  var cfg; try { cfg = JSON.parse(box.textContent); } catch (e) { return; }
-  var KEY = 'oka_paykey', enc = new TextEncoder(), dec = new TextDecoder();
-  var b64 = function(buf){ var s = '', a = new Uint8Array(buf); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); };
-  var unb64 = function(t){ var s = atob(t), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; };
-  function lockUI(msg){
-    host.innerHTML = '<div class="card paylock"><h3>🔒 信用卡回饋資料（已上鎖）</h3><p class="small">輸入密碼才看得到。輸入密碼後，這支手機會記住，下次不用再輸入。</p>' +
-      '<div class="pl-row"><input type="password" id="plPass" placeholder="輸入密碼" autocomplete="current-password" aria-label="密碼"><button type="button" class="btn pri" id="plGo">解鎖</button></div><div class="pl-err" id="plErr">' + (msg || '') + '</div></div>';
-    var go = function(){ unlockWithPass($('plPass').value); };
-    $('plGo').addEventListener('click', go);
-    $('plPass').addEventListener('keydown', function(e){ if (e.key === 'Enter') go(); });
-  }
-  function show(html){
-    host.innerHTML = html + '<div class="pl-relock"><button type="button" class="btn" id="plRelock">🔒 在這支手機上鎖回去</button></div>';
-    $('plRelock').addEventListener('click', function(){ try { localStorage.removeItem(KEY); } catch (e) {} lockUI(); });
-  }
-  function decryptWith(key){
-    return crypto.subtle.decrypt({ name:'AES-GCM', iv:unb64(cfg.iv) }, key, unb64(cfg.data)).then(function(buf){ return dec.decode(buf); });
-  }
-  function unlockWithPass(pass){
-    if (!pass) { $('plErr').textContent = '請輸入密碼'; return; }
-    $('plErr').textContent = '解鎖中…';
-    crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']).then(function(base){
-      return crypto.subtle.deriveKey({ name:'PBKDF2', salt:unb64(cfg.salt), iterations:cfg.iter, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, true, ['decrypt']);
-    }).then(function(key){
-      return decryptWith(key).then(function(html){
-        crypto.subtle.exportKey('raw', key).then(function(raw){ try { localStorage.setItem(KEY, JSON.stringify({ salt:cfg.salt, k:b64(raw) })); } catch (e) {} });
-        show(html);
-      });
-    }).catch(function(){ $('plErr').textContent = '密碼不對，再試一次'; });
-  }
-  if (!window.crypto || !crypto.subtle) { host.innerHTML = '<div class="card"><p class="muted">這個瀏覽器不支援解鎖，請用 Safari 或 Chrome 開啟。</p></div>'; return; }
-  var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-  if (saved && saved.salt === cfg.salt) {
-    crypto.subtle.importKey('raw', unb64(saved.k), 'AES-GCM', false, ['decrypt']).then(decryptWith).then(show).catch(function(){ lockUI(); });
-  } else lockUI();
+  var host = $('paySecret'); if (!host) return;
+  if (!document.documentElement.classList.contains('owner')) { host.remove(); return; }
+  host.insertAdjacentHTML('beforeend', '<div class="pl-relock"><button type="button" class="btn" id="plHide">🙈 這支手機不再顯示信用卡內容</button></div>');
+  $('plHide').addEventListener('click', function(){
+    askConfirm('這支手機不再顯示信用卡內容？之後要再看，網址後面加 #me 打開一次就好。').then(function(ok){
+      if (!ok) return;
+      try { localStorage.removeItem('oka_owner'); } catch (e) {}
+      document.documentElement.classList.remove('owner'); host.remove();
+    });
+  });
 })();
 
 // ---------- 起始頁 ----------
