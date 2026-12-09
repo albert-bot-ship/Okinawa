@@ -565,6 +565,12 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .dinner span{grid-column:1;font-size:13px;color:var(--sub)}
 .dinner em{grid-column:1;font-style:normal;font-size:12px;color:var(--lblue);font-weight:700}
 .dinner a{grid-column:2;grid-row:1/4;align-self:center;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--text);background:var(--card2)}
+
+/* 支付：信用卡內容上鎖 */
+.paylock .pl-row{display:flex;gap:8px;margin-top:10px}
+.paylock input{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-size:16px;padding:0 12px}
+.paylock .pl-err{color:var(--red);font-size:13px;margin-top:6px;min-height:18px}
+.pl-relock{margin:4px 0 12px}
 </style>
 </head>
 <body>
@@ -811,7 +817,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     </dl>
     <dl class="kv tix">
       <dt>Orion 啤酒工廠</dt><dd></dd>
-      <dt>怎麼排</dt><dd>上午萬座毛之前（名護市東江，從飯店往北，車程未查證）</dd>
+      <dt>怎麼排</dt><dd>09:30 退房後先往北去 Orion（名護市東江，車程未查證），看完再接萬座毛 → 琉球村；後面全部往後延，<b>美國村的時間會變短</b>（少多少要看 Orion 待多久）</dd>
       <dt>票價</dt><dd>來源寫法不一（免費、大人 ¥500、大人 ¥1,000 都有），以官網為準</dd>
       <dt>注意</dt><dd>要先預約（前一天 17:00 前）；見學約 60 分；開車的人只能喝無酒精飲料</dd>
     </dl>
@@ -1209,6 +1215,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     <div class="rule"><div class="ri">💴</div><div><b>現金</b><p>小吃店、市場、部分停車場只收現金，身上留一些日圓。</p></div></div>
   </div>
 
+  <div id="paySecret">
+<!--PAY-SECRET-START-->
   <div class="card">
     <span class="pill p-blue">Mastercard</span><span class="pill p-green">1 月可用</span>
     <h3 style="margin-top:8px">台新 Richart 卡</h3>
@@ -1247,6 +1255,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       <div class="pt-row" role="row"><span role="cell"><b>ゆいレール</b><small>Suica 或信用卡感應</small></span><span role="cell"><em class="pt-plan">玩旅刷</em>SUICA 為官網列出的交通網路</span><span role="cell" class="pt-tbd">待公布</span></div>
     </div>
     <p class="small" style="margin-top:8px">台新欄的 3.3% 為 LEVEL 2；「海外消費」依官網定義是交易幣別為外幣或交易國別非臺灣，實際是否回饋以台新銀行認定為準。用 Apple Pay 等綁定付款是否適用，以官網為準。</p>
+  </div>
+<!--PAY-SECRET-END-->
   </div>
 </section>
 
@@ -2365,6 +2375,52 @@ window.renderTrans();
     askConfirm('確定要清除全部 ' + data.items.length + ' 筆記帳？清除後無法復原。').then(function(ok){ if (!ok) return; data.items = []; save(KEY, data); render(); });
   });
   render();
+})();
+
+
+// ---------- 支付：信用卡內容加密（密碼解鎖，這支手機記住） ----------
+(function(){
+  var host = $('paySecret'), box = document.getElementById('payLocked');
+  if (!host) return;
+  if (!box) {
+    host.insertAdjacentHTML('afterbegin', '<div class="warn" style="margin-bottom:12px">⚠️ <b>這是未上鎖版本</b>：下面的信用卡內容大家都看得到。上傳前請先用 lock.html 加密。</div>');
+    return;
+  }
+  var cfg; try { cfg = JSON.parse(box.textContent); } catch (e) { return; }
+  var KEY = 'oka_paykey', enc = new TextEncoder(), dec = new TextDecoder();
+  var b64 = function(buf){ var s = '', a = new Uint8Array(buf); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); };
+  var unb64 = function(t){ var s = atob(t), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; };
+  function lockUI(msg){
+    host.innerHTML = '<div class="card paylock"><h3>🔒 信用卡回饋資料（已上鎖）</h3><p class="small">輸入密碼才看得到。輸入密碼後，這支手機會記住，下次不用再輸入。</p>' +
+      '<div class="pl-row"><input type="password" id="plPass" placeholder="輸入密碼" autocomplete="current-password" aria-label="密碼"><button type="button" class="btn pri" id="plGo">解鎖</button></div><div class="pl-err" id="plErr">' + (msg || '') + '</div></div>';
+    var go = function(){ unlockWithPass($('plPass').value); };
+    $('plGo').addEventListener('click', go);
+    $('plPass').addEventListener('keydown', function(e){ if (e.key === 'Enter') go(); });
+  }
+  function show(html){
+    host.innerHTML = html + '<div class="pl-relock"><button type="button" class="btn" id="plRelock">🔒 在這支手機上鎖回去</button></div>';
+    $('plRelock').addEventListener('click', function(){ try { localStorage.removeItem(KEY); } catch (e) {} lockUI(); });
+  }
+  function decryptWith(key){
+    return crypto.subtle.decrypt({ name:'AES-GCM', iv:unb64(cfg.iv) }, key, unb64(cfg.data)).then(function(buf){ return dec.decode(buf); });
+  }
+  function unlockWithPass(pass){
+    if (!pass) { $('plErr').textContent = '請輸入密碼'; return; }
+    $('plErr').textContent = '解鎖中…';
+    crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']).then(function(base){
+      return crypto.subtle.deriveKey({ name:'PBKDF2', salt:unb64(cfg.salt), iterations:cfg.iter, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, true, ['decrypt']);
+    }).then(function(key){
+      return decryptWith(key).then(function(html){
+        crypto.subtle.exportKey('raw', key).then(function(raw){ try { localStorage.setItem(KEY, JSON.stringify({ salt:cfg.salt, k:b64(raw) })); } catch (e) {} });
+        show(html);
+      });
+    }).catch(function(){ $('plErr').textContent = '密碼不對，再試一次'; });
+  }
+  if (!window.crypto || !crypto.subtle) { host.innerHTML = '<div class="card"><p class="muted">這個瀏覽器不支援解鎖，請用 Safari 或 Chrome 開啟。</p></div>'; return; }
+  var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (saved && saved.salt === cfg.salt) {
+    crypto.subtle.importKey('raw', unb64(saved.k), 'AES-GCM', false, ['decrypt']).then(decryptWith).then(show).catch(function(){ lockUI(); });
+  } else lockUI();
 })();
 
 // ---------- 起始頁 ----------
