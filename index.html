@@ -1968,7 +1968,7 @@ renderGuide();
 
 // ---------- 地圖（Leaflet，切到地圖分頁才載入） ----------
 var P = {
-  oka:{ n:'那霸機場 國際線', q:'Naha Airport International Terminal', lat:26.1958, lon:127.6459 },
+  oka:{ n:'那霸機場 國際線', q:'Naha Airport International Terminal', lat:26.20941, lon:127.65098 }, // 位置依 Google 地圖對照修正
   strata:{ n:'那霸斯特拉特飯店', q:'HOTEL STRATA NAHA', lat:26.2189133, lon:127.6844677 },
   orix:{ n:'ORIX 美栄橋駅前店', q:'オリックスレンタカー 美栄橋駅前店', lat:26.2186938, lon:127.6864461 },
   kise:{ n:'喜璃癒志 LCH', q:'Kariyushi LCH Resort on The Beach', lat:26.5318607, lon:127.9301961 },
@@ -2057,7 +2057,7 @@ function renderDay(i){
 }
 // ---------- 沿道路的路線（OSRM 免費路線服務；算過的存在手機，連不上就畫直線） ----------
 var LEG_ICON = { drive:'🚗', walk:'🚶', rail:'🚝 單軌' };
-var ROUTE_KEY = 'oka_routes1', routeCache = load(ROUTE_KEY, {}), routeVer = 0;
+var ROUTE_KEY = 'oka_routes2', routeCache = load(ROUTE_KEY, {}), routeVer = 0;
 function legMode(seq, k){
   // 每一站第 3 個欄位標 'walk'（走路）或 'rail'（單軌），沒標就是開車
   return seq[k + 1][2] || 'drive';
