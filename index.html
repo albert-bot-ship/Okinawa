@@ -978,7 +978,7 @@ html:not([data-d2="B"]) [data-plan-only="B"],html[data-d2="B"] [data-plan-only="
   <div class="card" style="margin-top:12px">
     <ol class="stops" id="dayStops"></ol>
     <div class="btns" id="dayNav"></div>
-    <p class="small" style="margin-top:8px"><span style="color:#1f9d55;font-weight:800">● 綠色＝起點</span>　<span style="color:#d1352b;font-weight:800">● 紅色＝終點</span>　➤ 箭頭＝前進方向；同一個地點去兩次會標成「1·6」。<br>粗實線＝開車路線、圓點線＝走路、紫色虛線＝單軌（只畫起訖，不是實際軌道）；路線和清單裡的距離、車程是 OSRM 免費路線服務算的，通常比實際開車短一點，實際以 Google 地圖導航為準。連不上路線服務時會先畫直線。景點的位置是大約位置。</p>
+    <p class="small" style="margin-top:8px"><span style="color:#1f9d55;font-weight:800">● 綠色＝起點</span>　<span style="color:#d1352b;font-weight:800">● 紅色＝終點</span>　➤ 箭頭＝前進方向；同一個地點去兩次會標成「1·6」。<br>粗實線＝開車路線、圓點線＝走路、紫色線＝單軌ゆいレール（沿實際軌道，白點是車站；連不上時改畫紫色虛線）；路線和清單裡的距離、車程是 OSRM 免費路線服務算的，通常比實際開車短一點，實際以 Google 地圖導航為準。連不上路線服務時會先畫直線。景點的位置是大約位置。</p>
   </div>
 </section>
 
@@ -1396,7 +1396,7 @@ html:not([data-d2="B"]) [data-plan-only="B"],html[data-d2="B"] [data-plan-only="
     <li><a href="https://jaf.or.jp/-/media/1/2590/2708/3096/pdf_info_traditional_chinese_202607_ippan_001.pdf" target="_blank" rel="noopener">JAF：日文譯本規定</a>、<a href="https://www.japan.travel/tw/plan/getting-around/cars/" target="_blank" rel="noopener">JNTO：日本租車</a></li>
     <li><a href="https://travel.yam.com/post/2387" target="_blank" rel="noopener">yam：巴士專用道、許田過路費</a>、<a href="https://www.funtime.com.tw/blog/funtime/okinawa-car-rental-comparison" target="_blank" rel="noopener">FunTime：限速、加油</a>、<a href="https://www.fubon.com/insurance/blog/lifestyle/okinawa-self-driving.html" target="_blank" rel="noopener">富邦：雨天路滑、報警</a></li>
     <li><a href="https://weather.time-j.net/climate/chart/naha" target="_blank" rel="noopener">那霸平年值（日本氣象廳資料）</a>、<a href="https://www.data.jma.go.jp/okinawa/data/tenko/2026/tenkou202601.pdf" target="_blank" rel="noopener">沖繩氣象台（緋寒櫻）</a></li>
-    <li>天氣預報：Open-Meteo；匯率：ExchangeRate-API；地圖：OpenStreetMap；每日路線：<a href="https://routing.openstreetmap.de/" target="_blank" rel="noopener">FOSSGIS OSRM 路線服務</a>（備援 project-osrm.org）</li>
+    <li>天氣預報：Open-Meteo；匯率：ExchangeRate-API；地圖：OpenStreetMap；每日路線：<a href="https://routing.openstreetmap.de/" target="_blank" rel="noopener">FOSSGIS OSRM 路線服務</a>（備援 project-osrm.org）；單軌軌道與車站：OpenStreetMap（Overpass API）；那霸空港站、美栄橋站座標：<a href="https://en.wikipedia.org/wiki/Naha_Airport_Station" target="_blank" rel="noopener">英文維基百科</a></li>
     <li><a href="https://www.jeepe.jp/ja/articles/yui-rail-okinawa-guide-1686" target="_blank" rel="noopener">ゆいレール付款方式</a>、<a href="https://www.ana.co.jp/zh/tw/travel-information/airport-and-city-info/naha/" target="_blank" rel="noopener">ANA 那霸機場（計程車參考價）</a></li>
     <li>景點時間與票價：<a href="https://www.trvlogue.com/ja/okinawa-churaumi-aquarium-tour" target="_blank" rel="noopener">美麗海水族館</a>、<a href="https://rurubu.jp/andmore/spot/80043120" target="_blank" rel="noopener">今歸仁城跡（るるぶ）</a>、<a href="https://www.mapple.net/tourism/okinawa/09" target="_blank" rel="noopener">古宇利大橋（まっぷる）</a>、<a href="https://rurubu.jp/andmore/spot/80042865" target="_blank" rel="noopener">部瀨名海中公園</a>、<a href="https://www.gltjp.com/ja/directory/item/13877/" target="_blank" rel="noopener">名護鳳梨園</a>、<a href="https://www.ana.co.jp/ja/vn/japan-travel-planner/okinawa/0000008.html" target="_blank" rel="noopener">萬座毛（ANA）</a>、<a href="https://rurubu.jp/andmore/spot/80085405" target="_blank" rel="noopener">瀨長島</a></li>
     <li>休息站：<a href="https://rurubu.jp/andmore/spot/80043243" target="_blank" rel="noopener">伊芸 SA（るるぶ）</a>、<a href="https://www.driveplaza.com/sapa/1350/1350016/2/" target="_blank" rel="noopener">中城 PA（NEXCO 西日本）</a>、<a href="https://kids.rurubu.jp/article/108331/" target="_blank" rel="noopener">道之驛 許田</a></li>
@@ -2066,8 +2066,62 @@ var OSRM = {
   drive:['https://routing.openstreetmap.de/routed-car/route/v1/driving/', 'https://router.project-osrm.org/route/v1/driving/'],
   walk:['https://routing.openstreetmap.de/routed-foot/route/v1/driving/']
 };
+// 單軌：向 OpenStreetMap（Overpass）要ゆいレール的實際軌道和車站，算出那霸空港站到美栄橋站這一段
+var YUI = { air:[26.206852, 127.652249], mie:[26.2192, 127.6840] }; // 車站座標：英文維基百科
+var OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+function fetchRail(ka, kb){
+  var key = 'rail:yui-air-mie2';
+  var done = function(res){ if (!res) return null; var out = { g:res.g.slice(), st:res.st.slice(), d:res.d, rail:true };
+    if (ka !== 'oka') { out.g.reverse(); out.st.reverse(); } out.from = ka; out.to = kb; return out; };
+  if (routeCache[key]) return Promise.resolve(done(routeCache[key]));
+  var bb = '(26.185,127.640,26.235,127.700)';
+  var q = '[out:json][timeout:25];(way["railway"="monorail"]' + bb + ';node["railway"="station"]' + bb + ';node["public_transport"="station"]' + bb + ';);out geom;';
+  var urls = OVERPASS.slice();
+  function next(){
+    var u = urls.shift(); if (!u) return Promise.resolve(null);
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function(){ if (ctl) ctl.abort(); }, 15000);
+    return fetch(u + '?data=' + encodeURIComponent(q), ctl ? { signal:ctl.signal } : {}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){ clearTimeout(tm); var res = railPath(j); if (!res) throw new Error('no path'); routeCache[key] = res; save(ROUTE_KEY, routeCache); return done(res); })
+      .catch(function(){ clearTimeout(tm); return next(); });
+  }
+  return next();
+}
+function railPath(j){
+  var adj = {}, pos = {}, stations = [];
+  var dist = function(a, b){ return hmDistance({ lat:a[0], lng:a[1] }, { lat:b[0], lng:b[1] }); };
+  (j.elements || []).forEach(function(e){
+    if (e.type === 'way' && e.nodes && e.geometry && e.geometry.length === e.nodes.length) {
+      for (var i = 0; i < e.nodes.length; i++) {
+        pos[e.nodes[i]] = [e.geometry[i].lat, e.geometry[i].lon];
+        if (i) { var a = e.nodes[i - 1], b = e.nodes[i], d = dist(pos[a], pos[b]);
+          (adj[a] = adj[a] || []).push([b, d]); (adj[b] = adj[b] || []).push([a, d]); }
+      }
+    } else if (e.type === 'node' && e.tags && e.tags.name) stations.push({ n:e.tags.name, p:[e.lat, e.lon] });
+  });
+  var ids = Object.keys(adj); if (ids.length < 2) return null;
+  var near = function(pt){ var best = null, bd = 1e9; ids.forEach(function(id){ var d = dist(pos[id], pt); if (d < bd) { bd = d; best = id; } }); return bd < 300 ? best : null; };
+  var s = near(YUI.air), t = near(YUI.mie); if (!s || !t) return null;
+  // 最短路徑（Dijkstra）
+  var D = {}, prev = {}, seen = {}, open = [s]; D[s] = 0;
+  while (open.length) {
+    var bi = 0; for (var i = 1; i < open.length; i++) if (D[open[i]] < D[open[bi]]) bi = i;
+    var u = open.splice(bi, 1)[0]; if (seen[u]) continue; seen[u] = 1; if (u === t) break;
+    (adj[u] || []).forEach(function(x){ var v = String(x[0]), nd = D[u] + x[1]; if (!(v in D) || nd < D[v]) { D[v] = nd; prev[v] = u; open.push(v); } });
+  }
+  if (!(t in D)) return null;
+  var path = [], c = t; while (c) { path.push(pos[c]); c = prev[c]; } path.reverse();
+  var g = path.map(function(p){ return [+p[0].toFixed(5), +p[1].toFixed(5)]; });
+  // 路線經過的車站（離軌道 150 公尺內），照順序排
+  var st = [], used = {};
+  stations.forEach(function(x){
+    var bi2 = -1, bd2 = 1e9; g.forEach(function(p, i){ var d = dist(p, x.p); if (d < bd2) { bd2 = d; bi2 = i; } });
+    var nm = x.n.replace(/駅$/, ''); if (bd2 < 150 && !used[nm]) { used[nm] = 1; st.push({ n:nm, p:[+x.p[0].toFixed(5), +x.p[1].toFixed(5)], i:bi2 }); }
+  });
+  st.sort(function(a, b){ return a.i - b.i; });
+  return { g:g, st:st.map(function(x){ return [x.n, x.p[0], x.p[1]]; }), d:Math.round(D[t]) };
+}
 function fetchLeg(mode, ka, kb){
-  if (mode === 'rail') return Promise.resolve(null);
+  if (mode === 'rail') return fetchRail(ka, kb);
   var key = mode + ':' + ka + '>' + kb;
   if (routeCache[key]) return Promise.resolve(routeCache[key]);
   var a = P[ka], b = P[kb], q = a.lon + ',' + a.lat + ';' + b.lon + ',' + b.lat + '?overview=full&geometries=geojson';
@@ -2089,7 +2143,11 @@ function fetchLeg(mode, ka, kb){
   return next();
 }
 function fmtLeg(mode, res){
-  if (mode === 'rail') return '🚝 單軌';
+  if (mode === 'rail') {
+    if (!res) return '🚝 單軌・約 14 分';
+    var a = res.st[0], b = res.st[res.st.length - 1];
+    return '🚝 單軌' + (a && b ? ' ' + a[0] + ' → ' + b[0] + '・' + (res.st.length - 1) + ' 站' : '') + '・' + (res.d / 1000).toFixed(1) + ' km・約 14 分';
+  }
   if (!res) return LEG_ICON[mode];
   var km = res.d >= 1000 ? (res.d / 1000).toFixed(1) + ' km' : (Math.round(res.d / 10) * 10) + ' m';
   var m = Math.max(1, Math.round(res.t / 60)), tt = m >= 60 ? Math.floor(m / 60) + ' 小時' + (m % 60 ? ' ' + (m % 60) + ' 分' : '') : m + ' 分';
@@ -2116,6 +2174,17 @@ function drawLeg(layer, pts, mode, c, straight){
     L.polyline(pts, { color:c, weight:5, opacity:.95, interactive:false }).addTo(layer);
   } else if (mode === 'walk' && !straight) {
     L.polyline(pts, { color:c, weight:4, dashArray:'1 7', lineCap:'round', opacity:.95, interactive:false }).addTo(layer);
+  } else if (mode === 'rail' && !straight && layer._rail) {
+    var rr = layer._rail, ends = [[P[rr.from].lat, P[rr.from].lon], [P[rr.to].lat, P[rr.to].lon]];
+    // 走到車站、出車站：圓點線
+    L.polyline([ends[0], pts[0]], { color:c, weight:4, dashArray:'1 7', lineCap:'round', opacity:.95, interactive:false }).addTo(layer);
+    L.polyline([pts[pts.length - 1], ends[1]], { color:c, weight:4, dashArray:'1 7', lineCap:'round', opacity:.95, interactive:false }).addTo(layer);
+    L.polyline(pts, { color:'#ffffff', weight:8, opacity:.85, interactive:false }).addTo(layer);
+    L.polyline(pts, { color:'#7a5c8e', weight:5, opacity:.95, interactive:false }).addTo(layer);
+    rr.st.forEach(function(x, i){
+      L.circleMarker([x[1], x[2]], { radius:4, color:'#7a5c8e', weight:2, fillColor:'#fff', fillOpacity:1 }).addTo(layer)
+        .bindTooltip('🚝 ' + x[0], { direction:'right', offset:[6, 0], permanent:i === 0 || i === rr.st.length - 1, className:'hm-dist' });
+    });
   } else if (mode === 'rail') {
     L.polyline(pts, { color:'#7a5c8e', weight:4, dashArray:'10 6', opacity:.9, interactive:false }).addTo(layer);
   } else {
@@ -2132,7 +2201,7 @@ function routeLegs(seq, legLayers, c){
     all.push(fetchLeg(mode, s[0], seq[k + 1][0]).then(function(res){
       if (rv !== routeVer) return null;
       var li = $('leg' + k); if (li) li.textContent = '↓ ' + fmtLeg(mode, res);
-      if (dayMap && legLayers[k]) drawLeg(legLayers[k], res ? res.g : [[P[s[0]].lat, P[s[0]].lon], [P[seq[k + 1][0]].lat, P[seq[k + 1][0]].lon]], mode, c, !res && mode !== 'rail');
+      if (dayMap && legLayers[k]) { legLayers[k]._rail = res && res.rail ? res : null; drawLeg(legLayers[k], res ? res.g : [[P[s[0]].lat, P[s[0]].lon], [P[seq[k + 1][0]].lat, P[seq[k + 1][0]].lon]], mode, c, !res && mode !== 'rail'); }
       return res;
     }));
   });
