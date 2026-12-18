@@ -96,6 +96,36 @@
   --icon:"🌺"; --divider:#120d14;
   color-scheme:dark;
 }
+/* ===== 主題：D 櫻花 ===== */
+[data-theme="sakura"]{
+  --bg:#fff6f9; --card:#ffffff; --card2:#fdeef3; --line:#f3d6e1;
+  --text:#4a2533; --sub:#80586a; --dim:#b896a5;
+  --a1:#f28cb1; --a2:#d4467b; --a3:#7fb069;
+  --lblue:#c23d70; --violet:#b0457f; --red:#d9364f; --mblue:#d4467b; --green:#5e9e54; --amber:#c27a1a;
+  --hero:radial-gradient(90% 70% at 85% 0%,rgba(255,255,255,.45),transparent 60%),linear-gradient(180deg,#e45e92 0%,#f29ac0 55%,#fcd4e4 100%);
+  --herotext:#ffffff; --herosub:rgba(255,255,255,.9);
+  --nav:rgba(255,246,249,.88); --shadow:0 4px 18px rgba(212,70,123,.09);
+  --icon:"🌸"; --divider:#fff6f9;
+  color-scheme:light;
+}
+[data-theme="sakura"][data-sky="dawn"]{--hero:radial-gradient(90% 70% at 30% 100%,rgba(255,214,190,.7),transparent 65%),linear-gradient(180deg,#8a6fb5 0%,#ee93b9 55%,#ffd8cc 100%)}
+[data-theme="sakura"][data-sky="dusk"]{--hero:radial-gradient(90% 70% at 70% 100%,rgba(255,170,120,.6),transparent 65%),linear-gradient(180deg,#5b3a72 0%,#c4588a 50%,#f4a07e 100%)}
+[data-theme="sakura"][data-sky="night"]{--hero:radial-gradient(80% 60% at 50% 110%,rgba(200,90,140,.4),transparent 70%),linear-gradient(180deg,#1d1230 0%,#3e1f47 60%,#6e3058 100%)}
+/* 櫻花主題：花瓣飄落 */
+.petals{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;display:none}
+[data-theme="sakura"] .petals{display:block}
+.petals i{position:absolute;top:-24px;width:12px;height:10px;background:#ffd3e2;border-radius:12px 1px 12px 1px;opacity:.85;box-shadow:inset -2px -1px 0 rgba(242,140,177,.55);animation:petalFall linear infinite}
+.petals i:nth-child(1){left:6%;animation-duration:9s;animation-delay:0s}
+.petals i:nth-child(2n){width:9px;height:8px}
+.petals i:nth-child(2){left:18%;animation-duration:11s;animation-delay:2.5s}
+.petals i:nth-child(3){left:31%;animation-duration:8s;animation-delay:5s}
+.petals i:nth-child(4){left:44%;animation-duration:12s;animation-delay:1s}
+.petals i:nth-child(5){left:57%;animation-duration:10s;animation-delay:6.5s}
+.petals i:nth-child(6){left:69%;animation-duration:9.5s;animation-delay:3.5s}
+.petals i:nth-child(7){left:81%;animation-duration:11.5s;animation-delay:7.5s}
+.petals i:nth-child(8){left:92%;animation-duration:8.5s;animation-delay:4.5s}
+@keyframes petalFall{0%{top:-24px;transform:translateX(0) rotate(0deg)}30%{transform:translateX(16px) rotate(110deg)}60%{transform:translateX(-10px) rotate(230deg)}100%{top:105%;transform:translateX(20px) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.petals{display:none!important}}
 :root{--radius:16px}
 /* ===== 依日出日落變化的頂端天色（只改頂端橫幅） ===== */
 [data-theme="sea"][data-sky="dawn"]{--hero:radial-gradient(90% 70% at 30% 100%,rgba(255,196,140,.75),transparent 65%),linear-gradient(180deg,#34477f 0%,#b4628c 55%,#ffa77a 100%)}
@@ -142,7 +172,7 @@ header.hero{position:relative;padding:calc(22px + env(safe-area-inset-top)) 20px
 .hero .meta{margin-top:10px;color:var(--herosub);font-size:14px}
 .hero .deco{position:absolute;right:16px;top:calc(50px + env(safe-area-inset-top));width:78px;height:78px;opacity:.9;pointer-events:none}
 .hero .deco>*{display:none;width:100%;height:100%}
-[data-theme="sea"] .deco .d-sea,[data-theme="ryukyu"] .deco .d-ryu,[data-theme="sunset"] .deco .d-sun{display:block}
+[data-theme="sea"] .deco .d-sea,[data-theme="ryukyu"] .deco .d-ryu,[data-theme="sunset"] .deco .d-sun,[data-theme="sakura"] .deco .d-sak{display:block}
 .count{display:flex;gap:10px;margin-top:18px;position:relative}
 .count div{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:10px 6px;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .count b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -582,6 +612,7 @@ html:not([data-d2="B"]) [data-plan-only="B"],html[data-d2="B"] [data-plan-only="
 <div class="mstripe"></div>
 <header class="hero" id="top">
   <div class="sky" aria-hidden="true"><i class="sun"></i><i class="moon"></i></div>
+  <div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <span class="tag">OKINAWA ROAD TRIP</span>
   <h1>沖繩自駕<br><em>2027.1.11 – 1.14</em></h1>
   <p class="meta">6 人・3 間房・2 台小型 SUV・3 位駕駛</p>
@@ -589,6 +620,7 @@ html:not([data-d2="B"]) [data-plan-only="B"],html[data-d2="B"] [data-plan-only="
     <svg class="d-sea" viewBox="0 0 80 80"><circle cx="62" cy="14" r="4" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><circle cx="70" cy="28" r="2.5" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/><path d="M14 46c8-14 30-16 42 0-12 16-34 14-42 0z" fill="#ffd166"/><path d="M56 46l14-10v20z" fill="#ff8a65"/><path d="M30 34c2 8 2 16 0 24" stroke="#ff8a65" stroke-width="4" fill="none"/><circle cx="22" cy="44" r="2.6" fill="#10313f"/></svg>
     <svg class="d-ryu" viewBox="0 0 80 80"><g fill="#d9a441"><circle cx="40" cy="14" r="8"/><circle cx="22" cy="20" r="8"/><circle cx="58" cy="20" r="8"/><circle cx="14" cy="36" r="8"/><circle cx="66" cy="36" r="8"/><circle cx="18" cy="54" r="8"/><circle cx="62" cy="54" r="8"/><circle cx="30" cy="64" r="8"/><circle cx="50" cy="64" r="8"/></g><circle cx="40" cy="40" r="22" fill="#fff3dc"/><circle cx="31" cy="35" r="5" fill="#fff"/><circle cx="49" cy="35" r="5" fill="#fff"/><circle cx="31" cy="35" r="2.8" fill="#1d3557"/><circle cx="49" cy="35" r="2.8" fill="#1d3557"/><path d="M26 28q5-4 10 0M44 28q5-4 10 0" stroke="#1d3557" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="43" rx="5" ry="3.5" fill="#c8372d"/><path d="M29 50q11 9 22 0" fill="#c8372d"/><path d="M33 50l2 4 2-4M43 50l2 4 2-4" fill="#fff"/></svg>
     <svg class="d-sun" viewBox="0 0 80 80"><g fill="#ff4f81"><ellipse cx="40" cy="20" rx="12" ry="16"/><ellipse cx="40" cy="20" rx="12" ry="16" transform="rotate(72 40 40)"/><ellipse cx="40" cy="20" rx="12" ry="16" transform="rotate(144 40 40)"/><ellipse cx="40" cy="20" rx="12" ry="16" transform="rotate(216 40 40)"/><ellipse cx="40" cy="20" rx="12" ry="16" transform="rotate(288 40 40)"/></g><circle cx="40" cy="40" r="7" fill="#b3164f"/><path d="M40 40L56 22" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round"/><circle cx="57" cy="21" r="3" fill="#ffd166"/></svg>
+    <svg class="d-sak" viewBox="0 0 80 80"><g fill="#ffe3ec" stroke="#f28cb1" stroke-width="1.5"><path id="sp" d="M40 40C30 30 30 16 36 10l4 5 4-5c6 6 6 20-4 30z"/><use href="#sp" transform="rotate(72 40 40)"/><use href="#sp" transform="rotate(144 40 40)"/><use href="#sp" transform="rotate(216 40 40)"/><use href="#sp" transform="rotate(288 40 40)"/></g><circle cx="40" cy="40" r="6" fill="#f7c948"/><g fill="#d4467b"><circle cx="40" cy="31" r="1.6"/><circle cx="48.5" cy="37" r="1.6"/><circle cx="45" cy="47" r="1.6"/><circle cx="35" cy="47" r="1.6"/><circle cx="31.5" cy="37" r="1.6"/></g></svg>
   </div>
   <div class="clock" id="clock"><div class="ck-main"><span class="ck-ic" aria-hidden="true">🕒</span><span class="ck-zone" id="ckZone">台灣</span><b id="ckTime">--:--:--</b><span class="ck-day" id="ckDay"></span></div><div class="ck-sub" id="ckSub"></div></div>
   <div class="count" id="count" aria-live="polite">
@@ -602,7 +634,7 @@ html:not([data-d2="B"]) [data-plan-only="B"],html[data-d2="B"] [data-plan-only="
 
 <!-- 搜尋＋快速查找 -->
 <div class="searchbar">
-  <div class="sb"><input type="search" id="siteSearch" placeholder="搜尋：停車、取消、油、天氣…" aria-label="全站搜尋" autocomplete="off"></div>
+  <div class="sb"><input type="search" id="siteSearch" placeholder="搜尋：停車、油、天氣、門票…" aria-label="全站搜尋" autocomplete="off"></div>
   <button type="button" class="iconbtn" id="tocBtn" aria-label="全站目錄">☰</button>
   <button type="button" class="iconbtn" id="setBtn" aria-label="設定">⚙︎</button>
 </div>
@@ -1443,6 +1475,7 @@ html:not([data-d2="B"]) [data-plan-only="B"],html[data-d2="B"] [data-plan-only="
     <button type="button" data-t="sea">🌊 海洋</button>
     <button type="button" data-t="ryukyu">🏯 琉球</button>
     <button type="button" data-t="sunset">🌅 夕陽</button>
+    <button type="button" data-t="sakura">🌸 櫻花</button>
   </div>
   <div class="setrow"><span>頂端天色依日出日落變化</span><span class="small" id="skyInfo" style="text-align:right"></span></div>
   <div class="setrow"><span>旅途中打開時，自動跳到當天行程</span><div class="seg" id="setToday" style="margin:0;min-width:120px"><button type="button" data-v="on">開</button><button type="button" data-v="off">關</button></div></div>
@@ -1486,7 +1519,7 @@ function askConfirm(msg){
 }
 
 // ---------- 風格 ----------
-var TC = { sea:'#0a5f8a', ryukyu:'#a82a22', sunset:'#2a1033' };
+var TC = { sea:'#0a5f8a', ryukyu:'#a82a22', sunset:'#2a1033', sakura:'#e45e92' };
 var metaTC = document.querySelector('meta[name="theme-color"]');
 function setTheme(t){
   if (!TC[t]) t = 'sea';
