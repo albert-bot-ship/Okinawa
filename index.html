@@ -13,6 +13,7 @@
 <link rel="manifest" href="./manifest.json">
 <script>try{var d2p=localStorage.getItem('oka_d2plan');if(d2p==='B')document.documentElement.setAttribute('data-d2','B')}catch(e){}</script>
 <script>try{if(location.hash==='#me'){localStorage.setItem('oka_owner','1');history.replaceState(null,'',location.pathname+location.search+'#payment')}if(localStorage.getItem('oka_owner')==='1')document.documentElement.classList.add('owner')}catch(e){}</script>
+<script>try{var st0=JSON.parse(localStorage.getItem('oka_settings')||'{}');if(st0.calm==='on')document.documentElement.classList.add('calm')}catch(e){}</script>
 <script>try{var t=JSON.parse(localStorage.getItem('oka2027-theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){try{var t2=localStorage.getItem('oka2027-theme');if(t2)document.documentElement.setAttribute('data-theme',t2)}catch(e2){}}</script>
 <script>
 // 依日出日落設定頂端天色：旅途中（日本時間 1/11–1/14）用那霸，其他日子用台中
@@ -172,7 +173,7 @@ header.hero{position:relative;padding:calc(22px + env(safe-area-inset-top)) 20px
 .hero .meta{margin-top:10px;color:var(--herosub);font-size:14px}
 .hero .deco{position:absolute;right:16px;top:calc(50px + env(safe-area-inset-top));width:78px;height:78px;opacity:.9;pointer-events:none}
 .hero .deco>*{display:none;width:100%;height:100%}
-[data-theme="sea"] .deco .d-sea,[data-theme="ryukyu"] .deco .d-ryu,[data-theme="sunset"] .deco .d-sun,[data-theme="sakura"] .deco .d-sak{display:block}
+[data-theme="sea"] .deco .d-sea,[data-theme="ryukyu"] .deco .d-ryu,[data-theme="sunset"] .deco .d-sun,[data-theme="sakura"] .deco .d-sak,[data-theme="cyber"] .deco .d-cyb{display:block}
 .count{display:flex;gap:10px;margin-top:18px;position:relative}
 .count div{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:10px 6px;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .count b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -606,6 +607,125 @@ html.owner #paySecret{display:block}
 /* D2 兩種排法切換 */
 html:not([data-d2="B"]) [data-plan-only="B"],html[data-d2="B"] [data-plan-only="A"]{display:none}
 @media print{[data-plan-only]{display:block!important}}
+/* ===== 主題：E 賽博龐克霓虹（深色） ===== */
+[data-theme="cyber"]{
+  --bg-base:#07030d; --bg-primary:#0b0614; --bg-secondary:#140a22; --bg-card:#170b26; --bg-input:#10071c;
+  --neon-magenta:#ff2bd6; --neon-cyan:#00fff0; --neon-yellow:#fcee0a;
+  --tx-primary:#f6ecff; --tx-secondary:#b88ed9; --tx-muted:#74559a;
+  --border:rgba(255,43,214,.26);
+  --bg:var(--bg-base); --card:rgba(23,11,38,.84); --card2:var(--bg-secondary); --line:var(--border);
+  --text:var(--tx-primary); --sub:var(--tx-secondary); --dim:var(--tx-muted);
+  --a1:#ff2bd6; --a2:#00fff0; --a3:#fcee0a;
+  --lblue:#00fff0; --violet:#ff2bd6; --red:#ff3d81; --mblue:#ff2bd6; --green:#39ff88; --amber:#fcee0a;
+  --hero:radial-gradient(70% 80% at 0% 0%,rgba(255,43,214,.32),transparent 65%),radial-gradient(70% 80% at 100% 100%,rgba(0,255,240,.22),transparent 65%),linear-gradient(180deg,#0b0614 0%,#140a22 60%,#07030d 100%);
+  --herotext:#f6ecff; --herosub:#b88ed9;
+  --nav:rgba(11,6,20,.9); --shadow:0 0 12px rgba(255,43,214,.35),inset 0 0 18px rgba(255,43,214,.08);
+  --icon:""; --divider:#07030d; --radius:3px;
+  --numfont:"Rajdhani","Orbitron","SF Mono",ui-monospace,Menlo,monospace;
+  --glitch:2px 0 rgba(255,43,214,.9),-2px 0 rgba(0,255,240,.9);
+  color-scheme:dark;
+}
+[data-theme="cyber"][data-sky="dawn"]{--hero:radial-gradient(70% 80% at 0% 0%,rgba(255,43,214,.36),transparent 65%),radial-gradient(80% 60% at 50% 110%,rgba(252,238,10,.14),transparent 70%),linear-gradient(180deg,#140a22 0%,#2a0f3d 60%,#07030d 100%)}
+[data-theme="cyber"][data-sky="dusk"]{--hero:radial-gradient(70% 80% at 0% 0%,rgba(255,43,214,.4),transparent 65%),radial-gradient(70% 80% at 100% 100%,rgba(0,255,240,.24),transparent 65%),linear-gradient(180deg,#1d0a2e 0%,#2b0b33 60%,#07030d 100%)}
+[data-theme="cyber"][data-sky="night"]{--hero:radial-gradient(70% 80% at 0% 0%,rgba(255,43,214,.24),transparent 65%),radial-gradient(70% 80% at 100% 100%,rgba(0,255,240,.16),transparent 65%),linear-gradient(180deg,#07030d 0%,#0b0614 60%,#07030d 100%)}
+/* 背景：兩團霓虹光暈＋掃描線 */
+[data-theme="cyber"] body{background:#07030d}
+[data-theme="cyber"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(60vmax 50vmax at 0% 0%,rgba(255,43,214,.14),transparent 70%),
+  radial-gradient(60vmax 50vmax at 100% 100%,rgba(0,255,240,.13),transparent 70%)}
+[data-theme="cyber"] body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+[data-theme="cyber"] .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,#ff2bd6,#00fff0);box-shadow:0 0 10px #ff2bd6}
+[data-theme="cyber"] .mstripe{background:linear-gradient(90deg,#ff2bd6 0 40%,#00fff0 40% 80%,#fcee0a 80% 100%);box-shadow:0 0 10px rgba(255,43,214,.6)}
+[data-theme="cyber"] .deco .d-cyb{display:block}
+[data-theme="cyber"] .sky .sun{background:radial-gradient(circle,#fff7a8 0 34%,#fcee0a 55%,rgba(252,238,10,0) 72%);box-shadow:0 0 30px 10px rgba(252,238,10,.3)}
+[data-theme="cyber"] .sky .moon{background:#e9fffd;box-shadow:inset -8px -3px 0 0 #7fe9e4,0 0 24px 6px rgba(0,255,240,.35)}
+/* 卡片：直角＋洋紅霓虹外框，相鄰卡片交替青綠 */
+[data-theme="cyber"] .card{background:rgba(23,11,38,.84);border:1px solid rgba(255,43,214,.6);border-radius:3px;box-shadow:0 0 12px rgba(255,43,214,.35),inset 0 0 18px rgba(255,43,214,.08)}
+[data-theme="cyber"] .card:nth-of-type(even){border-color:rgba(0,255,240,.55);box-shadow:0 0 12px rgba(0,255,240,.3),inset 0 0 18px rgba(0,255,240,.07)}
+[data-theme="cyber"] .card.hl,[data-theme="cyber"] .guide,[data-theme="cyber"] .drivelink{border-width:1px;animation:cyRing 4s steps(1) infinite}
+@keyframes cyRing{0%{border-color:#ff2bd6;box-shadow:0 0 14px rgba(255,43,214,.55),inset 0 0 18px rgba(255,43,214,.1)}50%{border-color:#00fff0;box-shadow:0 0 14px rgba(0,255,240,.5),inset 0 0 18px rgba(0,255,240,.1)}}
+[data-theme="cyber"] .guide{background:rgba(23,11,38,.9)}
+[data-theme="cyber"] .opt .card,[data-theme="cyber"] .sresults .card{box-shadow:none}
+[data-theme="cyber"] .map,[data-theme="cyber"] .paytbl,[data-theme="cyber"] .hm-budget,[data-theme="cyber"] .modal .box,[data-theme="cyber"] .wx-city,[data-theme="cyber"] .wx-now,[data-theme="cyber"] .wx-pack,[data-theme="cyber"] .wx-clim div,[data-theme="cyber"] .wx-h,[data-theme="cyber"] .exp-sum div,[data-theme="cyber"] .fxtbl div,[data-theme="cyber"] .note,[data-theme="cyber"] .warn,[data-theme="cyber"] .hm-findrow,[data-theme="cyber"] .hb-total{border-radius:3px}
+[data-theme="cyber"] .sheet{border-radius:3px 3px 0 0;border-top:1px solid #ff2bd6;box-shadow:0 -4px 20px rgba(255,43,214,.35)}
+[data-theme="cyber"] .modal .box{border:1px solid #ff2bd6;box-shadow:0 0 18px rgba(255,43,214,.45)}
+/* 文字：數字用科技感字體；大標題、大數字加紅藍錯位 */
+[data-theme="cyber"] .count b,[data-theme="cyber"] .ck-main b,[data-theme="cyber"] .fl .t,[data-theme="cyber"] .tl .tm,[data-theme="cyber"] .exp-sum b,[data-theme="cyber"] .hb-jpy,[data-theme="cyber"] .wx-now-i b,[data-theme="cyber"] .wx-clim b,[data-theme="cyber"] .tbl td.n,[data-theme="cyber"] .drvbar b,[data-theme="cyber"] .fxtbl,[data-theme="cyber"] .explist .amt,[data-theme="cyber"] .fx input{font-family:var(--numfont);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+[data-theme="cyber"] .hero h1,[data-theme="cyber"] h2,[data-theme="cyber"] .count b,[data-theme="cyber"] .ck-main b,[data-theme="cyber"] .fl .t,[data-theme="cyber"] .exp-sum b,[data-theme="cyber"] .hb-jpy{text-shadow:var(--glitch)}
+[data-theme="cyber"] .count b{font-size:28px;font-weight:700}
+[data-theme="cyber"] .ck-main b{font-size:32px;font-weight:700}
+[data-theme="cyber"] h2::before{content:"";width:10px;height:18px;background:#ff2bd6;transform:skewX(-12deg);box-shadow:3px 0 0 #00fff0}
+[data-theme="cyber"] h2::after{height:1px;background:linear-gradient(90deg,#ff2bd6,#00fff0 40%,transparent);box-shadow:0 0 6px rgba(255,43,214,.7)}
+[data-theme="cyber"] .hero h1{animation:cyGlitch 6s infinite}
+@keyframes cyGlitch{0%,89.9%,95.1%,100%{transform:none;clip-path:none}90%{transform:translate(-3px,1px) skewX(-6deg)}91%{transform:translate(3px,-1px) skewX(4deg);clip-path:inset(10% 0 45% 0)}92%{transform:translate(-2px,0);clip-path:inset(55% 0 5% 0)}93%{transform:translate(2px,1px) skewX(-3deg)}94%{transform:translate(-1px,-1px)}95%{transform:none}}
+/* 小標籤：青綠＋字距加寬 */
+[data-theme="cyber"] .guide .k,[data-theme="cyber"] .day .dn,[data-theme="cyber"] .tbl th,[data-theme="cyber"] .toc .tg,[data-theme="cyber"] .pt-h,[data-theme="cyber"] .fx label,[data-theme="cyber"] .count span,[data-theme="cyber"] .exp-sum span{color:#00fff0;letter-spacing:1.5px}
+/* Logo／徽章 */
+[data-theme="cyber"] .hero .tag{background:#ff2bd6;color:#07030d;border:0;border-radius:0;font-weight:800;letter-spacing:2px;transform:skewX(-8deg);box-shadow:3px 3px 0 #00fff0}
+/* 頂端倒數格子 */
+[data-theme="cyber"] .count div{background:rgba(7,3,13,.55);border:1px solid rgba(0,255,240,.45);border-radius:2px;box-shadow:0 0 10px rgba(0,255,240,.25);backdrop-filter:none;-webkit-backdrop-filter:none}
+[data-theme="cyber"] .count div:nth-child(odd){border-color:rgba(255,43,214,.55);box-shadow:0 0 10px rgba(255,43,214,.3)}
+[data-theme="cyber"] .ck-zone{background:transparent;border-color:#00fff0;color:#00fff0;border-radius:2px;letter-spacing:1px}
+/* 按鈕：次要＝青綠細框 */
+[data-theme="cyber"] .btn,[data-theme="cyber"] .iconbtn,[data-theme="cyber"] .wx-refresh,[data-theme="cyber"] .wx-gps,[data-theme="cyber"] .wx-pack-go,[data-theme="cyber"] .mini-links button,[data-theme="cyber"] .hm-links a,[data-theme="cyber"] .mf-btn{background:transparent;border:1px solid rgba(0,255,240,.6);color:#00fff0;border-radius:2px}
+/* 主要按鈕：洋紅實底、深色粗體、平行四邊形切角（外發光由外層容器提供，避免被切角切掉） */
+[data-theme="cyber"] .btn.pri,[data-theme="cyber"] #confirmYes{background:#ff2bd6;border-color:#ff2bd6;color:#07030d;font-weight:800;border-radius:0;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);padding:0 20px}
+[data-theme="cyber"] .btns:has(.pri){filter:drop-shadow(0 0 6px rgba(255,43,214,.55))}
+/* 最重要的單一行動：亮黃 */
+[data-theme="cyber"] #expAdd{background:#fcee0a;border-color:#fcee0a;color:#07030d}
+/* 危險按鈕 */
+[data-theme="cyber"] #expClear,[data-theme="cyber"] #plHide,[data-theme="cyber"] #confirmNo{border-color:#ff3d81;color:#ff3d81;box-shadow:0 0 8px rgba(255,61,129,.35)}
+[data-theme="cyber"] .explist .del{color:#ff3d81}
+/* 開車路段：洋紅實底、深色字 */
+[data-theme="cyber"] .tl .drvbar{background:#ff2bd6;color:#07030d;border-radius:2px;box-shadow:0 0 12px rgba(255,43,214,.5)}
+[data-theme="cyber"] a.drvbar,[data-theme="cyber"] .tl .drvbar .go{color:#07030d}
+[data-theme="cyber"] .tl .drvbar .go{background:rgba(7,3,13,.18)}
+[data-theme="cyber"] .tl::before{background:linear-gradient(#ff2bd6,#00fff0,#fcee0a);box-shadow:0 0 6px rgba(255,43,214,.6)}
+[data-theme="cyber"] .tl .s::after{border-radius:1px;transform:rotate(45deg);background:#07030d;border-color:#00fff0;box-shadow:0 0 6px #00fff0}
+[data-theme="cyber"] .tl .s.key::after{background:#fcee0a;border-color:#fcee0a;box-shadow:0 0 8px #fcee0a}
+[data-theme="cyber"] .day{border-left-color:#ff2bd6}
+/* 選中的分頁／篩選：洋紅實底、深色字 */
+[data-theme="cyber"] .seg,[data-theme="cyber"] .trail .tin{border-radius:3px;background:#10071c;border:1px solid var(--line)}
+[data-theme="cyber"] .seg button,[data-theme="cyber"] .trail a,[data-theme="cyber"] .chips button,[data-theme="cyber"] .chips a,[data-theme="cyber"] .subtabs button,[data-theme="cyber"] .qf button,[data-theme="cyber"] .hm-chip,[data-theme="cyber"] .hb-pill{border-radius:2px}
+[data-theme="cyber"] .seg button[aria-pressed="true"],[data-theme="cyber"] .trail a.active,[data-theme="cyber"] .chips button[aria-pressed="true"],[data-theme="cyber"] .subtabs button[aria-selected="true"],[data-theme="cyber"] .hm-chip[aria-pressed="true"],[data-theme="cyber"] .hb-pill.on{background:#ff2bd6;border-color:#ff2bd6;color:#07030d;box-shadow:0 0 10px rgba(255,43,214,.5);opacity:1}
+[data-theme="cyber"] .tabbar{border-top:1px solid #ff2bd6;box-shadow:0 -2px 14px rgba(255,43,214,.3)}
+[data-theme="cyber"] .tabbar button.active{color:#00fff0}
+[data-theme="cyber"] nav.top,[data-theme="cyber"] .trail{border-bottom-color:rgba(255,43,214,.5)}
+/* 輸入框 */
+[data-theme="cyber"] .searchbar input,[data-theme="cyber"] .fx input,[data-theme="cyber"] .exp-form input,[data-theme="cyber"] .exp-form select,[data-theme="cyber"] .budget input{background:#10071c;border:1px solid rgba(0,255,240,.4);border-radius:2px;color:#f6ecff}
+[data-theme="cyber"] .searchbar input:focus,[data-theme="cyber"] .fx input:focus,[data-theme="cyber"] .exp-form input:focus,[data-theme="cyber"] .budget input:focus{outline:1px solid #00fff0;box-shadow:0 0 10px rgba(0,255,240,.45)}
+[data-theme="cyber"] .qf button,[data-theme="cyber"] .chips button,[data-theme="cyber"] .chips a,[data-theme="cyber"] .subtabs button{background:#10071c}
+/* 勾選框、編號、進度條：淺色元件上用深色字 */
+[data-theme="cyber"] .chk input{border-radius:2px;border-color:#74559a}
+[data-theme="cyber"] .chk input:checked{background:#00fff0;border-color:#00fff0}
+[data-theme="cyber"] .chk input:checked::after{color:#07030d}
+[data-theme="cyber"] .stops .no{background:#00fff0;color:#07030d;border-radius:2px}
+[data-theme="cyber"] .progress{border-radius:0;background:#10071c}
+[data-theme="cyber"] .progress i{background:linear-gradient(90deg,#ff2bd6,#00fff0);box-shadow:0 0 8px #ff2bd6}
+[data-theme="cyber"] .pill{border-radius:2px}
+/* 金額：剩餘為正＝綠、超支＝紅（紅色由程式另外設定） */
+[data-theme="cyber"] #expRemain{color:#39ff88}
+/* 天氣、飯店周邊等原本寫死淺色的區塊 */
+[data-theme="cyber"] .wx-city,[data-theme="cyber"] .wx-na,[data-theme="cyber"] .wx-now,[data-theme="cyber"] .wx-pack,[data-theme="cyber"] .wx-clim div{background:#140a22;border-color:rgba(0,255,240,.35);color:#f6ecff}
+[data-theme="cyber"] .wx-h{background:#10071c}
+[data-theme="cyber"] .wx-hr{color:#00fff0}
+[data-theme="cyber"] .wx-rain.wx-wet,[data-theme="cyber"] .wx-hr.wx-wet{color:#ff3d81}
+[data-theme="cyber"] .wx-alert{background:#2a0b20;color:#ffb3d1}
+[data-theme="cyber"] .hm-findrow,[data-theme="cyber"] .hb-total{background:#140a22;border:1px solid rgba(255,43,214,.4)}
+[data-theme="cyber"] .hm-night{background:#00fff0;color:#07030d}
+[data-theme="cyber"] .hm-find{background:#fcee0a;border-color:#fcee0a;color:#07030d}
+[data-theme="cyber"] .hb-pill.on{background:#ff2bd6;color:#07030d}
+[data-theme="cyber"] .hm-dist-text,[data-theme="cyber"] .hb-amt{color:#fcee0a}
+[data-theme="cyber"] .hm-group h3{border-radius:2px}
+[data-theme="cyber"] .leaflet-tooltip.hm-ring{color:#4a4f5c}
+/* 地圖底圖改暗色（路線、標記不變） */
+[data-theme="cyber"] .leaflet-tile-pane{filter:invert(1) hue-rotate(195deg) brightness(.9) contrast(.9) saturate(.7)}
+@media print{[data-theme="cyber"] body::before,[data-theme="cyber"] body::after{display:none}}
+/* 減少動畫：系統設定或網站設定開啟時，關掉抖動、閃爍、花瓣 */
+@media (prefers-reduced-motion:reduce){[data-theme="cyber"] .hero h1,[data-theme="cyber"] .card.hl,[data-theme="cyber"] .guide,[data-theme="cyber"] .drivelink{animation:none}}
+html.calm .hero h1,html.calm .card.hl,html.calm .guide,html.calm .drivelink,html.calm .pane-enter,html.calm .flash{animation:none!important}
+html.calm .petals{display:none!important}
+html.calm,html.calm *{scroll-behavior:auto!important}
 </style>
 </head>
 <body>
@@ -621,6 +741,7 @@ html:not([data-d2="B"]) [data-plan-only="B"],html[data-d2="B"] [data-plan-only="
     <svg class="d-ryu" viewBox="0 0 80 80"><g fill="#d9a441"><circle cx="40" cy="14" r="8"/><circle cx="22" cy="20" r="8"/><circle cx="58" cy="20" r="8"/><circle cx="14" cy="36" r="8"/><circle cx="66" cy="36" r="8"/><circle cx="18" cy="54" r="8"/><circle cx="62" cy="54" r="8"/><circle cx="30" cy="64" r="8"/><circle cx="50" cy="64" r="8"/></g><circle cx="40" cy="40" r="22" fill="#fff3dc"/><circle cx="31" cy="35" r="5" fill="#fff"/><circle cx="49" cy="35" r="5" fill="#fff"/><circle cx="31" cy="35" r="2.8" fill="#1d3557"/><circle cx="49" cy="35" r="2.8" fill="#1d3557"/><path d="M26 28q5-4 10 0M44 28q5-4 10 0" stroke="#1d3557" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="43" rx="5" ry="3.5" fill="#c8372d"/><path d="M29 50q11 9 22 0" fill="#c8372d"/><path d="M33 50l2 4 2-4M43 50l2 4 2-4" fill="#fff"/></svg>
     <svg class="d-sun" viewBox="0 0 80 80"><g fill="#ff4f81"><ellipse cx="40" cy="20" rx="12" ry="16"/><ellipse cx="40" cy="20" rx="12" ry="16" transform="rotate(72 40 40)"/><ellipse cx="40" cy="20" rx="12" ry="16" transform="rotate(144 40 40)"/><ellipse cx="40" cy="20" rx="12" ry="16" transform="rotate(216 40 40)"/><ellipse cx="40" cy="20" rx="12" ry="16" transform="rotate(288 40 40)"/></g><circle cx="40" cy="40" r="7" fill="#b3164f"/><path d="M40 40L56 22" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round"/><circle cx="57" cy="21" r="3" fill="#ffd166"/></svg>
     <svg class="d-sak" viewBox="0 0 80 80"><g fill="#ffe3ec" stroke="#f28cb1" stroke-width="1.5"><path id="sp" d="M40 40C30 30 30 16 36 10l4 5 4-5c6 6 6 20-4 30z"/><use href="#sp" transform="rotate(72 40 40)"/><use href="#sp" transform="rotate(144 40 40)"/><use href="#sp" transform="rotate(216 40 40)"/><use href="#sp" transform="rotate(288 40 40)"/></g><circle cx="40" cy="40" r="6" fill="#f7c948"/><g fill="#d4467b"><circle cx="40" cy="31" r="1.6"/><circle cx="48.5" cy="37" r="1.6"/><circle cx="45" cy="47" r="1.6"/><circle cx="35" cy="47" r="1.6"/><circle cx="31.5" cy="37" r="1.6"/></g></svg>
+    <svg class="d-cyb" viewBox="0 0 80 80"><defs><clipPath id="cybc"><circle cx="40" cy="38" r="24"/></clipPath></defs><g clip-path="url(#cybc)"><rect x="10" y="10" width="60" height="60" fill="#ff2bd6"/><g fill="#0b0614"><rect x="10" y="40" width="60" height="2.5"/><rect x="10" y="46" width="60" height="3"/><rect x="10" y="53" width="60" height="3.5"/><rect x="10" y="60" width="60" height="4"/></g></g><circle cx="40" cy="38" r="24" fill="none" stroke="#fcee0a" stroke-width="1.5" opacity=".9"/><g stroke="#00fff0" stroke-width="1.5" fill="none" opacity=".9"><path d="M4 70h72M10 66l-6 10M24 66l-4 10M40 66v10M56 66l4 10M70 66l6 10"/></g></svg>
   </div>
   <div class="clock" id="clock"><div class="ck-main"><span class="ck-ic" aria-hidden="true">🕒</span><span class="ck-zone" id="ckZone">台灣</span><b id="ckTime">--:--:--</b><span class="ck-day" id="ckDay"></span></div><div class="ck-sub" id="ckSub"></div></div>
   <div class="count" id="count" aria-live="polite">
@@ -1428,7 +1549,9 @@ html:not([data-d2="B"]) [data-plan-only="B"],html[data-d2="B"] [data-plan-only="
     <button type="button" data-t="ryukyu">🏯 琉球</button>
     <button type="button" data-t="sunset">🌅 夕陽</button>
     <button type="button" data-t="sakura">🌸 櫻花</button>
+    <button type="button" data-t="cyber">🌃 霓虹</button>
   </div>
+  <div class="setrow"><span>減少動畫（關掉抖動、閃爍、花瓣）</span><div class="seg" id="setCalm" style="margin:0;min-width:120px"><button type="button" data-v="on">開</button><button type="button" data-v="off">關</button></div></div>
   <div class="setrow"><span>頂端天色依日出日落變化</span><span class="small" id="skyInfo" style="text-align:right"></span></div>
   <div class="setrow"><span>旅途中打開時，自動跳到當天行程</span><div class="seg" id="setToday" style="margin:0;min-width:120px"><button type="button" data-v="on">開</button><button type="button" data-v="off">關</button></div></div>
   <div class="setrow"><span>列印／存成 PDF</span><button type="button" class="btn" id="setPrint">列印</button></div>
@@ -1471,11 +1594,13 @@ function askConfirm(msg){
 }
 
 // ---------- 風格 ----------
-var TC = { sea:'#0a5f8a', ryukyu:'#a82a22', sunset:'#2a1033', sakura:'#e45e92' };
+var TC = { sea:'#0a5f8a', ryukyu:'#a82a22', sunset:'#2a1033', sakura:'#e45e92', cyber:'#07030d' };
+function cyberFont(){ if (document.getElementById('cyFont')) return; var l = document.createElement('link'); l.id = 'cyFont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@600;700&display=swap'; document.head.appendChild(l); }
 var metaTC = document.querySelector('meta[name="theme-color"]');
 function setTheme(t){
   if (!TC[t]) t = 'sea';
   document.documentElement.setAttribute('data-theme', t);
+  if (t === 'cyber') cyberFont();
   if (metaTC) metaTC.setAttribute('content', TC[t]);
   document.querySelectorAll('.themes button, #setTheme button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-t') === t ? 'true' : 'false'); });
   save('oka2027-theme', t);
@@ -1665,10 +1790,13 @@ $('tocBtn').addEventListener('click', function(){
 function syncSettings(){
   document.querySelectorAll('#setToday button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === SET.today ? 'true' : 'false'); });
   document.querySelectorAll('#setPreview button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === (SET.preview || '') ? 'true' : 'false'); });
+  document.querySelectorAll('#setCalm button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === (SET.calm || 'off') ? 'true' : 'false'); });
+  document.documentElement.classList.toggle('calm', SET.calm === 'on');
 }
 $('setBtn').addEventListener('click', function(){ syncSettings(); openSheet('setSheet'); });
 document.querySelectorAll('#setToday button').forEach(function(b){ b.addEventListener('click', function(){ SET.today = b.getAttribute('data-v'); save('oka_settings', SET); syncSettings(); }); });
 document.querySelectorAll('#setPreview button').forEach(function(b){ b.addEventListener('click', function(){ SET.preview = b.getAttribute('data-v'); save('oka_settings', SET); syncSettings(); renderGuide(); closeSheets(); showSection('today'); }); });
+document.querySelectorAll('#setCalm button').forEach(function(b){ b.addEventListener('click', function(){ SET.calm = b.getAttribute('data-v'); save('oka_settings', SET); syncSettings(); }); });
 $('setPrint').addEventListener('click', function(){ closeSheets(); setTimeout(function(){ window.print(); }, 300); });
 window.addEventListener('beforeprint', function(){ printing = true; document.querySelectorAll('details').forEach(function(d){ d.open = true; }); });
 window.addEventListener('afterprint', function(){ printing = false; showSection(activeSec, { noScroll:true }); });
