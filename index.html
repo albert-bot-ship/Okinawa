@@ -299,6 +299,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .iconbtn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:18px;cursor:pointer}
 .qf{max-width:720px;margin:0 auto;padding:10px 16px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .qf::-webkit-scrollbar{display:none}
+@media (min-width:600px){.qf{flex-wrap:wrap;overflow:visible;padding-bottom:2px}}
 .qf button{flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .sresults{max-width:720px;margin:8px auto 0;padding:0 16px}
 .sresults .card{padding:6px 0}
